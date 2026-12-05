@@ -14,11 +14,11 @@ rules_version = '2';
 //   - uid: Firebase Auth UID (1..128 chars)
 // Lifecycle: Write-once (create only; update and delete are always denied).
 // Access: Private per-user single-document `get` (no `list`).
-// Fields (all required; no extraneous fields allowed):
+// Fields (all 6 required; no extraneous fields allowed):
 //   - editionId: string (required, immutable, length 10, YYYY-MM-DD) - Daily edition ID
 //   - uid: string (required, immutable, == request.auth.uid) - Submitting anonymous UID
 //   - score: int (required, immutable, 0 <= score <= 1600) - Total 5-round score
-//   - bucket: string (required, immutable, ^b([0-9]|1[0-5])$, must match score/100 clamped to b15)
+//   - bucket: string (required, immutable, ^b([0-9]|1[0-5])$, matches Math.min(15, floor(score/100)))
 //   - roundOutcomes: map (required, immutable, exact keys R1..R5, each value bool)
 //   - createdAt: timestamp (required, immutable, == request.time via serverTimestamp())
 //
@@ -29,7 +29,7 @@ rules_version = '2';
 //            document. Delete is always denied.
 // Access: Public single-document `get` for valid edition IDs (no `list`);
 //         contains strictly aggregate counters and zero PII.
-// Fields (all required; no extraneous fields allowed):
+// Fields (all 5 required; no extraneous fields allowed):
 //   - editionId: string (required, immutable, == document ID, YYYY-MM-DD)
 //   - totalPlays: int (required, >= 1; == 1 on create, +1 per atomic submission on update)
 //   - scoreBuckets: map (required, exact keys b0..b15, non-negative ints summing to totalPlays;
@@ -46,13 +46,12 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     // ===============================================================
-    // Standard Helper Functions
+    // Core Auth & Format Helpers
     // ===============================================================
 
     // Check if the caller is authenticated with a valid UID
     function isAuthenticated() {
       return request.auth != null &&
-             request.auth.uid != null &&
              request.auth.uid is string &&
              request.auth.uid.size() > 0 &&
              request.auth.uid.size() <= 128;
@@ -63,66 +62,7 @@ service cloud.firestore {
       return isAuthenticated() && request.auth.uid == userId;
     }
 
-    // Check if caller owns the existing document via its uid field
-    function isDocOwner() {
-      return isAuthenticated() &&
-             resource != null &&
-             resource.data.uid == request.auth.uid;
-    }
-
-    // Verify uid matches caller on create
-    function uidUnchanged() {
-      return !('uid' in request.resource.data) ||
-             request.resource.data.uid == request.auth.uid;
-    }
-
-    // Ensure uid cannot be modified on update
-    function uidNotModified() {
-      return !('uid' in request.resource.data) ||
-             request.resource.data.uid == resource.data.uid;
-    }
-
-    // Validate required fields exist
-    function hasRequiredFields(fields) {
-      return request.resource.data.keys().hasAll(fields);
-    }
-
-    // Validate document contains only allowed fields
-    function hasOnlyAllowedFields(fields) {
-      return request.resource.data.keys().hasOnly(fields);
-    }
-
-    // Validate immutable fields are not modified on update
-    function areImmutableFieldsUnchanged(fields) {
-      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
-    }
-
-    // Validate non-negative integer
-    function isNonNegInt(val) {
-      return val is int && val >= 0;
-    }
-
-    // Convert boolean to integer delta (1 or 0)
-    function boolToInt(flag) {
-      return flag ? 1 : 0;
-    }
-
-    // ===============================================================
-    // Domain Constants & Format Helpers
-    // ===============================================================
-
-    function bucketKeys() {
-      return [
-        'b0', 'b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7',
-        'b8', 'b9', 'b10', 'b11', 'b12', 'b13', 'b14', 'b15'
-      ];
-    }
-
-    function roundKeys() {
-      return ['R1', 'R2', 'R3', 'R4', 'R5'];
-    }
-
-    // Validate YYYY-MM-DD format (exact length 10, valid month 01-12 and day 01-31)
+    // Validate YYYY-MM-DD format (exact length 10, month 01-12, day 01-31)
     function isValidEditionId(editionId) {
       return editionId is string &&
              editionId.size() == 10 &&
@@ -156,8 +96,7 @@ service cloud.firestore {
 
     // Check whether submissionId matches {YYYY-MM-DD}_{request.auth.uid}
     function isOwnSubmissionId(submissionId) {
-      return isAuthenticated() &&
-             submissionId is string &&
+      return submissionId is string &&
              submissionId.size() == 11 + request.auth.uid.size() &&
              isValidEditionId(submissionId[0:10]) &&
              submissionId == submissionId[0:10] + '_' + request.auth.uid;
@@ -174,8 +113,8 @@ service cloud.firestore {
 
     function isValidRoundOutcomes(outcomes) {
       return outcomes is map &&
-             outcomes.keys().hasOnly(roundKeys()) &&
-             outcomes.keys().hasAll(roundKeys()) &&
+             outcomes.size() == 5 &&
+             outcomes.keys().hasOnly(['R1', 'R2', 'R3', 'R4', 'R5']) &&
              outcomes.R1 is bool &&
              outcomes.R2 is bool &&
              outcomes.R3 is bool &&
@@ -184,15 +123,13 @@ service cloud.firestore {
     }
 
     function isValidSubmission(data, submissionId) {
-      let requiredFields = [
-        'editionId', 'uid', 'score', 'bucket', 'roundOutcomes', 'createdAt'
-      ];
-      return hasOnlyAllowedFields(requiredFields) &&
-             hasRequiredFields(requiredFields) &&
+      return data.size() == 6 &&
+             data.keys().hasOnly([
+               'editionId', 'uid', 'score', 'bucket', 'roundOutcomes', 'createdAt'
+             ]) &&
              isValidEditionId(data.editionId) &&
              data.uid is string &&
              isOwner(data.uid) &&
-             uidUnchanged() &&
              submissionId == data.editionId + '_' + request.auth.uid &&
              data.score is int &&
              data.score >= 0 &&
@@ -206,106 +143,99 @@ service cloud.firestore {
 
     // ===============================================================
     // Domain Validators: edition_stats
+    // (Lean expression budget to stay well under the 1,000-expression limit)
     // ===============================================================
-
-    function isValidScoreBucketsSchema(buckets, expectedTotal) {
-      return buckets is map &&
-             buckets.keys().hasOnly(bucketKeys()) &&
-             buckets.keys().hasAll(bucketKeys()) &&
-             isNonNegInt(buckets.b0)  && isNonNegInt(buckets.b1)  &&
-             isNonNegInt(buckets.b2)  && isNonNegInt(buckets.b3)  &&
-             isNonNegInt(buckets.b4)  && isNonNegInt(buckets.b5)  &&
-             isNonNegInt(buckets.b6)  && isNonNegInt(buckets.b7)  &&
-             isNonNegInt(buckets.b8)  && isNonNegInt(buckets.b9)  &&
-             isNonNegInt(buckets.b10) && isNonNegInt(buckets.b11) &&
-             isNonNegInt(buckets.b12) && isNonNegInt(buckets.b13) &&
-             isNonNegInt(buckets.b14) && isNonNegInt(buckets.b15) &&
-             (buckets.b0  + buckets.b1  + buckets.b2  + buckets.b3  +
-              buckets.b4  + buckets.b5  + buckets.b6  + buckets.b7  +
-              buckets.b8  + buckets.b9  + buckets.b10 + buckets.b11 +
-              buckets.b12 + buckets.b13 + buckets.b14 + buckets.b15) == expectedTotal;
-    }
-
-    function isValidScoreBucketsUpdate(newBuckets, oldBuckets, targetBucket) {
-      return isValidBucketKey(targetBucket) &&
-             newBuckets.diff(oldBuckets).affectedKeys().hasOnly([targetBucket]) &&
-             newBuckets[targetBucket] == oldBuckets[targetBucket] + 1;
-    }
-
-    function isValidRoundStatEntry(entry, expectedAttempts) {
-      return entry is map &&
-             entry.keys().hasOnly(['attempts', 'correct']) &&
-             entry.keys().hasAll(['attempts', 'correct']) &&
-             entry.attempts is int &&
-             entry.correct is int &&
-             entry.attempts == expectedAttempts &&
-             entry.correct >= 0 &&
-             entry.correct <= entry.attempts;
-    }
-
-    function isValidRoundStatsSchema(stats, expectedAttempts) {
-      return stats is map &&
-             stats.keys().hasOnly(roundKeys()) &&
-             stats.keys().hasAll(roundKeys()) &&
-             isValidRoundStatEntry(stats.R1, expectedAttempts) &&
-             isValidRoundStatEntry(stats.R2, expectedAttempts) &&
-             isValidRoundStatEntry(stats.R3, expectedAttempts) &&
-             isValidRoundStatEntry(stats.R4, expectedAttempts) &&
-             isValidRoundStatEntry(stats.R5, expectedAttempts);
-    }
-
-    function isValidRoundStatsCreate(stats, outcomes) {
-      return stats.R1.attempts == 1 && stats.R1.correct == boolToInt(outcomes.R1) &&
-             stats.R2.attempts == 1 && stats.R2.correct == boolToInt(outcomes.R2) &&
-             stats.R3.attempts == 1 && stats.R3.correct == boolToInt(outcomes.R3) &&
-             stats.R4.attempts == 1 && stats.R4.correct == boolToInt(outcomes.R4) &&
-             stats.R5.attempts == 1 && stats.R5.correct == boolToInt(outcomes.R5);
-    }
-
-    function isValidRoundStatDelta(newEntry, oldEntry, isCorrect) {
-      return newEntry.attempts == oldEntry.attempts + 1 &&
-             newEntry.correct == oldEntry.correct + boolToInt(isCorrect);
-    }
-
-    function isValidRoundStatsUpdate(newStats, oldStats, outcomes) {
-      return isValidRoundStatDelta(newStats.R1, oldStats.R1, outcomes.R1) &&
-             isValidRoundStatDelta(newStats.R2, oldStats.R2, outcomes.R2) &&
-             isValidRoundStatDelta(newStats.R3, oldStats.R3, outcomes.R3) &&
-             isValidRoundStatDelta(newStats.R4, oldStats.R4, outcomes.R4) &&
-             isValidRoundStatDelta(newStats.R5, oldStats.R5, outcomes.R5);
-    }
 
     // Core schema validator invoked on BOTH create and update
     function isValidEditionStats(data, editionId) {
-      let requiredFields = [
-        'editionId', 'totalPlays', 'scoreBuckets', 'roundStats', 'updatedAt'
-      ];
-      return hasOnlyAllowedFields(requiredFields) &&
-             hasRequiredFields(requiredFields) &&
+      return data.size() == 5 &&
+             data.keys().hasOnly([
+               'editionId', 'totalPlays', 'scoreBuckets', 'roundStats', 'updatedAt'
+             ]) &&
              isValidEditionId(editionId) &&
-             data.editionId is string &&
              data.editionId == editionId &&
              data.totalPlays is int &&
              data.totalPlays >= 1 &&
-             isValidScoreBucketsSchema(data.scoreBuckets, data.totalPlays) &&
-             isValidRoundStatsSchema(data.roundStats, data.totalPlays) &&
+             data.scoreBuckets is map &&
+             data.scoreBuckets.size() == 16 &&
+             data.scoreBuckets.keys().hasOnly([
+               'b0', 'b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7',
+               'b8', 'b9', 'b10', 'b11', 'b12', 'b13', 'b14', 'b15'
+             ]) &&
+             data.roundStats is map &&
+             data.roundStats.size() == 5 &&
+             data.roundStats.keys().hasOnly(['R1', 'R2', 'R3', 'R4', 'R5']) &&
              data.updatedAt is timestamp &&
              data.updatedAt == request.time;
+    }
+
+    // On create: all 16 buckets are int >= 0, sum == 1, and targetBucket == 1
+    function isValidScoreBucketsCreate(b, targetBucket) {
+      return isValidBucketKey(targetBucket) &&
+             b[targetBucket] == 1 &&
+             b.b0 is int && b.b0 >= 0 && b.b1 is int && b.b1 >= 0 &&
+             b.b2 is int && b.b2 >= 0 && b.b3 is int && b.b3 >= 0 &&
+             b.b4 is int && b.b4 >= 0 && b.b5 is int && b.b5 >= 0 &&
+             b.b6 is int && b.b6 >= 0 && b.b7 is int && b.b7 >= 0 &&
+             b.b8 is int && b.b8 >= 0 && b.b9 is int && b.b9 >= 0 &&
+             b.b10 is int && b.b10 >= 0 && b.b11 is int && b.b11 >= 0 &&
+             b.b12 is int && b.b12 >= 0 && b.b13 is int && b.b13 >= 0 &&
+             b.b14 is int && b.b14 >= 0 && b.b15 is int && b.b15 >= 0 &&
+             (b.b0 + b.b1 + b.b2 + b.b3 + b.b4 + b.b5 + b.b6 + b.b7 +
+              b.b8 + b.b9 + b.b10 + b.b11 + b.b12 + b.b13 + b.b14 + b.b15) == 1;
+    }
+
+    // On update: only targetBucket may change and must increment by exactly +1
+    // (by induction from create, all other 15 buckets stay identical int >= 0 and sum == totalPlays)
+    function isValidScoreBucketsUpdate(newB, oldB, targetBucket) {
+      return isValidBucketKey(targetBucket) &&
+             newB.diff(oldB).affectedKeys().hasOnly([targetBucket]) &&
+             newB[targetBucket] is int &&
+             newB[targetBucket] == oldB[targetBucket] + 1;
+    }
+
+    function isValidRoundEntryCreate(entry, isCorrect) {
+      return entry is map &&
+             entry.size() == 2 &&
+             entry.keys().hasOnly(['attempts', 'correct']) &&
+             entry.attempts == 1 &&
+             entry.correct == (isCorrect ? 1 : 0);
+    }
+
+    function isValidRoundEntryUpdate(n, o, isCorrect, expectedAttempts) {
+      return n is map &&
+             n.size() == 2 &&
+             n.keys().hasOnly(['attempts', 'correct']) &&
+             n.attempts is int &&
+             n.correct is int &&
+             n.attempts == expectedAttempts &&
+             n.attempts == o.attempts + 1 &&
+             n.correct == o.correct + (isCorrect ? 1 : 0) &&
+             n.correct >= 0 &&
+             n.correct <= n.attempts;
     }
 
     function matchesSubmissionOnCreate(statsData, subData, editionId) {
       return subData.editionId == editionId &&
              subData.uid == request.auth.uid &&
-             isValidBucketKey(subData.bucket) &&
-             statsData.scoreBuckets[subData.bucket] == 1 &&
-             isValidRoundStatsCreate(statsData.roundStats, subData.roundOutcomes);
+             isValidScoreBucketsCreate(statsData.scoreBuckets, subData.bucket) &&
+             isValidRoundEntryCreate(statsData.roundStats.R1, subData.roundOutcomes.R1) &&
+             isValidRoundEntryCreate(statsData.roundStats.R2, subData.roundOutcomes.R2) &&
+             isValidRoundEntryCreate(statsData.roundStats.R3, subData.roundOutcomes.R3) &&
+             isValidRoundEntryCreate(statsData.roundStats.R4, subData.roundOutcomes.R4) &&
+             isValidRoundEntryCreate(statsData.roundStats.R5, subData.roundOutcomes.R5);
     }
 
     function matchesSubmissionOnUpdate(newStats, oldStats, subData, editionId) {
+      let nextPlays = newStats.totalPlays;
       return subData.editionId == editionId &&
              subData.uid == request.auth.uid &&
              isValidScoreBucketsUpdate(newStats.scoreBuckets, oldStats.scoreBuckets, subData.bucket) &&
-             isValidRoundStatsUpdate(newStats.roundStats, oldStats.roundStats, subData.roundOutcomes);
+             isValidRoundEntryUpdate(newStats.roundStats.R1, oldStats.roundStats.R1, subData.roundOutcomes.R1, nextPlays) &&
+             isValidRoundEntryUpdate(newStats.roundStats.R2, oldStats.roundStats.R2, subData.roundOutcomes.R2, nextPlays) &&
+             isValidRoundEntryUpdate(newStats.roundStats.R3, oldStats.roundStats.R3, subData.roundOutcomes.R3, nextPlays) &&
+             isValidRoundEntryUpdate(newStats.roundStats.R4, oldStats.roundStats.R4, subData.roundOutcomes.R4, nextPlays) &&
+             isValidRoundEntryUpdate(newStats.roundStats.R5, oldStats.roundStats.R5, subData.roundOutcomes.R5, nextPlays);
     }
 
     // Create requires a brand-new atomic submission for this edition + UID
@@ -322,10 +252,7 @@ service cloud.firestore {
     function isValidEditionStatsUpdate(editionId) {
       let subPath = submissionPath(editionId);
       return isValidEditionStats(request.resource.data, editionId) &&
-             areImmutableFieldsUnchanged(['editionId']) &&
-             request.resource.data.diff(resource.data).affectedKeys().hasOnly(
-               ['totalPlays', 'scoreBuckets', 'roundStats', 'updatedAt']
-             ) &&
+             request.resource.data.editionId == resource.data.editionId &&
              request.resource.data.totalPlays == resource.data.totalPlays + 1 &&
              !exists(subPath) &&
              existsAfter(subPath) &&
@@ -342,7 +269,7 @@ service cloud.firestore {
       // never allow probing other users' IDs or listing the collection.
       allow get: if isAuthenticated() &&
                     isOwnSubmissionId(submissionId) &&
-                    (resource == null || isDocOwner());
+                    (resource == null || resource.data.uid == request.auth.uid);
       allow list: if false;
 
       // Write-once submission strictly bound to caller's UID and editionId
