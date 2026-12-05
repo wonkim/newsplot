@@ -203,6 +203,27 @@ export function computeRadarStats(codeStats = {}) {
   return { axes, weakestCode };
 }
 
+export const DEFAULT_SHARE_URL = "https://wonkim.github.io/newsplot/";
+
+/**
+ * Resolve the canonical public URL to embed in shared result cards.
+ * Falls back to the production GitHub Pages URL during local development.
+ */
+export function resolveShareUrl(locationLike = null) {
+  if (
+    locationLike &&
+    (locationLike.protocol === "https:" || locationLike.protocol === "http:") &&
+    locationLike.hostname &&
+    locationLike.hostname !== "localhost" &&
+    locationLike.hostname !== "127.0.0.1" &&
+    !locationLike.hostname.endsWith(".local")
+  ) {
+    const pathname = locationLike.pathname || "/";
+    return `${locationLike.origin}${pathname}`;
+  }
+  return DEFAULT_SHARE_URL;
+}
+
 /**
  * Build spoiler-free clipboard share card matching GDD Section 6.2.
  */
@@ -213,7 +234,9 @@ export function buildShareText({
   rankName,
   streakDays,
   roundResults = [],
-  topPercent = null
+  topPercent = null,
+  shareUrl = DEFAULT_SHARE_URL,
+  includeUrl = true
 }) {
   const grid = roundResults.map((r) => r.emoji || "🟥").join(" ");
   const correctCount = roundResults.filter((r) => r.isCorrect).length;
@@ -222,10 +245,45 @@ export function buildShareText({
   const fakeTotal = roundResults.filter((r) => r.actualVerdict === "FAKE").length;
   const topSuffix = topPercent !== null && topPercent !== undefined ? ` · 🏆 전국 상위 ${topPercent}%` : "";
 
-  return [
+  const lines = [
     `📰 NewsPlot: 현실이 더 막장 (#${editionId})`,
     `점수: ${totalScore.toLocaleString("ko-KR")}/${maxScore.toLocaleString("ko-KR")}점 | 등급: ${rankName} 🔥${streakDays}일 연속`,
     grid,
     `판별률 ${accuracy}% · 모순 검거 ${pinpointHits}/${fakeTotal}${topSuffix}`
-  ].join("\n");
+  ];
+
+  if (includeUrl && shareUrl) {
+    lines.push(`👉 오늘 뉴스 감별 도전: ${shareUrl}`);
+  }
+
+  return lines.join("\n");
+}
+
+/**
+ * Build official Web Intent URLs for posting directly to Threads and X.
+ * Uses dedicated `url` params so each platform renders an Open Graph preview card
+ * without duplicating the link inside the prefilled text.
+ */
+export function buildSocialShareUrls({
+  text,
+  shareUrl = DEFAULT_SHARE_URL,
+  hashtags = ["NewsPlot", "현실이더막장", "팩트체크"]
+}) {
+  const threadsParams = new URLSearchParams({
+    text: `${text}\n👉 나도 도전하기:`,
+    url: shareUrl
+  });
+
+  const xParams = new URLSearchParams({
+    text: `${text}\n👉 나도 도전하기:`,
+    url: shareUrl
+  });
+  if (Array.isArray(hashtags) && hashtags.length > 0) {
+    xParams.set("hashtags", hashtags.join(","));
+  }
+
+  return {
+    threads: `https://www.threads.net/intent/post?${threadsParams.toString()}`,
+    x: `https://x.com/intent/post?${xParams.toString()}`
+  };
 }

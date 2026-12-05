@@ -1302,3 +1302,56 @@ dialog::backdrop {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Social Share Panel (Threads, X, Native Share) */
+.share-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.share-social-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.45rem;
+}
+
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-block-size: 44px;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.65rem;
+  border: 2px solid var(--border-ink);
+  font-size: 0.84rem;
+  font-weight: 800;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 100ms ease, filter 120ms ease;
+}
+
+.share-btn:hover {
+  filter: brightness(1.06);
+}
+
+.share-btn:active {
+  transform: translateY(1px);
+}
+
+.share-btn.is-threads {
+  background: var(--ink-primary);
+  color: var(--bg-surface);
+}
+
+.share-btn.is-x {
+  background: var(--bg-elevated);
+  color: var(--ink-primary);
+}
+
+.share-btn.is-native {
+  background: #fee500;
+  color: #191919;
+}

@@ -1,10 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  DEFAULT_SHARE_URL,
   buildShareText,
+  buildSocialShareUrls,
   calculateRoundScore,
   computeRadarStats,
-  getRankForXp
+  getRankForXp,
+  resolveShareUrl
 } from "../src/scoring.js";
 import {
   computePercentileFromBuckets,
@@ -131,9 +134,10 @@ test("buildShareText creates spoiler-free grid without fake headlines", () => {
   assert.match(text, /#2026-11-30/);
   assert.match(text, /🟩 🎯 🟩 🎯 🟨/);
   assert.match(text, /모순 검거 2\/3/);
+  assert.match(text, /https:\/\/wonkim\.github\.io\/newsplot\//);
   assert.doesNotMatch(text, /2,200만/);
 
-  const withPct = buildShareText({
+  const withoutUrl = buildShareText({
     editionId: "2026-11-30",
     totalScore: 1280,
     maxScore: 1500,
@@ -142,9 +146,36 @@ test("buildShareText creates spoiler-free grid without fake headlines", () => {
     roundResults: [
       { isCorrect: true, actualVerdict: "REAL", hitType: "REALITY_CHECK", emoji: "🟩" }
     ],
-    topPercent: 8
+    topPercent: 8,
+    includeUrl: false
   });
-  assert.match(withPct, /전국 상위 8%/);
+  assert.match(withoutUrl, /전국 상위 8%/);
+  assert.doesNotMatch(withoutUrl, /https:\/\//);
+});
+
+test("resolveShareUrl and buildSocialShareUrls produce valid Threads and X intents", () => {
+  assert.equal(resolveShareUrl({ protocol: "http:", hostname: "localhost", origin: "http://localhost:8766", pathname: "/" }), DEFAULT_SHARE_URL);
+  assert.equal(resolveShareUrl({ protocol: "http:", hostname: "127.0.0.1", origin: "http://127.0.0.1:8766", pathname: "/" }), DEFAULT_SHARE_URL);
+  assert.equal(
+    resolveShareUrl({ protocol: "https:", hostname: "wonkim.github.io", origin: "https://wonkim.github.io", pathname: "/newsplot/" }),
+    "https://wonkim.github.io/newsplot/"
+  );
+
+  const intents = buildSocialShareUrls({
+    text: "📰 NewsPlot (#2026-12-05)\n🟩 🎯",
+    shareUrl: DEFAULT_SHARE_URL
+  });
+  const threadsUrl = new URL(intents.threads);
+  assert.equal(threadsUrl.origin, "https://www.threads.net");
+  assert.equal(threadsUrl.pathname, "/intent/post");
+  assert.equal(threadsUrl.searchParams.get("url"), DEFAULT_SHARE_URL);
+  assert.match(threadsUrl.searchParams.get("text") || "", /#2026-12-05/);
+
+  const xUrl = new URL(intents.x);
+  assert.equal(xUrl.origin, "https://x.com");
+  assert.equal(xUrl.pathname, "/intent/post");
+  assert.equal(xUrl.searchParams.get("url"), DEFAULT_SHARE_URL);
+  assert.match(xUrl.searchParams.get("hashtags") || "", /NewsPlot/);
 });
 
 test("stats-math: scoreToBucket, nationwide percentile, and round community rate", () => {

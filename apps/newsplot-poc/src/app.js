@@ -2,10 +2,12 @@ import {
   FAKE_CODES,
   MANIPULATION_META,
   buildShareText,
+  buildSocialShareUrls,
   calculateRoundScore,
   computeRadarStats,
-  getRankForXp
-} from "./scoring.js";
+  getRankForXp,
+  resolveShareUrl
+} from "./scoring.js?v=5";
 import { soundEngine } from "./audio.js";
 import {
   COLOR_SCHEME_KEY,
@@ -1069,24 +1071,30 @@ class NewsPlotApp {
 
     const nw = this.nationwideResult;
     const topPercent = nw?.percentile?.topPercent ?? null;
+    const shareUrl = resolveShareUrl(window.location);
 
-    const handleShare = async () => {
-      const shareText = buildShareText({
-        editionId: this.edition.edition_id,
-        totalScore,
-        maxScore,
-        rankName: rank.current.name,
-        streakDays: this.state.streakDays,
-        roundResults: this.roundResults,
-        topPercent
-      });
+    const sharePayload = {
+      editionId: this.edition.edition_id,
+      totalScore,
+      maxScore,
+      rankName: rank.current.name,
+      streakDays: this.state.streakDays,
+      roundResults: this.roundResults,
+      topPercent,
+      shareUrl
+    };
+    const shareTextWithUrl = buildShareText({ ...sharePayload, includeUrl: true });
+    const shareTextBody = buildShareText({ ...sharePayload, includeUrl: false });
+    const socialUrls = buildSocialShareUrls({ text: shareTextBody, shareUrl });
+
+    const handleCopyShare = async () => {
       try {
-        await navigator.clipboard.writeText(shareText);
-        this.showToast("스포일러 없는 결과 카드가 클립보드에 복사되었습니다!");
+        await navigator.clipboard.writeText(shareTextWithUrl);
+        this.showToast("링크가 포함된 결과 카드가 클립보드에 복사되었습니다!");
       } catch {
         const ta = el("textarea", {
           className: "visually-hidden",
-          textContent: shareText
+          textContent: shareTextWithUrl
         });
         document.body.appendChild(ta);
         ta.select();
@@ -1095,6 +1103,51 @@ class NewsPlotApp {
         this.showToast("결과 카드를 복사했습니다!");
       }
     };
+
+    const handleNativeShare = async () => {
+      try {
+        await navigator.share({
+          title: `NewsPlot: 현실이 더 막장 (#${this.edition.edition_id})`,
+          text: shareTextBody,
+          url: shareUrl
+        });
+      } catch (err) {
+        if (err?.name !== "AbortError") {
+          await handleCopyShare();
+        }
+      }
+    };
+
+    const socialButtons = [
+      el("a", {
+        className: "share-btn is-threads",
+        href: socialUrls.threads,
+        target: "_blank",
+        rel: "noopener noreferrer",
+        "aria-label": "Threads에 결과 카드와 링크 바로 올리기",
+        textContent: "🧵 Threads 올리기"
+      }),
+      el("a", {
+        className: "share-btn is-x",
+        href: socialUrls.x,
+        target: "_blank",
+        rel: "noopener noreferrer",
+        "aria-label": "X에 결과 카드와 링크 바로 올리기",
+        textContent: "𝕏 X에 올리기"
+      })
+    ];
+
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      socialButtons.push(
+        el("button", {
+          type: "button",
+          className: "share-btn is-native",
+          "aria-label": "카카오톡 등 설치된 앱으로 바로 공유",
+          textContent: "📤 카톡·앱 공유",
+          onClick: handleNativeShare
+        })
+      );
+    }
 
     const node = el("div", { className: "stack-md" }, [
       el("section", { className: "paper-card stack-sm" }, [
@@ -1115,12 +1168,15 @@ class NewsPlotApp {
           textContent: `누적 ${this.state.xp} XP · 연속 출석 ${this.state.streakDays}일 · 도감 해금 ${Object.keys(this.state.almanac).length}건`
         }),
         this.renderNationwideCard(nw),
-        el("button", {
-          type: "button",
-          className: "primary-cta",
-          textContent: "📋 카톡/SNS 결과 카드 복사",
-          onClick: handleShare
-        })
+        el("div", { className: "share-panel" }, [
+          el("button", {
+            type: "button",
+            className: "primary-cta",
+            textContent: "📋 카톡/SNS 결과 카드 복사 (링크 포함)",
+            onClick: handleCopyShare
+          }),
+          el("div", { className: "share-social-row" }, socialButtons)
+        ])
       ]),
 
       el("section", { className: "paper-card stack-sm" }, [
