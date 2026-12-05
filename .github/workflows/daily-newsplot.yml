@@ -17,14 +17,20 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
+  pages: write
+  id-token: write
 
 jobs:
-  build-daily-edition:
+  build-and-commit:
     runs-on: ubuntu-latest
+    outputs:
+      published: ${{ steps.git_push.outputs.published }}
+      edition_date: ${{ steps.meta.outputs.edition_date }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -56,7 +62,7 @@ jobs:
             --date "${{ steps.meta.outputs.edition_date }}" \
             --days 2 \
             --model "${{ steps.meta.outputs.model }}" \
-            --pr-summary-output /tmp/newsplot-pr-summary.md
+            --pr-summary-output "$GITHUB_STEP_SUMMARY"
 
       - name: Validate generated edition (V1-V8 + S1)
         run: |
@@ -69,17 +75,51 @@ jobs:
           python3 -m unittest discover -s scripts/tests -v
           node --test apps/newsplot-poc/tests/scoring.test.mjs
 
-      - name: Create daily review Pull Request
-        uses: peter-evans/create-pull-request@v7
+      - name: Commit and push daily edition to main
+        id: git_push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add \
+            apps/newsplot-poc/data/editions/ \
+            data/used-urls.json \
+            "data/${{ steps.meta.outputs.edition_date }}-raw-issues.json"
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "feat(newsplot): publish daily edition ${{ steps.meta.outputs.edition_date }}"
+            git pull --rebase origin main
+            git push origin main
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy-pages:
+    needs: build-and-commit
+    if: needs.build-and-commit.outputs.published == 'true'
+    concurrency:
+      group: "pages"
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout updated main
+        uses: actions/checkout@v4
         with:
-          branch: "newsplot/daily-${{ steps.meta.outputs.edition_date }}"
-          title: "📰 NewsPlot Daily Edition #${{ steps.meta.outputs.edition_date }}"
-          commit-message: "feat(newsplot): add daily edition ${{ steps.meta.outputs.edition_date }}"
-          body-path: /tmp/newsplot-pr-summary.md
-          labels: |
-            newsplot-daily
-            automated
-          add-paths: |
-            apps/newsplot-poc/data/editions/
-            data/used-urls.json
-            data/${{ steps.meta.outputs.edition_date }}-raw-issues.json
+          ref: main
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload static NewsPlot artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "apps/newsplot-poc"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

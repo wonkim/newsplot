@@ -20,7 +20,7 @@ IdeaCollector/
 │               └── report_template.md            # 표준 한국어 리포트 템플릿
 ├── .github/
 │   └── workflows/
-│       ├── daily-newsplot.yml                    # 매일 06:00 KST 데일리 에디션 자동 생성 PR 워크플로우
+│       ├── daily-newsplot.yml                    # 매일 06:00 KST 데일리 에디션 자동 생성·커밋·Pages 무인 게시
 │       └── deploy-pages.yml                      # apps/newsplot-poc GitHub Pages 무료 정적 배포
 ├── apps/
 │   └── newsplot-poc/                             # "NewsPlot: 현실이 더 막장" 플레이어블 웹 PoC

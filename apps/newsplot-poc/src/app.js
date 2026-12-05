@@ -122,7 +122,7 @@ class NewsPlotApp {
 
   async loadEditionsCatalog() {
     try {
-      const idxResp = await fetch("./data/editions/index.json");
+      const idxResp = await fetch("./data/editions/index.json", { cache: "no-cache" });
       if (idxResp.ok) {
         this.editionIndex = await idxResp.json();
       }
