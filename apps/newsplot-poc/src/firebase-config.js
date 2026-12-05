@@ -1,15 +1,17 @@
 /**
- * Firebase Web App configuration for NewsPlot nationwide percentile statistics.
+ * Firebase Web App configuration for NewsPlot nationwide percentile statistics
+ * (Project: newsplot-web / #933209445998).
  *
- * Replace the placeholder values below with your Firebase Web App config
- * (Firebase Console -> Project Settings -> Your apps -> Web app).
- * Until configured, NewsPlot runs cleanly in offline/local-only mode.
+ * Note: Firebase Web SDK config values are public client identifiers.
+ * Data write/read security is enforced server-side by firestore.rules.
  */
 export const FIREBASE_CONFIG = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  appId: ""
+  apiKey: "AIzaSyDlvJ2g6-qKhHI2RgiuD11e3lty9ufYg0g",
+  authDomain: "newsplot-web.firebaseapp.com",
+  projectId: "newsplot-web",
+  storageBucket: "newsplot-web.firebasestorage.app",
+  messagingSenderId: "933209445998",
+  appId: "1:933209445998:web:12a50a0fb352edcbf9787f"
 };
 
 export function isFirebaseConfigured(config = FIREBASE_CONFIG) {
