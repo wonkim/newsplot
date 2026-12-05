@@ -91,7 +91,7 @@ export async function submitEditionRun({ editionId, score, roundResults }) {
   try {
     const clients = await getFirebaseClients();
     const uid = await ensureAnonymousUid(clients);
-    const { doc, increment, runTransaction, serverTimestamp } = clients.fsMod;
+    const { doc, runTransaction, serverTimestamp } = clients.fsMod;
 
     const safeScore = Math.max(0, Math.min(1600, Math.round(Number(score) || 0)));
     const bucket = scoreToBucket(safeScore);
@@ -149,22 +149,10 @@ export async function submitEditionRun({ editionId, score, roundResults }) {
         };
       } else {
         const current = statsSnap.data();
-        const updates = {
-          totalPlays: increment(1),
-          [`scoreBuckets.${bucket}`]: increment(1),
-          updatedAt: serverTimestamp()
-        };
-        for (const rk of ROUND_KEYS) {
-          updates[`roundStats.${rk}.attempts`] = increment(1);
-          if (roundOutcomes[rk]) {
-            updates[`roundStats.${rk}.correct`] = increment(1);
-          }
-        }
-        tx.update(statsRef, updates);
-
-        // Compute optimistic post-transaction view locally without an extra read
-        const nextBuckets = { ...(current.scoreBuckets || createEmptyBuckets()) };
+        const nextTotalPlays = (Number(current.totalPlays) || 0) + 1;
+        const nextBuckets = { ...createEmptyBuckets(), ...(current.scoreBuckets || {}) };
         nextBuckets[bucket] = (Number(nextBuckets[bucket]) || 0) + 1;
+
         const nextRoundStats = {};
         for (const rk of ROUND_KEYS) {
           const prev = current.roundStats?.[rk] || { attempts: 0, correct: 0 };
@@ -173,9 +161,19 @@ export async function submitEditionRun({ editionId, score, roundResults }) {
             correct: (Number(prev.correct) || 0) + (roundOutcomes[rk] ? 1 : 0)
           };
         }
+
+        // Send explicit computed integer maps inside the atomic transaction
+        // so firestore.rules MapDiff & sum invariants evaluate cleanly.
+        tx.update(statsRef, {
+          totalPlays: nextTotalPlays,
+          scoreBuckets: nextBuckets,
+          roundStats: nextRoundStats,
+          updatedAt: serverTimestamp()
+        });
+
         finalStats = {
           editionId,
-          totalPlays: (Number(current.totalPlays) || 0) + 1,
+          totalPlays: nextTotalPlays,
           scoreBuckets: nextBuckets,
           roundStats: nextRoundStats
         };
@@ -193,6 +191,7 @@ export async function submitEditionRun({ editionId, score, roundResults }) {
       percentile
     };
   } catch (err) {
+    console.warn("[NewsPlot stats] submitEditionRun failed:", err?.code || "", err?.message || err);
     return {
       status: "error",
       percentile: null,

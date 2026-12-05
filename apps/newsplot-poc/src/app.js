@@ -1190,15 +1190,20 @@ class NewsPlotApp {
       });
     });
 
-    return el("div", { className: "percentile-banner" }, [
-      el("strong", {
-        textContent: `🏆 오늘 전국 상위 ${p.topPercent}% (총 ${p.totalPlays.toLocaleString("ko-KR")}명 참여)`
-      }),
-      el("small", {
-        textContent: nw.alreadySubmitted
+    const headlineText =
+      p.totalPlays === 1
+        ? "🏆 오늘의 첫 번째 감별사! (총 1명 참여)"
+        : `🏆 오늘 전국 상위 ${p.topPercent}% (총 ${p.totalPlays.toLocaleString("ko-KR")}명 참여)`;
+    const subText =
+      p.totalPlays === 1
+        ? "첫 번째 기록이 실시간 반영되었습니다! 다른 플레이어가 참여하면 전국 백분위가 자동 갱신됩니다."
+        : nw.alreadySubmitted
           ? `전체 참여자의 ${p.betterThanPct}%보다 높은 점수입니다 · 초회 기록 기준 집계`
-          : `전체 참여자의 ${p.betterThanPct}%보다 높은 점수입니다 · 내 기록이 실시간 반영되었습니다!`
-      }),
+          : `전체 참여자의 ${p.betterThanPct}%보다 높은 점수입니다 · 내 기록이 실시간 반영되었습니다!`;
+
+    return el("div", { className: "percentile-banner" }, [
+      el("strong", { textContent: headlineText }),
+      el("small", { textContent: subText }),
       el("div", { className: "hist-chart", role: "img", "aria-label": "오늘의 전국 점수 분포 막대 그래프" }, bars),
       el("div", { className: "hist-axis" }, [
         el("span", { textContent: "0점" }),
