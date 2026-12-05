@@ -7,7 +7,7 @@ import {
   computeRadarStats,
   getRankForXp,
   resolveShareUrl
-} from "./scoring.js?v=5";
+} from "./scoring.js?v=6";
 import { soundEngine } from "./audio.js";
 import {
   COLOR_SCHEME_KEY,

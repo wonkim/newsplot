@@ -7,7 +7,8 @@ import {
   calculateRoundScore,
   computeRadarStats,
   getRankForXp,
-  resolveShareUrl
+  resolveShareUrl,
+  sanitizeForThreadsIntent
 } from "../src/scoring.js";
 import {
   computePercentileFromBuckets,
@@ -162,14 +163,20 @@ test("resolveShareUrl and buildSocialShareUrls produce valid Threads and X inten
   );
 
   const intents = buildSocialShareUrls({
-    text: "📰 NewsPlot (#2026-12-05)\n🟩 🎯",
+    text: "📰 NewsPlot (#2026-12-05)\n🟩 🎯 🟨 🟥 · 🏆 전국 상위 10% 🔥3일 연속",
     shareUrl: DEFAULT_SHARE_URL
   });
   const threadsUrl = new URL(intents.threads);
-  assert.equal(threadsUrl.origin, "https://www.threads.net");
+  assert.equal(threadsUrl.origin, "https://www.threads.com");
   assert.equal(threadsUrl.pathname, "/intent/post");
   assert.equal(threadsUrl.searchParams.get("url"), DEFAULT_SHARE_URL);
-  assert.match(threadsUrl.searchParams.get("text") || "", /#2026-12-05/);
+  const threadsText = threadsUrl.searchParams.get("text") || "";
+  assert.match(threadsText, /#2026-12-05/);
+  assert.match(threadsText, /✅ ⭐ ✨ ❌/);
+  for (const ch of threadsText) {
+    assert.ok(ch.codePointAt(0) <= 0xffff, `Expected BMP-only char for Threads, got U+${ch.codePointAt(0).toString(16)}`);
+  }
+  assert.equal(sanitizeForThreadsIntent("📰 테스트 🚀"), "■ 테스트 ");
 
   const xUrl = new URL(intents.x);
   assert.equal(xUrl.origin, "https://x.com");

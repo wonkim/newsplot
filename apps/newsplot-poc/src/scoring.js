@@ -259,6 +259,34 @@ export function buildShareText({
   return lines.join("\n");
 }
 
+const THREADS_BMP_EMOJI_MAP = new Map([
+  ["📰", "■"],
+  ["🔥", "⚡"],
+  ["🟩", "✅"],
+  ["🎯", "⭐"],
+  ["🟨", "✨"],
+  ["🟥", "❌"],
+  ["🏆", "★"],
+  ["👉", "▶"]
+]);
+
+/**
+ * Threads Web Intent query parser corrupts 4-byte UTF-8 (astral plane, > U+FFFF)
+ * emojis into U+FFFD ('\uFFFD'). Map them to crisp BMP (<= U+FFFF, 3-byte UTF-8)
+ * symbols so Threads posts render cleanly alongside Korean text.
+ */
+export function sanitizeForThreadsIntent(text) {
+  let out = "";
+  for (const ch of String(text || "")) {
+    if (THREADS_BMP_EMOJI_MAP.has(ch)) {
+      out += THREADS_BMP_EMOJI_MAP.get(ch);
+    } else if (ch.codePointAt(0) <= 0xffff) {
+      out += ch;
+    }
+  }
+  return out;
+}
+
 /**
  * Build official Web Intent URLs for posting directly to Threads and X.
  * Uses dedicated `url` params so each platform renders an Open Graph preview card
@@ -269,10 +297,10 @@ export function buildSocialShareUrls({
   shareUrl = DEFAULT_SHARE_URL,
   hashtags = ["NewsPlot", "현실이더막장", "팩트체크"]
 }) {
-  const threadsParams = new URLSearchParams({
-    text: `${text}\n👉 나도 도전하기:`,
-    url: shareUrl
-  });
+  const threadsText = sanitizeForThreadsIntent(`${text}\n▶ 오늘 뉴스 감별 도전하기`);
+  const threadsUrl =
+    `https://www.threads.com/intent/post?text=${encodeURIComponent(threadsText)}` +
+    `&url=${encodeURIComponent(shareUrl)}`;
 
   const xParams = new URLSearchParams({
     text: `${text}\n👉 나도 도전하기:`,
@@ -283,7 +311,7 @@ export function buildSocialShareUrls({
   }
 
   return {
-    threads: `https://www.threads.net/intent/post?${threadsParams.toString()}`,
+    threads: threadsUrl,
     x: `https://x.com/intent/post?${xParams.toString()}`
   };
 }
