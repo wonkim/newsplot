@@ -2,8 +2,10 @@ name: Daily NewsPlot Edition Builder
 
 on:
   schedule:
-    # 06:00 Asia/Seoul (21:00 UTC previous day)
-    - cron: "0 21 * * *"
+    # 05:17 Asia/Seoul (20:17 UTC previous day) — off-peak primary run
+    - cron: "17 20 * * *"
+    # 06:43 Asia/Seoul (21:43 UTC previous day) — backup run (skips if already published)
+    - cron: "43 21 * * *"
   workflow_dispatch:
     inputs:
       edition_date:
@@ -14,6 +16,11 @@ on:
         description: "Gemini model ID (e.g. gemini-4-hydrogen or gemini-2.5-flash)"
         required: false
         default: "gemini-4-hydrogen"
+      force_rebuild:
+        description: "Rebuild even if edition file already exists"
+        type: boolean
+        required: false
+        default: true
 
 permissions:
   contents: write
@@ -23,8 +30,11 @@ permissions:
 jobs:
   build-and-commit:
     runs-on: ubuntu-latest
+    concurrency:
+      group: "daily-newsplot-build"
+      cancel-in-progress: false
     outputs:
-      published: ${{ steps.git_push.outputs.published }}
+      published: ${{ steps.git_push.outputs.published || 'false' }}
       edition_date: ${{ steps.meta.outputs.edition_date }}
     steps:
       - name: Checkout repository
@@ -42,7 +52,7 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Resolve edition date (KST)
+      - name: Resolve edition date (KST) & check idempotency
         id: meta
         run: |
           if [ -n "${{ github.event.inputs.edition_date }}" ]; then
@@ -51,10 +61,21 @@ jobs:
             EDITION_DATE="$(TZ=Asia/Seoul date +%Y-%m-%d)"
           fi
           MODEL="${{ github.event.inputs.model || vars.GEMINI_MODEL || 'gemini-4-hydrogen' }}"
+          EDITION_FILE="apps/newsplot-poc/data/editions/${EDITION_DATE}.json"
+          FORCE_REBUILD="${{ github.event_name == 'workflow_dispatch' && github.event.inputs.force_rebuild != 'false' }}"
+
+          SHOULD_BUILD="true"
+          if [ -f "${EDITION_FILE}" ] && [ "${FORCE_REBUILD}" != "true" ]; then
+            SHOULD_BUILD="false"
+            echo "⏭️ Edition \`${EDITION_DATE}\` already exists at \`${EDITION_FILE}\` — skipping scheduled backup run (0 Gemini API tokens used)." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
           echo "edition_date=${EDITION_DATE}" >> "$GITHUB_OUTPUT"
           echo "model=${MODEL}" >> "$GITHUB_OUTPUT"
+          echo "should_build=${SHOULD_BUILD}" >> "$GITHUB_OUTPUT"
 
       - name: Run Option A daily edition pipeline
+        if: steps.meta.outputs.should_build == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
@@ -65,17 +86,20 @@ jobs:
             --pr-summary-output "$GITHUB_STEP_SUMMARY"
 
       - name: Validate generated edition (V1-V8 + S1)
+        if: steps.meta.outputs.should_build == 'true'
         run: |
           python3 scripts/validate_edition.py \
             "apps/newsplot-poc/data/editions/${{ steps.meta.outputs.edition_date }}.json" \
             --raw-dataset "data/${{ steps.meta.outputs.edition_date }}-raw-issues.json"
 
       - name: Run Python & JS unit tests
+        if: steps.meta.outputs.should_build == 'true'
         run: |
           python3 -m unittest discover -s scripts/tests -v
           node --test apps/newsplot-poc/tests/scoring.test.mjs
 
       - name: Commit and push daily edition to main
+        if: steps.meta.outputs.should_build == 'true'
         id: git_push
         run: |
           git config user.name "github-actions[bot]"
