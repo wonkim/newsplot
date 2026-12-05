@@ -17,7 +17,7 @@ import {
 } from "./storage.js";
 import { renderRadarFigure } from "./radar.js";
 import { computeRoundCommunityRate } from "./stats-math.js";
-import { fetchEditionStats, submitEditionRun } from "./stats-service.js";
+import { fetchEditionStats, submitEditionRun } from "./stats-service.js?v=3";
 
 const TOOL_ORDER = [
   { key: "source_trace", icon: "🏛️", label: "출처 계보" },
