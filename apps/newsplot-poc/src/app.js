@@ -570,8 +570,10 @@ class NewsPlotApp {
     saveState(this.state);
     this.updateHeaderChrome();
 
-    if (outcome.isCorrect) {
+    if (outcome.hitType === "PINPOINT_HIT" || outcome.hitType === "REALITY_CHECK") {
       soundEngine.deskBell();
+    } else if (outcome.isCorrect) {
+      soundEngine.forensicPing();
     } else {
       soundEngine.wrongBuzz();
     }
@@ -855,7 +857,7 @@ class NewsPlotApp {
   renderPinpointing() {
     const round = this.currentRound();
 
-    const segButtons = round.article_card.segments.map((seg) =>
+    const segButtons = round.article_card.segments.map((seg, idx) =>
       el("button", {
         type: "button",
         className: "segment-btn",
@@ -865,7 +867,14 @@ class NewsPlotApp {
           soundEngine.paperSlide();
           this.render();
         }
-      }, [seg.text])
+      }, [
+        el("span", { className: "segment-num-badge", textContent: `${idx + 1}번` }),
+        seg.text
+      ])
+    );
+
+    const selectedSegIdx = round.article_card.segments.findIndex(
+      (s) => s.segment_id === this.selectedSegmentId
     );
 
     const codeButtons = FAKE_CODES.map((code) => {
@@ -894,7 +903,7 @@ class NewsPlotApp {
         el("div", { className: "pinpoint-status-row" }, [
           el("span", {
             className: `step-pill ${this.selectedSegmentId ? "is-done" : ""}`,
-            textContent: this.selectedSegmentId ? "1. 문장 선택 ✓" : "1. 의심 문장 탭 ○"
+            textContent: selectedSegIdx >= 0 ? `1. ${selectedSegIdx + 1}번 문장 선택 ✓` : "1. 의심 문장 탭 ○"
           }),
           el("span", {
             className: `step-pill ${this.selectedCode ? "is-done" : ""}`,
@@ -933,15 +942,45 @@ class NewsPlotApp {
     const out = this.lastRoundOutcome;
     const round = out.round;
     const isNextLast = this.roundIndex + 1 >= this.activeRounds.length;
-
-    let bannerTitle = "아쉽게 속았습니다!";
-    if (out.hitType === "PINPOINT_HIT") bannerTitle = "🎯 검거 성공! PINPOINT HIT";
-    else if (out.hitType === "REALITY_CHECK") bannerTitle = "🟩 현실 감각 적중! REAL";
-    else if (out.hitType === "PARTIAL_HIT" || out.hitType === "VERDICT_ONLY") {
-      bannerTitle = "🟨 판정 적중! 모순 포인트 확인";
-    }
-
     const meta = MANIPULATION_META[round.manipulation_code];
+
+    const segments = round.article_card.segments || [];
+    const findSegInfo = (segId) => {
+      const idx = segments.findIndex((s) => s.segment_id === segId);
+      if (idx < 0) return null;
+      return { num: idx + 1, text: segments[idx].text, segmentId: segId };
+    };
+
+    const isFakeRoundChecked =
+      out.playerVerdict === "FAKE" && round.verdict === "FAKE" && Boolean(round.pinpoint);
+    const validSegs = isFakeRoundChecked
+      ? new Set([
+          round.pinpoint.target_segment_id,
+          ...(round.pinpoint.acceptable_segment_ids || [])
+        ])
+      : new Set();
+    const segOk = isFakeRoundChecked ? validSegs.has(out.selectedSegmentId) : false;
+    const codeOk = isFakeRoundChecked ? out.selectedCode === round.manipulation_code : false;
+    const pickedSeg = isFakeRoundChecked ? findSegInfo(out.selectedSegmentId) : null;
+    const targetSeg = isFakeRoundChecked ? findSegInfo(round.pinpoint.target_segment_id) : null;
+
+    let bannerClass = "is-miss";
+    let bannerTitle = "🟥 아쉽게 속았습니다!";
+    if (out.hitType === "PINPOINT_HIT") {
+      bannerClass = "is-win";
+      bannerTitle = "🎯 검거 성공! PINPOINT HIT";
+    } else if (out.hitType === "REALITY_CHECK") {
+      bannerClass = "is-win";
+      bannerTitle = "🟩 현실 감각 적중! REAL";
+    } else if (out.hitType === "PARTIAL_HIT") {
+      bannerClass = "is-partial";
+      bannerTitle = segOk
+        ? "🟨 부분 적중 · 문장 일치 / 수법 불일치"
+        : "🟨 부분 적중 · 수법 일치 / 문장 위치 불일치";
+    } else if (out.hitType === "VERDICT_ONLY") {
+      bannerClass = "is-partial";
+      bannerTitle = "🟨 가짜 판별만 적중 (문장·수법 불일치)";
+    }
 
     const diffSection =
       round.diff_spans.length > 0
@@ -958,33 +997,51 @@ class NewsPlotApp {
             el("small", { textContent: meta.description, style: "color: var(--ink-muted);" })
           ]);
 
-    const pinpointFeedbackRow =
-      out.playerVerdict === "FAKE" && round.verdict === "FAKE" && round.pinpoint
-        ? (() => {
-            const validSegs = new Set([
-              round.pinpoint.target_segment_id,
-              ...(round.pinpoint.acceptable_segment_ids || [])
-            ]);
-            const segOk = validSegs.has(out.selectedSegmentId);
-            const codeOk = out.selectedCode === round.manipulation_code;
-            return el("div", { className: "pinpoint-check-row" }, [
-              el("span", {
-                className: `tag-pill ${segOk ? "is-real" : "is-amber"}`,
-                textContent: segOk ? "🖍️ 문장 위치 적중 (+50)" : `🖍️ 정답 위치: ${round.pinpoint.target_segment_id}`
+    const pinpointFeedbackRow = isFakeRoundChecked
+      ? (() => {
+          const pickedCodeMeta = out.selectedCode ? MANIPULATION_META[out.selectedCode] : null;
+          const pickedNumLabel = pickedSeg ? `${pickedSeg.num}번` : "미선택";
+          const targetNumLabel = targetSeg ? `${targetSeg.num}번` : round.pinpoint.target_segment_id;
+          return el("div", { className: "pinpoint-check-row" }, [
+            el("span", {
+              className: `tag-pill ${segOk ? "is-real" : "is-fake"}`,
+              textContent: segOk
+                ? `🖍️ 문장 위치 적중 (${targetNumLabel} 문장, +50)`
+                : `❌ 문장 불일치 (내 선택: ${pickedNumLabel} → 정답: ${targetNumLabel}, +0)`
+            }),
+            el("span", {
+              className: `tag-pill ${codeOk ? "is-real" : "is-fake"}`,
+              textContent: codeOk
+                ? `🏷️ 수법 유형 적중 (${round.manipulation_code}, +50)`
+                : `❌ 수법 불일치 (내 선택: ${pickedCodeMeta ? `${out.selectedCode} ${pickedCodeMeta.shortLabel}` : "없음"} → 정답: ${round.manipulation_code} ${meta.shortLabel}, +0)`
+            })
+          ]);
+        })()
+      : null;
+
+    const pinpointMismatchBox =
+      isFakeRoundChecked && !segOk && pickedSeg && targetSeg
+        ? el("div", { className: "pinpoint-mismatch-box" }, [
+            el("div", { className: "mismatch-item is-picked" }, [
+              el("strong", {
+                textContent: `❌ 내가 지목한 ${pickedSeg.num}번 문장은 실제 사실이었습니다`
               }),
-              el("span", {
-                className: `tag-pill ${codeOk ? "is-real" : "is-amber"}`,
-                textContent: codeOk
-                  ? `🏷️ 수법 유형 적중 (${round.manipulation_code}, +50)`
-                  : `🏷️ 정답 유형: ${round.manipulation_code} (${meta.shortLabel})`
-              })
-            ]);
-          })()
+              el("p", { textContent: `"${pickedSeg.text}"` })
+            ]),
+            el("div", { className: "mismatch-item is-target" }, [
+              el("strong", {
+                textContent: `🎯 실제 AI 조작은 ${targetSeg.num}번 문장에 있었습니다`
+              }),
+              el("p", { textContent: `"${targetSeg.text}"` })
+            ])
+          ])
         : null;
+
+    const isFullHit = out.hitType === "PINPOINT_HIT" || out.hitType === "REALITY_CHECK";
 
     const node = el("div", { className: "stack-md" }, [
       this.renderRoundHud(),
-      el("div", { className: `result-banner ${out.isCorrect ? "is-win" : "is-miss"}` }, [
+      el("div", { className: `result-banner ${bannerClass}` }, [
         el("span", { className: "result-banner-title", textContent: bannerTitle }),
         el("span", { className: "result-score-pill", textContent: `+${out.total}점` })
       ]),
@@ -999,7 +1056,7 @@ class NewsPlotApp {
 
         out.isCorrect
           ? el("div", {
-              className: "tag-pill is-real",
+              className: `tag-pill ${isFullHit ? "is-real" : "is-amber"}`,
               textContent: `기본 +${out.verdictPoints} · 모순/현실 +${out.pinpointPoints} · 돋보기절약 +${out.clueBonus} · 콤보 ×${out.multiplier}`
             })
           : el("div", {
@@ -1008,6 +1065,7 @@ class NewsPlotApp {
             }),
 
         pinpointFeedbackRow,
+        pinpointMismatchBox,
 
         (() => {
           const rk = `R${round.round_number}`;

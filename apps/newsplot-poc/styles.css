@@ -694,6 +694,19 @@ button {
   font-weight: 700;
 }
 
+.segment-num-badge {
+  display: inline-block;
+  margin-right: 0.45rem;
+  padding: 0.08rem 0.4rem;
+  border-radius: 0.3rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  vertical-align: 0.06em;
+}
+
 /* Verify Tools */
 .tools-panel {
   border-top: 1px dashed var(--border-soft);
@@ -879,9 +892,50 @@ button {
   color: var(--color-real);
 }
 
+.result-banner.is-partial {
+  background: var(--color-amber-soft);
+  color: var(--color-amber);
+}
+
 .result-banner.is-miss {
   background: var(--color-fake-soft);
   color: var(--color-fake);
+}
+
+.pinpoint-mismatch-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.6rem;
+  border: 1.5px solid var(--border-soft);
+  background: var(--bg-elevated);
+  font-size: 0.84rem;
+}
+
+.mismatch-item {
+  padding-left: 0.55rem;
+  border-left: 3px solid var(--border-soft);
+}
+
+.mismatch-item.is-picked {
+  border-left-color: var(--color-fake);
+}
+
+.mismatch-item.is-target {
+  border-left-color: var(--color-real);
+}
+
+.mismatch-item strong {
+  display: block;
+  font-size: 0.78rem;
+  margin-bottom: 0.15rem;
+}
+
+.mismatch-item p {
+  margin: 0;
+  color: var(--ink-muted);
+  line-height: 1.45;
 }
 
 .result-banner-title {
