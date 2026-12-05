@@ -1,0 +1,373 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model (NewsPlot — Nationwide Percentile Statistics)
+// ===============================================================
+//
+// Authentication:
+//   - Players sign in silently via Firebase Anonymous Auth
+//     (request.auth != null && request.auth.uid != null).
+//
+// Collection: edition_submissions
+// Document ID: {editionId}_{uid}
+//   - editionId: YYYY-MM-DD (regex ^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$)
+//   - uid: Firebase Auth UID (1..128 chars)
+// Lifecycle: Write-once (create only; update and delete are always denied).
+// Access: Private per-user single-document `get` (no `list`).
+// Fields (all required; no extraneous fields allowed):
+//   - editionId: string (required, immutable, length 10, YYYY-MM-DD) - Daily edition ID
+//   - uid: string (required, immutable, == request.auth.uid) - Submitting anonymous UID
+//   - score: int (required, immutable, 0 <= score <= 1600) - Total 5-round score
+//   - bucket: string (required, immutable, ^b([0-9]|1[0-5])$, must match score/100 clamped to b15)
+//   - roundOutcomes: map (required, immutable, exact keys R1..R5, each value bool)
+//   - createdAt: timestamp (required, immutable, == request.time via serverTimestamp())
+//
+// Collection: edition_stats
+// Document ID: {editionId} (YYYY-MM-DD)
+// Lifecycle: Created/incremented ONLY inside the same atomic transaction/batch
+//            that creates the caller's one-time `edition_submissions/{editionId}_{uid}`
+//            document. Delete is always denied.
+// Access: Public single-document `get` for valid edition IDs (no `list`);
+//         contains strictly aggregate counters and zero PII.
+// Fields (all required; no extraneous fields allowed):
+//   - editionId: string (required, immutable, == document ID, YYYY-MM-DD)
+//   - totalPlays: int (required, >= 1; == 1 on create, +1 per atomic submission on update)
+//   - scoreBuckets: map (required, exact keys b0..b15, non-negative ints summing to totalPlays;
+//                        only the submission's `bucket` increments by +1)
+//   - roundStats: map (required, exact keys R1..R5, each a map { attempts: int, correct: int }
+//                      with attempts == totalPlays and 0 <= correct <= attempts;
+//                      attempts increments by +1 and correct increments by 0 or +1 matching
+//                      submission's roundOutcomes)
+//   - updatedAt: timestamp (required, == request.time via serverTimestamp())
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Standard Helper Functions
+    // ===============================================================
+
+    // Check if the caller is authenticated with a valid UID
+    function isAuthenticated() {
+      return request.auth != null &&
+             request.auth.uid != null &&
+             request.auth.uid is string &&
+             request.auth.uid.size() > 0 &&
+             request.auth.uid.size() <= 128;
+    }
+
+    // Check if caller owns a user-scoped ID
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Check if caller owns the existing document via its uid field
+    function isDocOwner() {
+      return isAuthenticated() &&
+             resource != null &&
+             resource.data.uid == request.auth.uid;
+    }
+
+    // Verify uid matches caller on create
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+             request.resource.data.uid == request.auth.uid;
+    }
+
+    // Ensure uid cannot be modified on update
+    function uidNotModified() {
+      return !('uid' in request.resource.data) ||
+             request.resource.data.uid == resource.data.uid;
+    }
+
+    // Validate required fields exist
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate document contains only allowed fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate immutable fields are not modified on update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Validate non-negative integer
+    function isNonNegInt(val) {
+      return val is int && val >= 0;
+    }
+
+    // Convert boolean to integer delta (1 or 0)
+    function boolToInt(flag) {
+      return flag ? 1 : 0;
+    }
+
+    // ===============================================================
+    // Domain Constants & Format Helpers
+    // ===============================================================
+
+    function bucketKeys() {
+      return [
+        'b0', 'b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7',
+        'b8', 'b9', 'b10', 'b11', 'b12', 'b13', 'b14', 'b15'
+      ];
+    }
+
+    function roundKeys() {
+      return ['R1', 'R2', 'R3', 'R4', 'R5'];
+    }
+
+    // Validate YYYY-MM-DD format (exact length 10, valid month 01-12 and day 01-31)
+    function isValidEditionId(editionId) {
+      return editionId is string &&
+             editionId.size() == 10 &&
+             editionId.matches('^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$');
+    }
+
+    // Validate bucket key format (b0..b15)
+    function isValidBucketKey(bucket) {
+      return bucket is string &&
+             bucket.size() >= 2 &&
+             bucket.size() <= 3 &&
+             bucket.matches('^b([0-9]|1[0-5])$');
+    }
+
+    // Map score (0..1600) to expected 100-point histogram bucket (matches stats-math.js)
+    function expectedBucketForScore(score) {
+      return score < 800 ? (
+        score < 400 ? (
+          score < 200 ? (score < 100 ? 'b0' : 'b1') : (score < 300 ? 'b2' : 'b3')
+        ) : (
+          score < 600 ? (score < 500 ? 'b4' : 'b5') : (score < 700 ? 'b6' : 'b7')
+        )
+      ) : (
+        score < 1200 ? (
+          score < 1000 ? (score < 900 ? 'b8' : 'b9') : (score < 1100 ? 'b10' : 'b11')
+        ) : (
+          score < 1400 ? (score < 1300 ? 'b12' : 'b13') : (score < 1500 ? 'b14' : 'b15')
+        )
+      );
+    }
+
+    // Check whether submissionId matches {YYYY-MM-DD}_{request.auth.uid}
+    function isOwnSubmissionId(submissionId) {
+      return isAuthenticated() &&
+             submissionId is string &&
+             submissionId.size() == 11 + request.auth.uid.size() &&
+             isValidEditionId(submissionId[0:10]) &&
+             submissionId == submissionId[0:10] + '_' + request.auth.uid;
+    }
+
+    // Canonical path to caller's one-time submission document for an edition
+    function submissionPath(editionId) {
+      return /databases/$(database)/documents/edition_submissions/$(editionId + '_' + request.auth.uid);
+    }
+
+    // ===============================================================
+    // Domain Validators: edition_submissions
+    // ===============================================================
+
+    function isValidRoundOutcomes(outcomes) {
+      return outcomes is map &&
+             outcomes.keys().hasOnly(roundKeys()) &&
+             outcomes.keys().hasAll(roundKeys()) &&
+             outcomes.R1 is bool &&
+             outcomes.R2 is bool &&
+             outcomes.R3 is bool &&
+             outcomes.R4 is bool &&
+             outcomes.R5 is bool;
+    }
+
+    function isValidSubmission(data, submissionId) {
+      let requiredFields = [
+        'editionId', 'uid', 'score', 'bucket', 'roundOutcomes', 'createdAt'
+      ];
+      return hasOnlyAllowedFields(requiredFields) &&
+             hasRequiredFields(requiredFields) &&
+             isValidEditionId(data.editionId) &&
+             data.uid is string &&
+             isOwner(data.uid) &&
+             uidUnchanged() &&
+             submissionId == data.editionId + '_' + request.auth.uid &&
+             data.score is int &&
+             data.score >= 0 &&
+             data.score <= 1600 &&
+             isValidBucketKey(data.bucket) &&
+             data.bucket == expectedBucketForScore(data.score) &&
+             isValidRoundOutcomes(data.roundOutcomes) &&
+             data.createdAt is timestamp &&
+             data.createdAt == request.time;
+    }
+
+    // ===============================================================
+    // Domain Validators: edition_stats
+    // ===============================================================
+
+    function isValidScoreBucketsSchema(buckets, expectedTotal) {
+      return buckets is map &&
+             buckets.keys().hasOnly(bucketKeys()) &&
+             buckets.keys().hasAll(bucketKeys()) &&
+             isNonNegInt(buckets.b0)  && isNonNegInt(buckets.b1)  &&
+             isNonNegInt(buckets.b2)  && isNonNegInt(buckets.b3)  &&
+             isNonNegInt(buckets.b4)  && isNonNegInt(buckets.b5)  &&
+             isNonNegInt(buckets.b6)  && isNonNegInt(buckets.b7)  &&
+             isNonNegInt(buckets.b8)  && isNonNegInt(buckets.b9)  &&
+             isNonNegInt(buckets.b10) && isNonNegInt(buckets.b11) &&
+             isNonNegInt(buckets.b12) && isNonNegInt(buckets.b13) &&
+             isNonNegInt(buckets.b14) && isNonNegInt(buckets.b15) &&
+             (buckets.b0  + buckets.b1  + buckets.b2  + buckets.b3  +
+              buckets.b4  + buckets.b5  + buckets.b6  + buckets.b7  +
+              buckets.b8  + buckets.b9  + buckets.b10 + buckets.b11 +
+              buckets.b12 + buckets.b13 + buckets.b14 + buckets.b15) == expectedTotal;
+    }
+
+    function isValidScoreBucketsUpdate(newBuckets, oldBuckets, targetBucket) {
+      return isValidBucketKey(targetBucket) &&
+             newBuckets.diff(oldBuckets).affectedKeys().hasOnly([targetBucket]) &&
+             newBuckets[targetBucket] == oldBuckets[targetBucket] + 1;
+    }
+
+    function isValidRoundStatEntry(entry, expectedAttempts) {
+      return entry is map &&
+             entry.keys().hasOnly(['attempts', 'correct']) &&
+             entry.keys().hasAll(['attempts', 'correct']) &&
+             entry.attempts is int &&
+             entry.correct is int &&
+             entry.attempts == expectedAttempts &&
+             entry.correct >= 0 &&
+             entry.correct <= entry.attempts;
+    }
+
+    function isValidRoundStatsSchema(stats, expectedAttempts) {
+      return stats is map &&
+             stats.keys().hasOnly(roundKeys()) &&
+             stats.keys().hasAll(roundKeys()) &&
+             isValidRoundStatEntry(stats.R1, expectedAttempts) &&
+             isValidRoundStatEntry(stats.R2, expectedAttempts) &&
+             isValidRoundStatEntry(stats.R3, expectedAttempts) &&
+             isValidRoundStatEntry(stats.R4, expectedAttempts) &&
+             isValidRoundStatEntry(stats.R5, expectedAttempts);
+    }
+
+    function isValidRoundStatsCreate(stats, outcomes) {
+      return stats.R1.attempts == 1 && stats.R1.correct == boolToInt(outcomes.R1) &&
+             stats.R2.attempts == 1 && stats.R2.correct == boolToInt(outcomes.R2) &&
+             stats.R3.attempts == 1 && stats.R3.correct == boolToInt(outcomes.R3) &&
+             stats.R4.attempts == 1 && stats.R4.correct == boolToInt(outcomes.R4) &&
+             stats.R5.attempts == 1 && stats.R5.correct == boolToInt(outcomes.R5);
+    }
+
+    function isValidRoundStatDelta(newEntry, oldEntry, isCorrect) {
+      return newEntry.attempts == oldEntry.attempts + 1 &&
+             newEntry.correct == oldEntry.correct + boolToInt(isCorrect);
+    }
+
+    function isValidRoundStatsUpdate(newStats, oldStats, outcomes) {
+      return isValidRoundStatDelta(newStats.R1, oldStats.R1, outcomes.R1) &&
+             isValidRoundStatDelta(newStats.R2, oldStats.R2, outcomes.R2) &&
+             isValidRoundStatDelta(newStats.R3, oldStats.R3, outcomes.R3) &&
+             isValidRoundStatDelta(newStats.R4, oldStats.R4, outcomes.R4) &&
+             isValidRoundStatDelta(newStats.R5, oldStats.R5, outcomes.R5);
+    }
+
+    // Core schema validator invoked on BOTH create and update
+    function isValidEditionStats(data, editionId) {
+      let requiredFields = [
+        'editionId', 'totalPlays', 'scoreBuckets', 'roundStats', 'updatedAt'
+      ];
+      return hasOnlyAllowedFields(requiredFields) &&
+             hasRequiredFields(requiredFields) &&
+             isValidEditionId(editionId) &&
+             data.editionId is string &&
+             data.editionId == editionId &&
+             data.totalPlays is int &&
+             data.totalPlays >= 1 &&
+             isValidScoreBucketsSchema(data.scoreBuckets, data.totalPlays) &&
+             isValidRoundStatsSchema(data.roundStats, data.totalPlays) &&
+             data.updatedAt is timestamp &&
+             data.updatedAt == request.time;
+    }
+
+    function matchesSubmissionOnCreate(statsData, subData, editionId) {
+      return subData.editionId == editionId &&
+             subData.uid == request.auth.uid &&
+             isValidBucketKey(subData.bucket) &&
+             statsData.scoreBuckets[subData.bucket] == 1 &&
+             isValidRoundStatsCreate(statsData.roundStats, subData.roundOutcomes);
+    }
+
+    function matchesSubmissionOnUpdate(newStats, oldStats, subData, editionId) {
+      return subData.editionId == editionId &&
+             subData.uid == request.auth.uid &&
+             isValidScoreBucketsUpdate(newStats.scoreBuckets, oldStats.scoreBuckets, subData.bucket) &&
+             isValidRoundStatsUpdate(newStats.roundStats, oldStats.roundStats, subData.roundOutcomes);
+    }
+
+    // Create requires a brand-new atomic submission for this edition + UID
+    function isValidEditionStatsCreate(editionId) {
+      let subPath = submissionPath(editionId);
+      return isValidEditionStats(request.resource.data, editionId) &&
+             request.resource.data.totalPlays == 1 &&
+             !exists(subPath) &&
+             existsAfter(subPath) &&
+             matchesSubmissionOnCreate(request.resource.data, getAfter(subPath).data, editionId);
+    }
+
+    // Update requires a brand-new atomic submission for this edition + UID and exact +1 deltas
+    function isValidEditionStatsUpdate(editionId) {
+      let subPath = submissionPath(editionId);
+      return isValidEditionStats(request.resource.data, editionId) &&
+             areImmutableFieldsUnchanged(['editionId']) &&
+             request.resource.data.diff(resource.data).affectedKeys().hasOnly(
+               ['totalPlays', 'scoreBuckets', 'roundStats', 'updatedAt']
+             ) &&
+             request.resource.data.totalPlays == resource.data.totalPlays + 1 &&
+             !exists(subPath) &&
+             existsAfter(subPath) &&
+             matchesSubmissionOnUpdate(request.resource.data, resource.data, getAfter(subPath).data, editionId);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Per-user, write-once edition submission records (anti-replay guard)
+    match /edition_submissions/{submissionId} {
+      // Allow a user to check their own submission status (including before first submit);
+      // never allow probing other users' IDs or listing the collection.
+      allow get: if isAuthenticated() &&
+                    isOwnSubmissionId(submissionId) &&
+                    (resource == null || isDocOwner());
+      allow list: if false;
+
+      // Write-once submission strictly bound to caller's UID and editionId
+      allow create: if isAuthenticated() &&
+                       isValidSubmission(request.resource.data, submissionId);
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // Public nationwide aggregate statistics per daily edition (zero PII)
+    match /edition_stats/{editionId} {
+      // Publicly readable by exact valid edition ID for percentile & miss-rate display; no collection listing
+      allow get: if isValidEditionId(editionId);
+      allow list: if false;
+
+      // Created/incremented ONLY in the same atomic transaction/batch that creates
+      // the caller's one-time `edition_submissions/{editionId}_{uid}` document
+      allow create: if isAuthenticated() && isValidEditionStatsCreate(editionId);
+      allow update: if isAuthenticated() && isValidEditionStatsUpdate(editionId);
+      allow delete: if false;
+    }
+
+    // Explicit default deny for all other collections and subcollections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

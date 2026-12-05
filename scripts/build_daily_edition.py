@@ -72,8 +72,12 @@ PREFERRED_SOURCES = {
 
 # Approximate Gemini Flash / Flash-Lite public API rates ($ per 1M tokens) for transparent cost logging.
 MODEL_PRICING_PER_1M = {
+    "gemini-4-hydrogen": (1.50, 7.50),
+    "gemini-3.5-flash": (0.75, 3.75),
+    "gemini-3.5-flash-lite": (0.30, 2.50),
     "gemini-2.5-flash": (0.30, 2.50),
     "gemini-2.5-flash-lite": (0.10, 0.40),
+    "gemini-2.5-pro": (1.25, 10.00),
     "gemini-flash-latest": (0.30, 2.50),
     "gemini-flash-lite-latest": (0.10, 0.40),
 }
@@ -210,7 +214,7 @@ def build_generation_prompt(
    - **매우 중요(V4 규칙)**: diff_spans[0].segment_id는 pinpoint.target_segment_id와 같아야 하며, diff_spans[0].fake_text는 반드시 해당 segment의 text 안에 **토씨 하나 틀리지 않고 정확히 포함되는 부분 문자열**이어야 합니다!
 7. 돋보기 단서(clues) 4종(source_trace, cross_check, fact_ledger, ai_tone_scan):
    - 각 도구의 signal은 "clean" | "caution" | "alert" 중 하나.
-   - 플레이어가 최대 2개 토큰만 열어도 합리적으로 추론할 수 있게 작성하되, "이것은 가짜입니다/진짜입니다"처럼 정답을 직접 스포일러하지 마세요.
+   - 플레이어가 최대 2개 토큰만 열어도 합리적으로 추론할 수 있게 작성하되, "이것은 가짜입니다/진짜입니다"처럼 정답을 직접 스포일러하거나 원문의 정확한 정답 수치를 단서에 그대로 적어 주지 말고 불일치 방향·범위·맥락 단서로 제시하세요.
 8. fact_brief:
    - summary_bullets는 실제 원문 기반 정확한 3줄 요약(배열 길이 정확히 3).
    - literacy_tip(AI 시대 실생활 팩트체크 팁 1문장)과 bias_feedback_on_wrong(오답 시 인지 편향 진단 1문장) 필수.
@@ -275,15 +279,19 @@ def call_gemini_json(
     model: str,
     api_key: str,
 ) -> tuple[dict[str, Any], dict[str, int]]:
-    """Call Gemini REST API with JSON responseMimeType using Python stdlib only."""
-    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    """Call Gemini REST API via SSE streaming so large reasoning JSON responses never idle-timeout."""
+    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:streamGenerateContent?alt=sse"
+    gen_config: dict[str, Any] = {
+        "responseMimeType": "application/json",
+        "temperature": 0.35,
+        "maxOutputTokens": 16384,
+    }
+    if model.startswith(("gemini-3", "gemini-4")):
+        gen_config["thinkingConfig"] = {"thinkingLevel": "LOW"}
+
     payload = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-        "generationConfig": {
-            "responseMimeType": "application/json",
-            "temperature": 0.35,
-            "maxOutputTokens": 8192,
-        },
+        "generationConfig": gen_config,
     }
     body = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(
@@ -295,27 +303,41 @@ def call_gemini_json(
         },
         method="POST",
     )
+
+    chunks_text: list[str] = []
+    usage: dict[str, Any] = {}
     try:
-        with urllib.request.urlopen(req, timeout=90) as resp:
-            raw = json.loads(resp.read().decode("utf-8"))
+        with urllib.request.urlopen(req, timeout=120) as resp:
+            for raw_line in resp:
+                line = raw_line.decode("utf-8", errors="replace").strip()
+                if not line.startswith("data:"):
+                    continue
+                data_str = line[5:].strip()
+                if not data_str or data_str == "[DONE]":
+                    continue
+                event = json.loads(data_str)
+                if event.get("usageMetadata"):
+                    usage = event["usageMetadata"]
+                for cand in event.get("candidates") or []:
+                    for part in cand.get("content", {}).get("parts", []):
+                        if part.get("thought"):
+                            continue
+                        if part.get("text"):
+                            chunks_text.append(str(part["text"]))
     except urllib.error.HTTPError as exc:
         err_body = exc.read().decode("utf-8", errors="replace")[:400]
         raise RuntimeError(f"Gemini API HTTP {exc.code}: {err_body}") from exc
 
-    candidates = raw.get("candidates") or []
-    if not candidates:
-        raise RuntimeError(f"Gemini API returned no candidates: {raw}")
-
-    parts = candidates[0].get("content", {}).get("parts", [])
-    text = "".join(str(p.get("text") or "") for p in parts).strip()
+    text = "".join(chunks_text).strip()
+    if not text:
+        raise RuntimeError("Gemini SSE stream returned empty text.")
     if text.startswith("```"):
         text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text, flags=re.S).strip()
 
     parsed = json.loads(text)
-    usage = raw.get("usageMetadata") or {}
     tokens = {
         "prompt": int(usage.get("promptTokenCount") or 0),
-        "output": int(usage.get("candidatesTokenCount") or 0),
+        "output": int(usage.get("candidatesTokenCount") or 0) + int(usage.get("thoughtsTokenCount") or 0),
         "total": int(usage.get("totalTokenCount") or 0),
     }
     return parsed, tokens
@@ -448,7 +470,7 @@ def main() -> int:
     parser.add_argument("--date", default=datetime.now(KST).strftime("%Y-%m-%d"), help="Edition date (YYYY-MM-DD)")
     parser.add_argument("--days", type=int, default=2, help="Lookback days for RSS collection")
     parser.add_argument("--raw-input", type=Path, default=None, help="Reuse existing raw issues JSON")
-    parser.add_argument("--model", default=os.environ.get("GEMINI_MODEL", "gemini-2.5-flash"), help="Gemini model ID")
+    parser.add_argument("--model", default=os.environ.get("GEMINI_MODEL", "gemini-4-hydrogen"), help="Gemini model ID")
     parser.add_argument("--max-retries", type=int, default=2, help="Max corrective retries on V1-V8 failure")
     parser.add_argument("--editions-dir", type=Path, default=REPO_ROOT / "apps/newsplot-poc/data/editions")
     parser.add_argument("--history-file", type=Path, default=REPO_ROOT / "data/used-urls.json")

@@ -6,6 +6,12 @@ import {
   computeRadarStats,
   getRankForXp
 } from "../src/scoring.js";
+import {
+  computePercentileFromBuckets,
+  computeRoundCommunityRate,
+  createEmptyBuckets,
+  scoreToBucket
+} from "../src/stats-math.js";
 
 test("calculateRoundScore: REAL correct with 0, 1, 2 clues and combo multiplier", () => {
   const r0 = calculateRoundScore({
@@ -126,4 +132,44 @@ test("buildShareText creates spoiler-free grid without fake headlines", () => {
   assert.match(text, /🟩 🎯 🟩 🎯 🟨/);
   assert.match(text, /모순 검거 2\/3/);
   assert.doesNotMatch(text, /2,200만/);
+
+  const withPct = buildShareText({
+    editionId: "2026-11-30",
+    totalScore: 1280,
+    maxScore: 1500,
+    rankName: "데스크 팀장",
+    streakDays: 4,
+    roundResults: [
+      { isCorrect: true, actualVerdict: "REAL", hitType: "REALITY_CHECK", emoji: "🟩" }
+    ],
+    topPercent: 8
+  });
+  assert.match(withPct, /전국 상위 8%/);
+});
+
+test("stats-math: scoreToBucket, nationwide percentile, and round community rate", () => {
+  assert.equal(scoreToBucket(0), "b0");
+  assert.equal(scoreToBucket(99), "b0");
+  assert.equal(scoreToBucket(1280), "b12");
+  assert.equal(scoreToBucket(1550), "b15");
+  assert.equal(scoreToBucket(1900), "b15");
+
+  const buckets = createEmptyBuckets();
+  buckets.b4 = 20;
+  buckets.b8 = 50;
+  buckets.b12 = 25;
+  buckets.b14 = 5;
+
+  const topPlayer = computePercentileFromBuckets(buckets, 100, 1450);
+  assert.equal(topPlayer.playerBucket, "b14");
+  assert.ok(topPlayer.topPercent >= 1 && topPlayer.topPercent <= 5);
+  assert.ok(topPlayer.betterThanPct >= 95);
+
+  const midPlayer = computePercentileFromBuckets(buckets, 100, 820);
+  assert.equal(midPlayer.playerBucket, "b8");
+  assert.ok(midPlayer.topPercent >= 40 && midPlayer.topPercent <= 65);
+
+  const roundRate = computeRoundCommunityRate({ attempts: 50, correct: 18 });
+  assert.equal(roundRate.correctPct, 36);
+  assert.equal(roundRate.fooledPct, 64);
 });

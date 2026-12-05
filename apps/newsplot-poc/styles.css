@@ -547,6 +547,63 @@ button {
   font-size: 0.78rem;
 }
 
+/* Nationwide Percentile & Histogram Card */
+.percentile-banner {
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.6rem;
+  border: 1.5px solid var(--color-real);
+  background: var(--color-real-soft);
+  color: var(--color-real);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.percentile-banner strong {
+  font-size: 0.98rem;
+}
+
+.percentile-banner small {
+  color: var(--ink-primary);
+  font-size: 0.78rem;
+}
+
+.hist-chart {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  align-items: end;
+  gap: 3px;
+  height: 58px;
+  padding-top: 0.35rem;
+}
+
+.hist-bar {
+  background: var(--border-soft);
+  border-radius: 2px 2px 0 0;
+  min-height: 4px;
+}
+
+.hist-bar.is-player {
+  background: var(--color-real);
+}
+
+.hist-axis {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+}
+
+.community-stat-pill {
+  padding: 0.45rem 0.65rem;
+  border-radius: 0.5rem;
+  border: 1px dashed var(--border-ink);
+  background: var(--bg-elevated);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
 /* Round HUD & Article Card */
 .round-hud {
   display: flex;

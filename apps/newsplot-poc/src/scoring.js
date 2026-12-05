@@ -212,18 +212,20 @@ export function buildShareText({
   maxScore = 1500,
   rankName,
   streakDays,
-  roundResults = []
+  roundResults = [],
+  topPercent = null
 }) {
   const grid = roundResults.map((r) => r.emoji || "🟥").join(" ");
   const correctCount = roundResults.filter((r) => r.isCorrect).length;
   const accuracy = roundResults.length > 0 ? Math.round((correctCount / roundResults.length) * 100) : 0;
   const pinpointHits = roundResults.filter((r) => r.hitType === "PINPOINT_HIT").length;
   const fakeTotal = roundResults.filter((r) => r.actualVerdict === "FAKE").length;
+  const topSuffix = topPercent !== null && topPercent !== undefined ? ` · 🏆 전국 상위 ${topPercent}%` : "";
 
   return [
     `📰 NewsPlot: 현실이 더 막장 (#${editionId})`,
     `점수: ${totalScore.toLocaleString("ko-KR")}/${maxScore.toLocaleString("ko-KR")}점 | 등급: ${rankName} 🔥${streakDays}일 연속`,
     grid,
-    `판별률 ${accuracy}% · 모순 검거 ${pinpointHits}/${fakeTotal}`
+    `판별률 ${accuracy}% · 모순 검거 ${pinpointHits}/${fakeTotal}${topSuffix}`
   ].join("\n");
 }

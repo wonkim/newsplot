@@ -32,10 +32,12 @@ IdeaCollector/
 │       ├── game-design-document.md               # "NewsPlot: 현실이 더 막장" 마스터 GDD
 │       ├── content-pipeline-and-schema.md        # IdeaCollector 연동 파이프라인 및 스키마 명세
 │       └── sample-edition-2026-11-30.json        # 실제 수집 뉴스 기반 5라운드 샘플 에디션
+├── firebase.json                                 # Cloud Firestore 보안 규칙 배포 설정
+├── firestore.rules                               # 익명 인증 1인 1회 제출·원자적 백분위 집계 보안 규칙
 ├── reports/
 │   └── YYYY-MM-DD-weekly-ideas.md                # 검증 완료된 주간 아이디어 리포트
 └── scripts/
-    ├── build_daily_edition.py                    # 안 A 초저비용 데일리 에디션 생성기 (Gemini Flash 단일 호출)
+    ├── build_daily_edition.py                    # 안 A 데일리 에디션 생성기 (기본 모델: gemini-4-hydrogen)
     ├── validate_edition.py                       # V1~V8 + S1 에디션 자동 검증기
     └── tests/
         └── test_pipeline.py                      # 파이프라인·검증기 단위 테스트

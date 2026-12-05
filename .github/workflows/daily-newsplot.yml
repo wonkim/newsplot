@@ -11,9 +11,9 @@ on:
         required: false
         default: ""
       model:
-        description: "Gemini model ID (e.g. gemini-2.5-flash or gemini-2.5-flash-lite)"
+        description: "Gemini model ID (e.g. gemini-4-hydrogen or gemini-2.5-flash)"
         required: false
-        default: "gemini-2.5-flash"
+        default: "gemini-4-hydrogen"
 
 permissions:
   contents: write
@@ -44,7 +44,7 @@ jobs:
           else
             EDITION_DATE="$(TZ=Asia/Seoul date +%Y-%m-%d)"
           fi
-          MODEL="${{ github.event.inputs.model || vars.GEMINI_MODEL || 'gemini-2.5-flash' }}"
+          MODEL="${{ github.event.inputs.model || vars.GEMINI_MODEL || 'gemini-4-hydrogen' }}"
           echo "edition_date=${EDITION_DATE}" >> "$GITHUB_OUTPUT"
           echo "model=${MODEL}" >> "$GITHUB_OUTPUT"
 

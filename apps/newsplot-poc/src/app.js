@@ -16,6 +16,8 @@ import {
   saveState
 } from "./storage.js";
 import { renderRadarFigure } from "./radar.js";
+import { computeRoundCommunityRate } from "./stats-math.js";
+import { fetchEditionStats, submitEditionRun } from "./stats-service.js";
 
 const TOOL_ORDER = [
   { key: "source_trace", icon: "🏛️", label: "출처 계보" },
@@ -67,6 +69,8 @@ class NewsPlotApp {
   constructor() {
     this.editionIndex = null;
     this.edition = null;
+    this.communityStats = null;
+    this.nationwideResult = null;
     this.state = loadState();
     soundEngine.setEnabled(this.state.settings.soundEnabled);
 
@@ -144,7 +148,14 @@ class NewsPlotApp {
     const resp = await fetch(fileUrl);
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     this.edition = await resp.json();
+    this.communityStats = null;
+    this.nationwideResult = null;
     document.getElementById("edition-badge").textContent = `#${this.edition.edition_id}`;
+    fetchEditionStats(this.edition.edition_id).then((res) => {
+      if (res.status === "ok" && res.stats && this.edition?.edition_id === res.stats.editionId) {
+        this.communityStats = res.stats;
+      }
+    });
   }
 
   scrollToTopForTransition() {
@@ -594,9 +605,22 @@ class NewsPlotApp {
       };
       saveState(this.state);
       this.updateHeaderChrome();
+      this.nationwideResult = { status: "loading", percentile: null, stats: null };
       this.screen = "SUMMARY";
       this.render();
       this.scrollToTopForTransition();
+
+      submitEditionRun({
+        editionId,
+        score: totalScore,
+        roundResults: this.roundResults
+      }).then((res) => {
+        this.nationwideResult = res;
+        if (res.stats) this.communityStats = res.stats;
+        if (this.screen === "SUMMARY" && this.edition?.edition_id === editionId) {
+          this.render();
+        }
+      });
     }
   }
 
@@ -983,6 +1007,16 @@ class NewsPlotApp {
 
         pinpointFeedbackRow,
 
+        (() => {
+          const rk = `R${round.round_number}`;
+          const rate = computeRoundCommunityRate(this.communityStats?.roundStats?.[rk]);
+          if (!rate) return null;
+          return el("div", {
+            className: "community-stat-pill",
+            textContent: `👥 전국 통계 (${rate.attempts.toLocaleString("ko-KR")}명): 정답률 ${rate.correctPct}% · ${rate.fooledPct}%가 이 라운드에서 속았습니다!`
+          });
+        })(),
+
         diffSection,
 
         el("div", { className: "tools-panel stack-sm" }, [
@@ -1033,6 +1067,9 @@ class NewsPlotApp {
       ])
     );
 
+    const nw = this.nationwideResult;
+    const topPercent = nw?.percentile?.topPercent ?? null;
+
     const handleShare = async () => {
       const shareText = buildShareText({
         editionId: this.edition.edition_id,
@@ -1040,7 +1077,8 @@ class NewsPlotApp {
         maxScore,
         rankName: rank.current.name,
         streakDays: this.state.streakDays,
-        roundResults: this.roundResults
+        roundResults: this.roundResults,
+        topPercent
       });
       try {
         await navigator.clipboard.writeText(shareText);
@@ -1076,6 +1114,7 @@ class NewsPlotApp {
           style: "color: var(--ink-muted);",
           textContent: `누적 ${this.state.xp} XP · 연속 출석 ${this.state.streakDays}일 · 도감 해금 ${Object.keys(this.state.almanac).length}건`
         }),
+        this.renderNationwideCard(nw),
         el("button", {
           type: "button",
           className: "primary-cta",
@@ -1115,6 +1154,58 @@ class NewsPlotApp {
     ]);
 
     this.viewRoot.replaceChildren(node);
+  }
+
+  renderNationwideCard(nw) {
+    if (!nw || nw.status === "loading") {
+      return el("div", {
+        className: "community-stat-pill",
+        textContent: "📊 전국 백분위 통계를 집계하는 중입니다…"
+      });
+    }
+    if (nw.status === "unconfigured") {
+      return el("div", {
+        className: "community-stat-pill",
+        textContent: "📊 전국 백분위 준비됨 · Firebase 웹 앱 설정(firebase-config.js) 연결 시 실시간 상위 %가 표시됩니다."
+      });
+    }
+    if (nw.status === "error") {
+      return el("div", {
+        className: "community-stat-pill",
+        textContent: "📊 일시적으로 전국 통계를 불러오지 못했습니다. (로컬 기록은 정상 저장됨)"
+      });
+    }
+    if (!nw.percentile || nw.percentile.totalPlays === 0) {
+      return null;
+    }
+
+    const p = nw.percentile;
+    const maxCount = Math.max(1, ...p.buckets.map((b) => b.count));
+    const bars = p.buckets.map((b) => {
+      const hPct = b.count > 0 ? Math.max(12, Math.round((b.count / maxCount) * 100)) : 6;
+      return el("div", {
+        className: `hist-bar ${b.key === p.playerBucket ? "is-player" : ""}`,
+        style: `height: ${hPct}%`,
+        title: `${b.min}~${b.max}점: ${b.count}명 (${b.sharePct}%)`
+      });
+    });
+
+    return el("div", { className: "percentile-banner" }, [
+      el("strong", {
+        textContent: `🏆 오늘 전국 상위 ${p.topPercent}% (총 ${p.totalPlays.toLocaleString("ko-KR")}명 참여)`
+      }),
+      el("small", {
+        textContent: nw.alreadySubmitted
+          ? `전체 참여자의 ${p.betterThanPct}%보다 높은 점수입니다 · 초회 기록 기준 집계`
+          : `전체 참여자의 ${p.betterThanPct}%보다 높은 점수입니다 · 내 기록이 실시간 반영되었습니다!`
+      }),
+      el("div", { className: "hist-chart", role: "img", "aria-label": "오늘의 전국 점수 분포 막대 그래프" }, bars),
+      el("div", { className: "hist-axis" }, [
+        el("span", { textContent: "0점" }),
+        el("span", { textContent: "750점" }),
+        el("span", { textContent: "1,500점+" })
+      ])
+    ]);
   }
 
   handleSurvivalJudge(playerVerdict) {
