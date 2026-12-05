@@ -8,7 +8,7 @@ import {
   getRankForXp,
   resolveShareUrl
 } from "./scoring.js?v=7";
-import { soundEngine } from "./audio.js";
+import { soundEngine } from "./audio.js?v=9";
 import {
   COLOR_SCHEME_KEY,
   getStoredColorScheme,
@@ -573,7 +573,7 @@ class NewsPlotApp {
     if (outcome.hitType === "PINPOINT_HIT" || outcome.hitType === "REALITY_CHECK") {
       soundEngine.deskBell();
     } else if (outcome.isCorrect) {
-      soundEngine.forensicPing();
+      soundEngine.partialChime();
     } else {
       soundEngine.wrongBuzz();
     }

@@ -70,6 +70,13 @@ class SoundEngine {
     this.tone({ freq: 880, duration: 0.18, type: "triangle", gain: 0.08, delay: 0.08 });
   }
 
+  partialChime() {
+    // Distinct "half-hit / close" cue: mid-high note stepping down with a muted resolve
+    this.tone({ freq: 523, duration: 0.11, type: "triangle", gain: 0.08, delay: 0 });
+    this.tone({ freq: 392, endFreq: 370, duration: 0.24, type: "triangle", gain: 0.08, delay: 0.11 });
+    this.tone({ freq: 196, duration: 0.2, type: "sine", gain: 0.045, delay: 0.11 });
+  }
+
   wrongBuzz() {
     this.tone({ freq: 210, endFreq: 150, duration: 0.18, type: "sawtooth", gain: 0.05 });
   }
