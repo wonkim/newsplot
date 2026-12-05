@@ -1,0 +1,386 @@
+{
+  "edition_id": "2026-11-30",
+  "title": "NewsPlot 데일리 에디션 #2026-11-30",
+  "source_dataset": "data/2026-11-30-raw-issues.json",
+  "generated_at": "2026-12-02T10:13:00+09:00",
+  "real_count": 2,
+  "fake_count": 3,
+  "clue_budget_per_round": 2,
+  "rounds": [
+    {
+      "round_number": 1,
+      "round_id": "2026-11-30-R1",
+      "category_tag": "글로벌/사회",
+      "difficulty": 1,
+      "classroom_safe": false,
+      "verdict": "REAL",
+      "manipulation_code": "R0",
+      "article_card": {
+        "display_date": "2026-11-29",
+        "headline": "'장모님이 아내가 됐다'…징집 피하려 장모와 위장결혼까지",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "막장 드라마 소재처럼 보이지만, 우크라이나에서 일부 남성들이 징집을 피하기 위해 기존 아내와 이혼한 뒤 장모와 혼인 신고를 하는 사례가 포착됐다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "병역 면제·연기 조건인 가족 부양 규정을 악용한 위장혼인 의혹이 현지에서 논란이 되고 있다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "한국경제, KBS, SBS, 전자신문 등 국내 주요 방송사와 일간지가 일제히 해당 외신 보도를 전했다."
+          }
+        ],
+        "watermark_required": false
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "한국경제·KBS 뉴스·SBS 뉴스·전자신문 등 국내 복수 기성 언론사에서 외신을 인용해 정식 보도한 기사입니다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "clean",
+          "finding": "2026년 11월 29일 기준 5개 이상 독립 국내 매체에서 동일한 사실관계로 교차 보도가 확인됩니다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "clean",
+          "finding": "과장된 통계나 과거 시점 재탕 흔적 없이, 최근 24시간 내 발행된 국제 사회 단신입니다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "caution",
+          "finding": "제목이 자극적인 '막장 드라마' 비유를 사용하지만, 본문에는 구체적 배경과 언론사 출처가 명시되어 있습니다."
+        }
+      },
+      "pinpoint": null,
+      "diff_spans": [],
+      "fact_brief": {
+        "headline": "'장모님이 아내가 됐다'…막장 드라마인 줄 알았더니 (한국경제)",
+        "summary_bullets": [
+          "우크라이나 일부 남성들이 징집을 피하기 위해 아내와 이혼하고 장모와 혼인 신고를 하는 위장혼인 의혹이 보도됐습니다.",
+          "병역 면제·연기 사유를 악용하려는 극단적 사례로, 한국경제·KBS·SBS 등 국내 주요 매체가 동시 보도했습니다.",
+          "제목만 보면 가짜 밈처럼 보이지만 여러 독립 언론이 교차 확인한 실제 뉴스입니다."
+        ],
+        "source_name": "한국경제",
+        "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBxbWVjMVdVODhXclpsczl4UVptbHdfTWdFbHZoSV9pa1E2S0NRV2RrOFp6RjVNM05mRER6czYwUU1GYzB2UjJWUmMwLXU4NkpiYnpuVU1HUnpiZw?oc=5",
+        "published_date": "2026-11-29",
+        "literacy_tip": "제목이 황당하다고 무조건 가짜로 단정하지 말고, 복수의 신뢰 언론 교차 보도 여부를 먼저 확인하세요.",
+        "bias_feedback_on_wrong": "과잉 냉소 발동! 막장 드라마 같은 제목에 속아 가짜로 찍었지만, 복수 언론이 교차 확인한 진짜 현실 뉴스입니다."
+      }
+    },
+    {
+      "round_number": 2,
+      "round_id": "2026-11-30-R2",
+      "category_tag": "테크/보안",
+      "difficulty": 2,
+      "classroom_safe": true,
+      "verdict": "FAKE",
+      "manipulation_code": "M1",
+      "article_card": {
+        "display_date": "2026-11-27",
+        "headline": "새로 산 폰에 이미 들어 있었다…펌웨어 악성코드 '키나두', 10개월 새 2,200만 대 감염",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "사용자가 앱을 설치하기도 전에 출고 단계 펌웨어에 심어진 안드로이드 백도어 '키나두(Keenadu)'가 확산 중이다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "보안 분석 보고서에 따르면 키나두는 최근 10개월 새 전 세계에서 무려 2,200만 대의 기기를 감염시킨 것으로 집계됐다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "시스템 파티션 깊숙한 핵심 라이브러리에 침투해 일반 공장 초기화나 백신 앱만으로는 완전 삭제가 어렵다."
+          }
+        ],
+        "watermark_required": true
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "국내 보안 전문지 '보안뉴스'와 글로벌 보안 기업 카스퍼스키(Kaspersky)의 실제 펌웨어 위협 분석 보고서가 존재합니다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "caution",
+          "finding": "'키나두' 백도어와 시스템 파티션 감염 방식은 여러 보안 매체에서 확인되나, 피해 기기 규모 수치가 매체별 원문과 크게 어긋납니다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "alert",
+          "finding": "원본 보안 보고서의 10개월 누적 감염 기기 수는 '수십만 대(약 22만 대)' 규모이며, 수천만 대 단위 기록은 확인되지 않습니다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "caution",
+          "finding": "기술적 설명은 사실에 가깝지만, 피해 규모를 강조하는 구간에서 과장 수식어('무려')와 함께 자릿수가 급증했습니다."
+        }
+      },
+      "pinpoint": {
+        "target_segment_id": "seg_2",
+        "expected_code": "M1"
+      },
+      "diff_spans": [
+        {
+          "segment_id": "seg_2",
+          "fake_text": "전 세계에서 무려 2,200만 대의 기기를 감염시킨",
+          "real_text": "10개월 새 약 22만 대의 기기를 감염시킨",
+          "reason": "실제 감염 규모(22만 대)에 0을 두 개 붙여 100배 과장한 전형적인 수치·단위 왜곡(M1)입니다."
+        }
+      ],
+      "fact_brief": {
+        "headline": "새로 산 폰에 이미 들어 있었다... 펌웨어 악성코드 ‘키나두’, 10개월 새 22만 대 감염 (보안뉴스)",
+        "summary_bullets": [
+          "안드로이드 기기 제조·공급망 단계 펌웨어에 삽입되는 백도어 '키나두(Keenadu)'가 10개월간 약 22만 대를 감염시켰습니다.",
+          "시스템 핵심 라이브러리와 Zygote 프로세스에 침투해 주로 광고 사기 등에 악용되며 일반 초기화로 제거가 어렵습니다.",
+          "이 라운드는 실제 보안 기사의 핵심 기술 사실은 유지한 채 숫자만 100배 부풀린 AI 수치 왜곡(M1) 예시입니다."
+        ],
+        "source_name": "보안뉴스",
+        "source_url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5sV21ZZF9ZcWxXd285ZGVDakVOSWpZakZHTmY0NnlmdE5TZWdCVmhkc290THkyQXhMTXdxYzhQNDlYaDF3ZmxVcTNQZUlITGR5aEh0dWszaENmMGpEX1NXMzZkMmhOa0Y3UllB?oc=5",
+        "published_date": "2026-11-27",
+        "literacy_tip": "사실이 90% 섞인 기사라도 핵심 숫자(만·억·%·배수)가 충격적일수록 원문 통계 자릿수를 반드시 대조하세요.",
+        "bias_feedback_on_wrong": "숫자 착시 주의! 악성코드 이름과 작동 방식이 전부 진짜여서 방심했지만, 감염 규모가 실제(22만 대)보다 100배 부풀려졌습니다."
+      }
+    },
+    {
+      "round_number": 3,
+      "round_id": "2026-11-30-R3",
+      "category_tag": "교육/AI",
+      "difficulty": 2,
+      "classroom_safe": true,
+      "verdict": "REAL",
+      "manipulation_code": "R0",
+      "article_card": {
+        "display_date": "2026-11-28",
+        "headline": "“키보드는 치는데 화면은 그대로”…AI 감독관이 잡아낸 수상한 행동",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "온라인·원격 시험에서 첨단 기기와 AI를 동원한 부정행위가 늘면서 AI 감독관 기술도 정교해지고 있다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "최근 AI 감독관은 응시자가 키보드를 계속 두드리는데도 시험 화면에는 아무 입력이 찍히지 않는 비정상 패턴을 포착했다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "단순 시선 이탈을 넘어 입력·화면 불일치, 제3자 촬영, 초소형 기기 흔적까지 행동 텔레메트리로 걸러내는 추세다."
+          }
+        ],
+        "watermark_required": false
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "2026년 11월 28일 동아일보 IT/사회면에서 정식 보도된 온라인 시험 AI 감독 기술 기사입니다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "clean",
+          "finding": "같은 주간 보건의료인 국시 전자기기 적발(뉴스1), MIT 시험 폐지 검토(한겨레) 등 AI 시험 부정·감독 관련 후속 보도가 이어졌습니다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "clean",
+          "finding": "과장된 수치나 시점 왜곡 없이 현재 국내외 온라인 평가 현장에서 실제 도입 중인 행동 탐지 패턴을 설명합니다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "구체적 탐지 행동 사례를 중심으로 서술되어 있으며, 과잉 확신이나 출처 없는 익명 권위 인용 패턴이 낮습니다."
+        }
+      },
+      "pinpoint": null,
+      "diff_spans": [],
+      "fact_brief": {
+        "headline": "“키보드는 치는데 화면은 그대로”…AI 감독관이 잡아낸 수상한 행동 (동아일보)",
+        "summary_bullets": [
+          "AI 커닝이 사회 문제로 확산되면서 온라인 시험의 AI 감독관이 단순 시선 추적에서 행동 패턴 분석으로 고도화되고 있습니다.",
+          "응시자가 키보드를 치는데 시험 창 입력이 변하지 않는(별도 기기·창으로 AI 프롬프트 입력 의심) 미세한 이상을 포착합니다.",
+          "같은 주간 국내 보건의료인 국가시험에서도 전파탐지기 단속이 강화되는 등 AI 시대 시험 공정성 대응이 본격화됐습니다."
+        ],
+        "source_name": "동아일보",
+        "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9QVThyanJfb0VSTndSM2NqYnhxQ2J1bGxDeFlId0t5djJGeUdBeFBPNnBPbEF3N1Q2a29NdEVMbVFqUlVVWUFyUzFyOVB4ZFZHZk5HbFZsYXFQellsTndLQXF5LU5BdVVpa1BJdEdTRG9ybHlsT2fSAWZBVV95cUxOWnhFbXJGcWFDcE00V1YtWFZKclhyLTBvT3FjX2NQU29pY18yVGQ0V25Mc2FhM0otSG8tX0l5X1I5SUwzSldqUDRjdzVDdXJqeDQ0SS1qUWxzYTV1bGV4WlE3ZnZyc2c?oc=5",
+        "published_date": "2026-11-28",
+        "literacy_tip": "최신 기술 트렌드 기사일수록 동시기에 보도된 연관 이슈(국가시험 단속, 대학 평가 변화)와의 정합성을 함께 확인하면 정확도가 높아집니다.",
+        "bias_feedback_on_wrong": "과잉 냉소 발동! SF 영화 같은 장면이지만 실제로 온라인 시험 감독 현장에서 활용되고 보도된 진짜 기사입니다."
+      }
+    },
+    {
+      "round_number": 4,
+      "round_id": "2026-11-30-R4",
+      "category_tag": "IT/생활",
+      "difficulty": 2,
+      "classroom_safe": true,
+      "verdict": "FAKE",
+      "manipulation_code": "M2",
+      "article_card": {
+        "display_date": "2026-11-29",
+        "headline": "인터넷만 가입했는데 형사재판행…2026년 美 통신사 케이블 모뎀 황당 기소 논란",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "2026년 11월 미국에서 케이블 TV 없이 인터넷 상품만 정당하게 가입한 소비자가 케이블 부정 이용 혐의 4건으로 형사재판에 넘겨졌다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "설치 기사가 TV 신호 차단 필터를 달지 않았는데도 통신사 측이 인터넷 가입 여부를 확인하지 않은 채 부정 이용으로 신고한 것이다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "각 혐의마다 최대 징역 6개월 가능성이 거론됐고, 통신사가 잘못을 인정해 철회를 요청해도 검찰 절차가 즉시 중단되지 않아 공분을 샀다."
+          }
+        ],
+        "watermark_required": true
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "alert",
+          "finding": "GeekNews에 2026년 11월 29일 올라온 화제 글이지만, 원문 제목 끝에 '(1999)'가 명시된 27년 전 과거 회고 아카이브 기사입니다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "caution",
+          "finding": "2026년 미국 현지 주요 언론에서는 이 사건이 최근 발생했다는 속보가 전혀 검색되지 않습니다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "alert",
+          "finding": "원사건은 1999년 'Comcast@home' 초기 케이블 모뎀 시대에 발생한 일로, 2026년 11월 신규 사건이 아닙니다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "caution",
+          "finding": "사건 전개 자체는 실화와 일치하지만, '2026년 11월'이라는 최신 시점 표현이 인위적으로 덧씌워져 있습니다."
+        }
+      },
+      "pinpoint": {
+        "target_segment_id": "seg_1",
+        "expected_code": "M2"
+      },
+      "diff_spans": [
+        {
+          "segment_id": "seg_1",
+          "fake_text": "2026년 11월 미국에서",
+          "real_text": "1999년 미국에서(Comcast@home 가입 당시)",
+          "reason": "1999년 아카이브 실화를 2026년 11월 최신 속보처럼 시점을 바꾼 시공간·맥락 왜곡(M2)입니다."
+        }
+      ],
+      "fact_brief": {
+        "headline": "케이블 모뎀을 달았더니 감옥행 (1999) (GeekNews)",
+        "summary_bullets": [
+          "1999년 케이블 TV 없이 Comcast@home 인터넷만 가입한 고객이 설치 기사의 필터 미장착으로 부정 이용 혐의 4건에 기소됐던 실화입니다.",
+          "실제 수감되지는 않았으나 각 혐의당 최대 6개월 징역 가능성이 있었고, 통신사 철회 요청에도 형사절차가 자동 중단되지 않았습니다.",
+          "커뮤니티에 최근 다시 올라온 과거 아카이브 글의 연도를 최신 날짜로 둔갑시키는 수법(Time Warp)은 SNS에서 매우 흔한 오보 패턴입니다."
+        ],
+        "source_name": "GeekNews",
+        "source_url": "https://news.hada.io/topic?id=38068&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+        "published_date": "2026-11-29",
+        "literacy_tip": "커뮤니티에 오늘 올라온 글이라도 사건이 '언제' 일어났는지 원문 발행 연도와 아카이브 표시를 꼭 확인하세요.",
+        "bias_feedback_on_wrong": "시점 함정! 황당한 실화 내용 자체는 100% 사실이었지만, 2026년 최신 사건이 아니라 1999년 과거 기록을 재포장한 조작이었습니다."
+      }
+    },
+    {
+      "round_number": 5,
+      "round_id": "2026-11-30-R5",
+      "category_tag": "AI/금융보안",
+      "difficulty": 3,
+      "classroom_safe": true,
+      "verdict": "FAKE",
+      "manipulation_code": "M3",
+      "article_card": {
+        "display_date": "2026-11-29",
+        "headline": "AI 수학능력 발전에 암호체계 비상…유럽 은행 8%만 전환 중, MIT “내년 1월 결제망 중단” 경고",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "AI의 수학적 추론 능력이 급격히 발전하면서 양자컴퓨터 상용화 이전에 기존 암호체계가 위협받을 수 있다는 경고가 커지고 있다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "그럼에도 양자내성암호(PQC) 전환 계획을 실제로 시행 중인 유럽 은행은 전체의 8%에 불과해 보안 비상이 걸렸다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "이에 MIT 컴퓨터공학부는 유럽중앙은행과 공동 성명을 내고 2027년 1월부터 미전환 은행의 국제 결제망 접속을 일괄 차단한다고 밝혔다."
+          }
+        ],
+        "watermark_required": true
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "alert",
+          "finding": "한겨레 원문 기사는 'AI 수학 발전과 유럽 은행 8% PQC 전환'까지만 다루며, MIT·유럽중앙은행 공동 결제망 차단 성명은 공식 기록에 없습니다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "alert",
+          "finding": "유럽 은행 8% 통계와 EU 양자법 추진은 복수 매체에 보도됐으나, 대학(MIT)이 국제 결제망을 차단한다는 보도는 전무합니다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "clean",
+          "finding": "앞부분의 '유럽 은행 8%만 양자내성암호 전환 중' 수치는 실제 보도된 통계와 정확히 일치합니다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "alert",
+          "finding": "실제 존재하는 권위 기관(MIT, 유럽중앙은행) 이름을 빌려 권한 밖의 극단적 제재 발표를 끼워 넣은 전형적 AI 환각 인용 패턴입니다."
+        }
+      },
+      "pinpoint": {
+        "target_segment_id": "seg_3",
+        "expected_code": "M3"
+      },
+      "diff_spans": [
+        {
+          "segment_id": "seg_3",
+          "fake_text": "MIT 컴퓨터공학부는 유럽중앙은행과 공동 성명을 내고 2027년 1월부터 미전환 은행의 국제 결제망 접속을 일괄 차단한다고 밝혔다.",
+          "real_text": "EU 집행위원회는 양자내성암호 전환을 촉진하기 위해 기술주권 펀드와 양자법(Quantum Act) 입법을 추진하고 있다.",
+          "reason": "실제 통계(8%) 뒤에 MIT의 가짜 공동성명과 권한 밖 제재 발표를 끼워 넣은 주체·인용구 날조(M3)입니다."
+        }
+      ],
+      "fact_brief": {
+        "headline": "AI 수학능력 발전에 암호체계 ‘비상’…유럽 은행 8%만 “전환 중” (한겨레)",
+        "summary_bullets": [
+          "AI의 수학적 추론 능력이 고도화되면서 양자컴퓨터 이전에도 기존 암호체계가 위협받을 수 있다는 경고가 제기됐습니다.",
+          "하지만 양자내성암호(PQC) 전환 계획을 실제로 시행 중인 유럽 은행은 전체의 8%에 불과해 대응이 뒤처진 상태입니다.",
+          "이 라운드는 진짜 통계와 기사 전반부를 유지한 채, 마지막 문장에 유명 기관(MIT)의 가짜 성명을 덧붙인 AI 인용구 날조(M3) 예시입니다."
+        ],
+        "source_name": "한겨레",
+        "source_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFAyWjl6TktXZnptTTRYZHVXTGtLTTFZUHpwYjR1STJNZTIxUWc2NnhDTEx0bHlKaXRzWGhXOXU3RHRtUlBvanhNS1Q5djdndzJlaUhYMEFCemVkV3JUdTBjRWkyN2VsOFdlVC1qYXRodw?oc=5",
+        "published_date": "2026-11-29",
+        "literacy_tip": "기사의 앞부분 통계가 진짜여도, 후반부에 등장하는 기관 발표가 '그 기관의 실제 권한'과 맞는지와 1차 공식 발표 유무를 꼭 따져보세요.",
+        "bias_feedback_on_wrong": "권위 편향 주의! 실제 통계(8%)와 익숙한 MIT 이름에 속아 넘어갔지만, 대학이 국제 결제망을 차단한다는 성명은 AI가 날조한 내용입니다."
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "updated_at": "2026-12-05T07:58:48+09:00",
+  "latest": "2026-12-05",
+  "editions": [
+    {
+      "edition_id": "2026-12-05",
+      "title": "NewsPlot 데일리 에디션 #2026-12-05",
+      "file": "./data/editions/2026-12-05.json",
+      "generated_at": "2026-12-05T07:58:48+09:00",
+      "real_count": 2,
+      "fake_count": 3,
+      "classroom_safe_count": 5
+    },
+    {
+      "edition_id": "2026-11-30",
+      "title": "NewsPlot 데일리 에디션 #2026-11-30",
+      "file": "./data/editions/2026-11-30.json",
+      "generated_at": "2026-12-02T10:13:00+09:00",
+      "real_count": 2,
+      "fake_count": 3,
+      "classroom_safe_count": 4
+    }
+  ]
+}

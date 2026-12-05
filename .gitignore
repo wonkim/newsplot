@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# Environment & Secrets
+.env
+.env.*
+
+# Node
+node_modules/
+npm-debug.log*

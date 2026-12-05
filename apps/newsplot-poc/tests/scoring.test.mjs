@@ -1,0 +1,129 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  buildShareText,
+  calculateRoundScore,
+  computeRadarStats,
+  getRankForXp
+} from "../src/scoring.js";
+
+test("calculateRoundScore: REAL correct with 0, 1, 2 clues and combo multiplier", () => {
+  const r0 = calculateRoundScore({
+    verdict: "REAL",
+    actualVerdict: "REAL",
+    actualCode: "R0",
+    cluesUsed: 0,
+    clueBudget: 2,
+    streakBefore: 0
+  });
+  assert.equal(r0.isCorrect, true);
+  assert.equal(r0.verdictPoints, 120);
+  assert.equal(r0.pinpointPoints, 100);
+  assert.equal(r0.clueBonus, 40);
+  assert.equal(r0.multiplier, 1);
+  assert.equal(r0.total, 260);
+  assert.equal(r0.emoji, "🟩");
+
+  const r1 = calculateRoundScore({
+    verdict: "REAL",
+    actualVerdict: "REAL",
+    actualCode: "R0",
+    cluesUsed: 1,
+    clueBudget: 2,
+    streakBefore: 4
+  });
+  // (120 + 100 + 20) * 1.20 = 288
+  assert.equal(r1.multiplier, 1.2);
+  assert.equal(r1.total, 288);
+  assert.equal(r1.newStreak, 5);
+});
+
+test("calculateRoundScore: FAKE pinpoint hit, partial hit, verdict only, and miss", () => {
+  const fullHit = calculateRoundScore({
+    verdict: "FAKE",
+    actualVerdict: "FAKE",
+    pinpointSegmentId: "seg_2",
+    targetSegmentId: "seg_2",
+    selectedCode: "M1",
+    actualCode: "M1",
+    cluesUsed: 1,
+    clueBudget: 2,
+    streakBefore: 1
+  });
+  // (120 + 100 + 20) * 1.05 = 252
+  assert.equal(fullHit.hitType, "PINPOINT_HIT");
+  assert.equal(fullHit.emoji, "🎯");
+  assert.equal(fullHit.total, 252);
+
+  const partial = calculateRoundScore({
+    verdict: "FAKE",
+    actualVerdict: "FAKE",
+    pinpointSegmentId: "seg_2",
+    targetSegmentId: "seg_2",
+    selectedCode: "M3",
+    actualCode: "M1",
+    cluesUsed: 2,
+    clueBudget: 2,
+    streakBefore: 0
+  });
+  assert.equal(partial.hitType, "PARTIAL_HIT");
+  assert.equal(partial.pinpointPoints, 50);
+  assert.equal(partial.total, 170);
+  assert.equal(partial.emoji, "🟨");
+
+  const miss = calculateRoundScore({
+    verdict: "REAL",
+    actualVerdict: "FAKE",
+    actualCode: "M2",
+    cluesUsed: 0,
+    clueBudget: 2,
+    streakBefore: 3
+  });
+  assert.equal(miss.isCorrect, false);
+  assert.equal(miss.total, 0);
+  assert.equal(miss.newStreak, 0);
+  assert.equal(miss.emoji, "🟥");
+});
+
+test("getRankForXp returns expected tier boundaries", () => {
+  assert.equal(getRankForXp(0).current.name, "수습 인턴");
+  assert.equal(getRankForXp(500).current.name, "주니어 팩트체커");
+  assert.equal(getRankForXp(1500).current.name, "심층 검증 기자");
+  assert.equal(getRankForXp(3500).current.name, "데스크 팀장");
+  assert.equal(getRankForXp(7000).current.name, "AI 포렌식 국장");
+  const top = getRankForXp(12500);
+  assert.equal(top.current.name, "현실 막장 마스터");
+  assert.equal(top.next, null);
+  assert.equal(top.progressPct, 100);
+});
+
+test("computeRadarStats computes 7 axes and detects weakest code", () => {
+  const { axes, weakestCode } = computeRadarStats({
+    M1: { attempts: 2, correct: 2 },
+    M2: { attempts: 2, correct: 1 },
+    R0: { attempts: 3, correct: 1 }
+  });
+  assert.equal(axes.length, 7);
+  assert.equal(weakestCode, "R0"); // 33% < 50% < 100%
+});
+
+test("buildShareText creates spoiler-free grid without fake headlines", () => {
+  const text = buildShareText({
+    editionId: "2026-11-30",
+    totalScore: 1280,
+    maxScore: 1500,
+    rankName: "데스크 팀장",
+    streakDays: 4,
+    roundResults: [
+      { isCorrect: true, actualVerdict: "REAL", hitType: "REALITY_CHECK", emoji: "🟩" },
+      { isCorrect: true, actualVerdict: "FAKE", hitType: "PINPOINT_HIT", emoji: "🎯" },
+      { isCorrect: true, actualVerdict: "REAL", hitType: "REALITY_CHECK", emoji: "🟩" },
+      { isCorrect: true, actualVerdict: "FAKE", hitType: "PINPOINT_HIT", emoji: "🎯" },
+      { isCorrect: true, actualVerdict: "FAKE", hitType: "PARTIAL_HIT", emoji: "🟨" }
+    ]
+  });
+  assert.match(text, /#2026-11-30/);
+  assert.match(text, /🟩 🎯 🟩 🎯 🟨/);
+  assert.match(text, /모순 검거 2\/3/);
+  assert.doesNotMatch(text, /2,200만/);
+});

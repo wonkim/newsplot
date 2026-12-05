@@ -1,0 +1,85 @@
+name: Daily NewsPlot Edition Builder
+
+on:
+  schedule:
+    # 06:00 Asia/Seoul (21:00 UTC previous day)
+    - cron: "0 21 * * *"
+  workflow_dispatch:
+    inputs:
+      edition_date:
+        description: "Edition date (YYYY-MM-DD, leave blank for today KST)"
+        required: false
+        default: ""
+      model:
+        description: "Gemini model ID (e.g. gemini-2.5-flash or gemini-2.5-flash-lite)"
+        required: false
+        default: "gemini-2.5-flash"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  build-daily-edition:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Resolve edition date (KST)
+        id: meta
+        run: |
+          if [ -n "${{ github.event.inputs.edition_date }}" ]; then
+            EDITION_DATE="${{ github.event.inputs.edition_date }}"
+          else
+            EDITION_DATE="$(TZ=Asia/Seoul date +%Y-%m-%d)"
+          fi
+          MODEL="${{ github.event.inputs.model || vars.GEMINI_MODEL || 'gemini-2.5-flash' }}"
+          echo "edition_date=${EDITION_DATE}" >> "$GITHUB_OUTPUT"
+          echo "model=${MODEL}" >> "$GITHUB_OUTPUT"
+
+      - name: Run Option A daily edition pipeline
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 scripts/build_daily_edition.py \
+            --date "${{ steps.meta.outputs.edition_date }}" \
+            --days 2 \
+            --model "${{ steps.meta.outputs.model }}" \
+            --pr-summary-output /tmp/newsplot-pr-summary.md
+
+      - name: Validate generated edition (V1-V8 + S1)
+        run: |
+          python3 scripts/validate_edition.py \
+            "apps/newsplot-poc/data/editions/${{ steps.meta.outputs.edition_date }}.json" \
+            --raw-dataset "data/${{ steps.meta.outputs.edition_date }}-raw-issues.json"
+
+      - name: Run Python & JS unit tests
+        run: |
+          python3 -m unittest discover -s scripts/tests -v
+          node --test apps/newsplot-poc/tests/scoring.test.mjs
+
+      - name: Create daily review Pull Request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: "newsplot/daily-${{ steps.meta.outputs.edition_date }}"
+          title: "📰 NewsPlot Daily Edition #${{ steps.meta.outputs.edition_date }}"
+          commit-message: "feat(newsplot): add daily edition ${{ steps.meta.outputs.edition_date }}"
+          body-path: /tmp/newsplot-pr-summary.md
+          labels: |
+            newsplot-daily
+            automated
+          add-paths: |
+            apps/newsplot-poc/data/editions/
+            data/used-urls.json
+            data/${{ steps.meta.outputs.edition_date }}-raw-issues.json

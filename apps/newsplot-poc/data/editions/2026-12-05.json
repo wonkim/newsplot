@@ -1,0 +1,386 @@
+{
+  "edition_id": "2026-12-05",
+  "title": "NewsPlot 데일리 에디션 #2026-12-05",
+  "real_count": 2,
+  "fake_count": 3,
+  "clue_budget_per_round": 2,
+  "rounds": [
+    {
+      "round_number": 1,
+      "round_id": "2026-12-05-R1",
+      "category_tag": "테크/보안",
+      "difficulty": 2,
+      "classroom_safe": true,
+      "verdict": "REAL",
+      "manipulation_code": "R0",
+      "article_card": {
+        "display_date": "2026-12-05",
+        "headline": "AI 확산에 메모리·MLCC 수요 급증, 루빈이 블랙웰 추월",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "생성형 AI 시장이 고도화되면서 고성능 메모리 반도체뿐만 아니라 적층세라믹콘덴서(MLCC) 등 수동부품 공급 부족 현상이 심화되고 있다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "업계에 따르면 엔비디아의 차세대 AI 가속기 루빈은 이전 모델인 블랙웰 대비 MLCC 및 핵심 부품을 최대 36% 더 탑재하는 것으로 나타났다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "이로 인해 주요 부품사들의 실적 개선 기대감이 커지는 동시에 공급망 안정화를 위한 제조업계의 물량 확보 경쟁이 치열해지는 양상이다."
+          }
+        ],
+        "watermark_required": false
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "국내 주요 경제지의 실시간 산업 리포트 및 공급망 취재 기사에서 직접 인용되었습니다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "clean",
+          "finding": "다수의 반도체 전문 매체들이 엔비디아의 차세대 아키텍처 부품 소모량 증가를 교차 보도했습니다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "clean",
+          "finding": "최근 발표된 부품 사양 및 세부 스펙 데이터와 일치합니다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "표준적인 경제 보도 저널리즘 톤을 유지하고 있습니다."
+        }
+      },
+      "pinpoint": null,
+      "diff_spans": [],
+      "fact_brief": {
+        "headline": "메모리 이어 MLCC도 빨아들이는 AI… 엔비디아 루빈, 블랙웰보다 최대 36% 더 쓴다 - Chosunbiz",
+        "summary_bullets": [
+          "생성형 AI 고도화로 메모리 및 MLCC 등 핵심 부품 수요가 급증하고 있습니다.",
+          "엔비디아의 차세대 AI 가속기 루빈은 블랙웰 대비 부품을 최대 36% 더 소비합니다.",
+          "공급망 안정을 위한 제조업계의 부품 확보 경쟁이 한층 가열되고 있습니다."
+        ],
+        "source_name": "Chosunbiz",
+        "source_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNMDR1R1NPMmJnODRsVFg4ZFg5eXFCUXlDZXlXN012VFVHUmJUeThMeVphaXJIY1p0QmJrZzB3bTRzVWhidThPeTdQWXV5SmZsQWljenlEZnlrQ3ZDTS1FMEJuZElDZHJXNXprUFJZcVEzd2p0LXJ0RG1XbVJ0VXREZF9n0gGWAUFVX3lxTE44MldReWp2R3ZKSXVOMWlRaEFkRnN0UVF1ZHRGdWVaa2tUYjZYdUg4dzNKX0NmRUJaSkE2Qk81NUFuaG5PM1p4SmNzN0tTalQ5NWxwR0NKSzF1MzR3THhHMVpTTHJ2SUpRSHVKTzNWa0EyMVlGeWJpVjlXM29nX2RfYjhGeDdHOHd5RGwtMHZfbFJqbU5XQQ?oc=5",
+        "published_date": "2026-12-03",
+        "literacy_tip": "실제 기술 및 반도체 공급망 뉴스는 부품명과 수치 변화의 맥락을 꼼꼼히 대조해 확인하세요.",
+        "bias_feedback_on_wrong": "실제 사실인 기사를 가짜로 오인했다면, 첨단 기술 성장에 대한 막연한 불신 편향이 작용했을 수 있습니다."
+      }
+    },
+    {
+      "round_number": 2,
+      "round_id": "2026-12-05-R2",
+      "category_tag": "테크/보안",
+      "difficulty": 3,
+      "classroom_safe": true,
+      "verdict": "FAKE",
+      "manipulation_code": "M1",
+      "article_card": {
+        "display_date": "2026-12-05",
+        "headline": "OpenAI 매출 목표 미달, 최신 모델 출시 부진 여파",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "OpenAI가 최근 매출 확대에 어려움을 겪으며 내부 성장 목표 달성에 비상이 걸린 것으로 전해졌다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "외신에 따르면 최신 모델인 GPT-6.2의 부진한 출시 성과가 원인이며, 11월 말 연환산 매출은 500억 달러로 내부 전망치보다 약 75% 낮았다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "이 같은 실적 둔화 소식은 글로벌 기술주 전반에 매도세를 확산시키는 도화선이 되었다."
+          }
+        ],
+        "watermark_required": true
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "caution",
+          "finding": "원문 소스의 일부 통계 수치가 통상적인 시장 전망치와 상이한 정황이 포착되었습니다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "alert",
+          "finding": "타 경제 매체 보도에 따르면 실제 매출 미달 폭은 20% 수준이나, 본문에서는 과장되었습니다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "alert",
+          "finding": "내부 전망치 격차 비율(75%)이 실제 보도된 원문 데이터와 일치하지 않습니다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "일반적인 IT 뉴스 톤과 유사합니다."
+        }
+      },
+      "pinpoint": {
+        "target_segment_id": "seg_2",
+        "expected_code": "M1"
+      },
+      "diff_spans": [
+        {
+          "segment_id": "seg_2",
+          "fake_text": "내부 전망치보다 약 75% 낮았다.",
+          "real_text": "내부 전망치보다 약 20% 낮았다.",
+          "reason": "실제 원문의 매출 하락률 수치(20%)를 75%로 과장하여 왜곡했습니다."
+        }
+      ],
+      "fact_brief": {
+        "headline": "OpenAI 매출 목표 미달 우려에 기술주 매도세 확산",
+        "summary_bullets": [
+          "OpenAI의 최근 매출 확대가 정체되며 내부 목표에 미달하고 있습니다.",
+          "최신 모델 출시 성과 부진이 주된 원인으로 지목되었습니다.",
+          "매출 둔화 소식 여파로 글로벌 기술주에 매도세가 확산되었습니다."
+        ],
+        "source_name": "GeekNews",
+        "source_url": "https://news.hada.io/topic?id=38384&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+        "published_date": "2026-12-04",
+        "literacy_tip": "주요 경제 기사의 구체적인 하락률이나 실적 수치는 원본 데이터와 대조해 수치 왜곡 여부를 확인하세요.",
+        "bias_feedback_on_wrong": "수치 조작을 놓쳤다면, 자극적인 위기 헤드라인에 압도되어 세부 통계를 간과하는 경향 때문입니다."
+      }
+    },
+    {
+      "round_number": 3,
+      "round_id": "2026-12-05-R3",
+      "category_tag": "경제/뉴스",
+      "difficulty": 2,
+      "classroom_safe": true,
+      "verdict": "REAL",
+      "manipulation_code": "R0",
+      "article_card": {
+        "display_date": "2026-12-05",
+        "headline": "미국 11월 고용 예상 밖 감소… 금리인상 전망 유지",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "미국의 고용 지표가 예상 밖의 감소세를 기록하면서 금융시장의 이목이 집중되고 있다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "전문가들의 당초 증가 전망을 뒤집고 11월 일자리가 줄어들었으나, 연방준비제도의 다음 주 금리인상 전망은 유지되는 분위기다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "다만 고용 감소세의 여파로 향후 추가 금리 인상에 대한 시장의 기대치와 속도 조절 가능성이 혼재하고 있다."
+          }
+        ],
+        "watermark_required": false
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "공신력 있는 방송 및 통신사의 고용 지표 속보 기사입니다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "clean",
+          "finding": "다수의 국내외 경제 언론이 일제히 고용 지표 부진과 연준의 반응을 보도했습니다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "clean",
+          "finding": "미국 노동시장 관련 11월 통계 수치와 정확히 일치합니다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "객관적인 거시경제 보도 스타일입니다."
+        }
+      },
+      "pinpoint": null,
+      "diff_spans": [],
+      "fact_brief": {
+        "headline": "미 고용 예상 밖 감소…“다음 주 금리인상 전망 유지” - KBS 뉴스",
+        "summary_bullets": [
+          "미국의 11월 일자리가 예상과 달리 감소세를 기록했습니다.",
+          "시장 전망을 뒤엎은 결과에도 불구하고 금리인상 기조는 유지되고 있습니다.",
+          "고용 지표 악화에 따라 향후 통화정책 경로를 두고 다양한 분석이 나옵니다."
+        ],
+        "source_name": "KBS 뉴스",
+        "source_url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBlUTVQRGI4RmRhcldONlpiZ21rRUtEX3gxNDFJUkt1ZmMybmltWHBtU2ttWnFUd0ZrSF84QVE1bmlUVUxLOGRZYVcxVnZVeXk3SmI4cjNMbTdXd0JtelhtV2FHbFRXZw?oc=5",
+        "published_date": "2026-12-04",
+        "literacy_tip": "거시경제 지표 관련 뉴스는 공식 기관 발표 수치와 언론 보도의 요약을 함께 비교하는 것이 안전합니다.",
+        "bias_feedback_on_wrong": "실제 뉴스 기사를 가짜로 오판했다면, 복잡한 경제 뉴스는 전부 왜곡되었을 것이라는 불신 편향이 작용했을 수 있습니다."
+      }
+    },
+    {
+      "round_number": 4,
+      "round_id": "2026-12-05-R4",
+      "category_tag": "경제/뉴스",
+      "difficulty": 3,
+      "classroom_safe": true,
+      "verdict": "FAKE",
+      "manipulation_code": "M2",
+      "article_card": {
+        "display_date": "2026-12-05",
+        "headline": "양자보안주 폭등, 정부가 긴급 대책 전면 철회",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "최근 AI 기반 암호 위협 우려가 확산되면서 국내 양자보안 관련 주가가 연일 상한가를 기록하는 등 들썩이고 있다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "시장의 뜨거운 관심 속에 정부는 지난 2020년에 이미 PQC(양자내성암호) 전환 가이드라인을 전면 철회했다고 발표했다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "전문가들은 국가 연구망과 주요 데이터의 안전한 전환을 위해 조속한 대책 마련이 시급하다고 입을 모으고 있다."
+          }
+        ],
+        "watermark_required": true
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "caution",
+          "finding": "최근의 보안 이슈 시점과 과거의 정책 발표 시점이 부자연스럽게 결합되어 있습니다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "alert",
+          "finding": "정부는 가이드라인을 철회한 것이 아니라 오히려 '준비 중'인 상태입니다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "alert",
+          "finding": "정부 정책의 방향성과 시공간적 맥락이 완전히 뒤바뀌어 서술되었습니다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "전문 매체의 보도 양식을 차용하고 있습니다."
+        }
+      },
+      "pinpoint": {
+        "target_segment_id": "seg_2",
+        "expected_code": "M2"
+      },
+      "diff_spans": [
+        {
+          "segment_id": "seg_2",
+          "fake_text": "지난 2020년에 이미 PQC(양자내성암호) 전환 가이드라인을 전면 철회했다고 발표했다.",
+          "real_text": "PQC(양자내성암호) 전환 가이드라인을 준비 중이라고 발표했다.",
+          "reason": "시점(2020년)과 정책 방향(철회)을 허구로 조합하여 맥락을 완전히 왜곡했습니다."
+        }
+      ],
+      "fact_brief": {
+        "headline": "엑스게이트·라닉스 줄줄이 상한가…양자보안주 '들썩' - 한국경제",
+        "summary_bullets": [
+          "AI발 암호 위협 우려로 양자보안 관련 종목이 급등세를 보이고 있습니다.",
+          "정부는 PQC 전환 가이드라인 마련을 추진하며 대응에 나서고 있습니다.",
+          "국가 주요 인프라와 데이터의 양자 보안 전환 시급성이 강조되고 있습니다."
+        ],
+        "source_name": "한국경제",
+        "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE8zUjdKS3Jab013NkhJeElzVDVTS0R6VldtWTlMeGFUODdzUVFiaXNJcnkzZGJxQ0dZeXRETkdsNlpldFZ0LVBUY1JHdnhnc2lfRWhXM29MN0g1QQ?oc=5",
+        "published_date": "2026-12-04",
+        "literacy_tip": "시공간적 맥락이나 과거 정책 발표 시점이 현재 이슈와 얽힐 때는 반드시 타임라인을 교차 검증하세요.",
+        "bias_feedback_on_wrong": "이 뉴스의 시공간 왜곡을 놓쳤다면, 정부 정책에 대한 불신을 자극하는 문구에 주의가 쏠려 맥락을 놓쳤기 때문입니다."
+      }
+    },
+    {
+      "round_number": 5,
+      "round_id": "2026-12-05-R5",
+      "category_tag": "테크/보안",
+      "difficulty": 3,
+      "classroom_safe": true,
+      "verdict": "FAKE",
+      "manipulation_code": "M3",
+      "article_card": {
+        "display_date": "2026-12-05",
+        "headline": "로봇 안내에 화재 대피실패… 소방청장 공식 사과",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "최근 화재 현장에서 안내 로봇의 음성 지시를 따르다가 대피 골든타임을 놓칠 뻔한 아찔한 사고가 발생했다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "실험 결과 위험 속에서도 5명 중 3명이 로봇의 안내를 신뢰하여 비상구를 외면한 것으로 나타났다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "사태가 확산되자 소방청장은 긴급 기자회견을 열고 재난용 로봇 안전 관리 소홀에 대해 공식 사과했다."
+          }
+        ],
+        "watermark_required": true
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "caution",
+          "finding": "원문 뉴스의 실험 및 연구 결과 타이틀에 정부 고위 인사의 가짜 인용구 및 사과가 결합되었습니다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "alert",
+          "finding": "실제 소방청장은 해당 사건과 관련하여 공식 사과한 적이 없습니다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "caution",
+          "finding": "로봇 실험 통계는 존재하나, 정부 책임자의 공식 사과 발언은 날조되었습니다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "정부 브리핑 형식을 모방한 문체입니다."
+        }
+      },
+      "pinpoint": {
+        "target_segment_id": "seg_3",
+        "expected_code": "M3"
+      },
+      "diff_spans": [
+        {
+          "segment_id": "seg_3",
+          "fake_text": "사태가 확산되자 소방청장은 긴급 기자회견을 열고 재난용 로봇 안전 관리 소홀에 대해 공식 사과했다.",
+          "real_text": "로봇의 인공지능 신뢰성에 따른 재난 대피 행동 양태를 분석한 심층 보도가 이어졌다.",
+          "reason": "실존하지 않는 정부 책임자의 공식 사과 및 기자회견 행동을 주체 인용구 형태로 날조했습니다."
+        }
+      ],
+      "fact_brief": {
+        "headline": "\"절 따라오세요\" 로봇 말에… 5명 중 3명, 불길에도 비상구 외면했다 - 조선일보",
+        "summary_bullets": [
+          "재난 상황에서 로봇의 안내 음성에 의존하는 인간의 행동 양식을 다룬 기사입니다.",
+          "실험 참가자의 과반수가 화재 상황에서도 로봇의 지시를 따르는 경향을 보였습니다.",
+          "로봇 기술 도입에 따른 인공지능 신뢰 및 안전 설계의 중요성이 제기되었습니다."
+        ],
+        "source_name": "조선일보",
+        "source_url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPVUpIT2JfX0M0MXRZRXdISFMxci1oVVNGS3pSWFFuMUVjbElSZ1RLLWhjb1RKaDJBODdNWjNobmRreEF0ZkdfOGFZSm82N01CdlZxSjBrRTcxNzBIQWdSWHNxbEtmeXZuaDVXNllKSDh4eW1oSHVsYVVBYWFRYkIyMmZ2cw?oc=5",
+        "published_date": "2026-12-04",
+        "literacy_tip": "자극적인 사건 기사에 특정 고위 인사의 사과나 발언이 추가될 때는 반드시 공식 브리핑 원문을 확인하세요.",
+        "bias_feedback_on_wrong": "이 가짜 뉴스를 놓쳤다면, 로봇 기술에 대한 불안감과 당국 책임론을 부각하는 서사에 감정이입했기 때문입니다."
+      }
+    }
+  ],
+  "source_dataset": "data/2026-12-05-raw-issues.json",
+  "generated_at": "2026-12-05T07:58:48+09:00"
+}
