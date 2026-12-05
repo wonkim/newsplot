@@ -172,11 +172,17 @@ test("resolveShareUrl and buildSocialShareUrls produce valid Threads and X inten
   assert.equal(threadsUrl.searchParams.get("url"), DEFAULT_SHARE_URL);
   const threadsText = threadsUrl.searchParams.get("text") || "";
   assert.match(threadsText, /#2026-12-05/);
-  assert.match(threadsText, /✅ ⭐ ✨ ❌/);
+  assert.match(threadsText, /● ★ ▲ ✕/);
+  assert.match(threadsText, /✦3일 연속/);
+  assert.match(threadsText, /→ 오늘 뉴스 감별 도전하기/);
   for (const ch of threadsText) {
-    assert.ok(ch.codePointAt(0) <= 0xffff, `Expected BMP-only char for Threads, got U+${ch.codePointAt(0).toString(16)}`);
+    const cp = ch.codePointAt(0);
+    assert.ok(
+      cp <= 0x7f || !/\p{Emoji}/u.test(ch),
+      `Expected non-emoji char for Threads, got ${ch} (U+${cp.toString(16)})`
+    );
   }
-  assert.equal(sanitizeForThreadsIntent("📰 테스트 🚀"), "■ 테스트 ");
+  assert.equal(sanitizeForThreadsIntent("📰 테스트 🚀✅"), "■ 테스트 ");
 
   const xUrl = new URL(intents.x);
   assert.equal(xUrl.origin, "https://x.com");

@@ -259,28 +259,28 @@ export function buildShareText({
   return lines.join("\n");
 }
 
-const THREADS_BMP_EMOJI_MAP = new Map([
+const THREADS_TEXT_SYMBOL_MAP = new Map([
   ["📰", "■"],
-  ["🔥", "⚡"],
-  ["🟩", "✅"],
-  ["🎯", "⭐"],
-  ["🟨", "✨"],
-  ["🟥", "❌"],
+  ["🔥", "✦"],
+  ["🟩", "●"],
+  ["🎯", "★"],
+  ["🟨", "▲"],
+  ["🟥", "✕"],
   ["🏆", "★"],
-  ["👉", "▶"]
+  ["👉", "→"]
 ]);
 
 /**
- * Threads Web Intent query parser corrupts 4-byte UTF-8 (astral plane, > U+FFFF)
- * emojis into U+FFFD ('\uFFFD'). Map them to crisp BMP (<= U+FFFF, 3-byte UTF-8)
- * symbols so Threads posts render cleanly alongside Korean text.
+ * Threads Web Intent composer replaces any non-ASCII Unicode Emoji (`\p{Emoji}`)
+ * in the `?text=` query param with U+FFFD ('\uFFFD'). Map them to crisp non-emoji
+ * Unicode text symbols (`Emoji=false`) so Threads posts render 100% intact.
  */
 export function sanitizeForThreadsIntent(text) {
   let out = "";
   for (const ch of String(text || "")) {
-    if (THREADS_BMP_EMOJI_MAP.has(ch)) {
-      out += THREADS_BMP_EMOJI_MAP.get(ch);
-    } else if (ch.codePointAt(0) <= 0xffff) {
+    if (THREADS_TEXT_SYMBOL_MAP.has(ch)) {
+      out += THREADS_TEXT_SYMBOL_MAP.get(ch);
+    } else if (ch.codePointAt(0) <= 0x7f || !/\p{Emoji}/u.test(ch)) {
       out += ch;
     }
   }
@@ -297,7 +297,7 @@ export function buildSocialShareUrls({
   shareUrl = DEFAULT_SHARE_URL,
   hashtags = ["NewsPlot", "현실이더막장", "팩트체크"]
 }) {
-  const threadsText = sanitizeForThreadsIntent(`${text}\n▶ 오늘 뉴스 감별 도전하기`);
+  const threadsText = sanitizeForThreadsIntent(`${text}\n→ 오늘 뉴스 감별 도전하기`);
   const threadsUrl =
     `https://www.threads.com/intent/post?text=${encodeURIComponent(threadsText)}` +
     `&url=${encodeURIComponent(shareUrl)}`;
