@@ -20,7 +20,7 @@ import {
 import { renderRadarFigure } from "./radar.js";
 import { computeRoundCommunityRate } from "./stats-math.js";
 import { fetchEditionStats, submitEditionRun } from "./stats-service.js?v=11";
-import { initPwaInstall } from "./pwa.js?v=10";
+import { initPwaInstall } from "./pwa.js?v=12";
 import {
   getPushStatus,
   subscribeDailyPush,
@@ -81,6 +81,7 @@ class NewsPlotApp {
     this.nationwideResult = null;
     this.pushState = "loading";
     this.pushBusy = false;
+    this.pwaController = null;
     this.state = loadState();
     soundEngine.setEnabled(this.state.settings.soundEnabled);
 
@@ -103,6 +104,7 @@ class NewsPlotApp {
     this.almanacDialog = document.getElementById("almanac-dialog");
     this.settingsDialog = document.getElementById("settings-dialog");
     this.iosInstallDialog = document.getElementById("ios-install-dialog");
+    this.installAppRow = document.getElementById("install-app-settings-row");
     this.installAppBtn = document.getElementById("install-app-btn");
     this.toastEl = document.getElementById("app-toast");
     this.toastTextEl = document.getElementById("app-toast-text");
@@ -112,10 +114,16 @@ class NewsPlotApp {
 
   async init() {
     this.setupModalsAndChrome();
-    initPwaInstall({
+    this.pwaController = initPwaInstall({
+      installRow: this.installAppRow,
       installButton: this.installAppBtn,
       iosDialog: this.iosInstallDialog,
-      onStatus: (msg) => this.showToast(msg)
+      onStatus: (msg) => this.showToast(msg),
+      onAvailabilityChange: () => {
+        if (this.screen === "BRIEFING") {
+          this.render();
+        }
+      }
     });
     this.refreshPushState();
     this.setupThemeControls();
@@ -374,6 +382,32 @@ class NewsPlotApp {
         this.render();
       }
     }
+  }
+
+  renderInstallBanner() {
+    if (!this.pwaController || !this.pwaController.canInstall()) {
+      return null;
+    }
+    // Avoid showing duplicate iOS install prompt if push banner already shows iOS install guide
+    if (this.pushState === "ios-needs-pwa") {
+      return null;
+    }
+    return el("div", { className: "push-optin-banner is-install-banner" }, [
+      el("div", { className: "push-optin-copy" }, [
+        el("strong", { textContent: "📲 홈 화면에 앱으로 설치" }),
+        el("small", {
+          textContent: this.pwaController.isIos()
+            ? "아이폰 홈 화면에 추가해 전체화면으로 즐기세요."
+            : "주소창 없이 원클릭으로 매일 바로 열 수 있어요."
+        })
+      ]),
+      el("button", {
+        type: "button",
+        className: "push-optin-btn is-install",
+        textContent: "앱 설치",
+        onClick: (e) => this.pwaController.triggerInstall(e.currentTarget)
+      })
+    ]);
   }
 
   renderPushOptInBanner() {
@@ -875,6 +909,7 @@ class NewsPlotApp {
           textContent: `⚡ 60초 뉴스룸 서바이벌 (최고 ${this.state.bestSurvivalScore || 0}점)`,
           onClick: () => this.startSurvivalPlay()
         }),
+        this.renderInstallBanner(),
         this.renderPushOptInBanner()
       ])
     ]);

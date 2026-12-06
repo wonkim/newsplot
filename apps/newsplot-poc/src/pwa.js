@@ -1,9 +1,9 @@
 /**
- * PWA Service Worker registration & Android/iOS install flow.
+ * PWA Service Worker registration & Android/iOS install controller.
  * Follows Modern Web Guidance (`install-web-app`):
  * - Prefers `navigator.install()` when available, falling back to `beforeinstallprompt`.
  * - Provides a clean 2-step Add-to-Home-Screen dialog on iOS Safari when not standalone.
- * - Keeps the install button hidden when already installed or unsupported.
+ * - Keeps install affordances hidden when already installed or unsupported.
  */
 
 export function isStandaloneMode(win = typeof window !== "undefined" ? window : null) {
@@ -31,60 +31,75 @@ export function registerServiceWorker() {
 
   window.addEventListener("load", () => {
     navigator.serviceWorker
-      .register("./sw.js", { scope: "./" })
+      .register("./sw.js", { scope: "./", updateViaCache: "none" })
       .catch((err) => {
         console.warn("[NewsPlot PWA] Service worker registration failed:", err);
       });
   });
 }
 
-export function initPwaInstall({ installButton, iosDialog, onStatus }) {
+export function initPwaInstall({
+  installRow,
+  installButton,
+  iosDialog,
+  onStatus,
+  onAvailabilityChange
+}) {
   registerServiceWorker();
 
-  if (!installButton || typeof window === "undefined") return;
-  if (isStandaloneMode(window)) {
-    installButton.hidden = true;
-    return;
-  }
+  const noopController = {
+    canInstall: () => false,
+    isIos: () => false,
+    triggerInstall: async () => {}
+  };
+
+  if (typeof window === "undefined") return noopController;
 
   const supportsWebInstall =
     typeof Navigator !== "undefined" &&
     typeof Navigator.prototype.install === "function";
   const iosDevice = isIosDevice(navigator);
   let deferredInstallPrompt = null;
+  let installed = isStandaloneMode(window);
 
-  const updateVisibility = () => {
-    if (isStandaloneMode(window)) {
-      installButton.hidden = true;
-      return;
+  const canInstall = () =>
+    !installed && !isStandaloneMode(window) && Boolean(supportsWebInstall || deferredInstallPrompt || iosDevice);
+
+  const syncUi = () => {
+    const available = canInstall();
+    if (installRow) installRow.hidden = !available;
+    if (installButton) installButton.hidden = !available;
+    if (typeof onAvailabilityChange === "function") {
+      onAvailabilityChange(available);
     }
-    installButton.hidden = !(supportsWebInstall || deferredInstallPrompt || iosDevice);
   };
 
-  updateVisibility();
+  syncUi();
 
   window.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();
     deferredInstallPrompt = event;
-    updateVisibility();
+    syncUi();
   });
 
   window.addEventListener("appinstalled", () => {
+    installed = true;
     deferredInstallPrompt = null;
-    installButton.hidden = true;
+    syncUi();
     if (typeof onStatus === "function") {
       onStatus("📲 NewsPlot 앱이 홈 화면에 설치되었습니다!");
     }
   });
 
-  installButton.addEventListener("click", async () => {
-    if (installButton.getAttribute("aria-disabled") === "true") return;
+  const triggerInstall = async (activeBtn = installButton) => {
+    if (activeBtn && activeBtn.getAttribute("aria-disabled") === "true") return;
 
     if (supportsWebInstall) {
-      installButton.setAttribute("aria-disabled", "true");
+      if (activeBtn) activeBtn.setAttribute("aria-disabled", "true");
       try {
         await navigator.install();
-        installButton.hidden = true;
+        installed = true;
+        syncUi();
         if (typeof onStatus === "function") {
           onStatus("📲 NewsPlot 앱 설치가 완료되었습니다!");
         }
@@ -100,20 +115,20 @@ export function initPwaInstall({ installButton, iosDialog, onStatus }) {
           }
         }
       } finally {
-        installButton.removeAttribute("aria-disabled");
+        if (activeBtn) activeBtn.removeAttribute("aria-disabled");
       }
       return;
     }
 
     if (deferredInstallPrompt) {
-      installButton.setAttribute("aria-disabled", "true");
+      if (activeBtn) activeBtn.setAttribute("aria-disabled", "true");
       const promptEvent = deferredInstallPrompt;
       deferredInstallPrompt = null;
       try {
         await promptEvent.prompt();
         const { outcome } = await promptEvent.userChoice;
         if (outcome === "accepted") {
-          installButton.hidden = true;
+          installed = true;
           if (typeof onStatus === "function") {
             onStatus("📲 NewsPlot 앱이 홈 화면에 추가되었습니다!");
           }
@@ -123,10 +138,8 @@ export function initPwaInstall({ installButton, iosDialog, onStatus }) {
       } catch (error) {
         console.error("[NewsPlot PWA] beforeinstallprompt failed:", error);
       } finally {
-        installButton.removeAttribute("aria-disabled");
-        if (!deferredInstallPrompt && !iosDevice) {
-          installButton.hidden = true;
-        }
+        if (activeBtn) activeBtn.removeAttribute("aria-disabled");
+        syncUi();
       }
       return;
     }
@@ -134,5 +147,17 @@ export function initPwaInstall({ installButton, iosDialog, onStatus }) {
     if (iosDevice && iosDialog && typeof iosDialog.showModal === "function") {
       iosDialog.showModal();
     }
-  });
+  };
+
+  if (installButton) {
+    installButton.addEventListener("click", () => {
+      triggerInstall(installButton);
+    });
+  }
+
+  return {
+    canInstall,
+    isIos: () => iosDevice,
+    triggerInstall
+  };
 }
