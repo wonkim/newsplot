@@ -20,6 +20,7 @@ import {
 import { renderRadarFigure } from "./radar.js";
 import { computeRoundCommunityRate } from "./stats-math.js";
 import { fetchEditionStats, submitEditionRun } from "./stats-service.js?v=3";
+import { initPwaInstall } from "./pwa.js?v=10";
 
 const TOOL_ORDER = [
   { key: "source_trace", icon: "🏛️", label: "출처 계보" },
@@ -94,6 +95,8 @@ class NewsPlotApp {
     this.viewRoot = document.getElementById("view-root");
     this.almanacDialog = document.getElementById("almanac-dialog");
     this.settingsDialog = document.getElementById("settings-dialog");
+    this.iosInstallDialog = document.getElementById("ios-install-dialog");
+    this.installAppBtn = document.getElementById("install-app-btn");
     this.toastEl = document.getElementById("app-toast");
     this.toastTextEl = document.getElementById("app-toast-text");
     this.toastCloseBtn = document.getElementById("toast-close-btn");
@@ -102,6 +105,11 @@ class NewsPlotApp {
 
   async init() {
     this.setupModalsAndChrome();
+    initPwaInstall({
+      installButton: this.installAppBtn,
+      iosDialog: this.iosInstallDialog,
+      onStatus: (msg) => this.showToast(msg)
+    });
     this.setupThemeControls();
     this.setupToast();
     this.updateHeaderChrome();
@@ -184,7 +192,8 @@ class NewsPlotApp {
       this.settingsDialog.showModal();
     });
 
-    for (const dlg of [this.almanacDialog, this.settingsDialog]) {
+    for (const dlg of [this.almanacDialog, this.settingsDialog, this.iosInstallDialog]) {
+      if (!dlg) continue;
       dlg.addEventListener("close", () => {
         dlg.returnValue = "";
       });

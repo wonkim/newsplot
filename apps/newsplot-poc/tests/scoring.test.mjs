@@ -16,6 +16,7 @@ import {
   createEmptyBuckets,
   scoreToBucket
 } from "../src/stats-math.js";
+import { isIosDevice, isStandaloneMode } from "../src/pwa.js";
 
 test("calculateRoundScore: REAL correct with 0, 1, 2 clues and combo multiplier", () => {
   const r0 = calculateRoundScore({
@@ -216,4 +217,31 @@ test("stats-math: scoreToBucket, nationwide percentile, and round community rate
   const roundRate = computeRoundCommunityRate({ attempts: 50, correct: 18 });
   assert.equal(roundRate.correctPct, 36);
   assert.equal(roundRate.fooledPct, 64);
+});
+
+test("pwa helpers: standalone mode and iOS device detection", () => {
+  assert.equal(
+    isStandaloneMode({
+      matchMedia: () => ({ matches: true }),
+      navigator: {}
+    }),
+    true
+  );
+  assert.equal(
+    isStandaloneMode({
+      matchMedia: () => ({ matches: false }),
+      navigator: { standalone: true }
+    }),
+    true
+  );
+  assert.equal(
+    isStandaloneMode({
+      matchMedia: () => ({ matches: false }),
+      navigator: { standalone: false }
+    }),
+    false
+  );
+  assert.equal(isIosDevice({ userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)" }), true);
+  assert.equal(isIosDevice({ userAgent: "Mozilla/5.0 (Macintosh)", platform: "MacIntel", maxTouchPoints: 5 }), true);
+  assert.equal(isIosDevice({ userAgent: "Mozilla/5.0 (Linux; Android 15; Pixel 9)", platform: "Linux armv8l", maxTouchPoints: 5 }), false);
 });

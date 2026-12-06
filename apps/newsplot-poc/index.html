@@ -2,8 +2,15 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#19191c">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NewsPlot">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
   <script>
     try {
       var storedScheme = localStorage.getItem("newsplot:color-scheme");
@@ -28,7 +35,7 @@
   <meta name="twitter:description" content="진짜 뉴스 vs AI 변조 뉴스! 4가지 단서로 모순을 검거하고 오늘 전국 상위 몇 %인지 확인해 보세요.">
   <meta name="twitter:image" content="https://wonkim.github.io/newsplot/og-card.png">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2319191c'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='34' font-family='Georgia,serif' font-weight='900' fill='%23fff099'%3EN%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./styles.css?v=5">
+  <link rel="stylesheet" href="./styles.css?v=6">
 </head>
 <body>
   <a href="#main-content" class="skip-link visually-hidden">본문으로 건너뛰기</a>
@@ -44,6 +51,10 @@
           <span class="edition-badge" id="edition-badge">#2026-11-30</span>
         </div>
         <nav aria-label="보조 메뉴" class="masthead-actions">
+          <button type="button" id="install-app-btn" class="icon-pill-btn is-install" hidden aria-label="홈 화면에 NewsPlot 앱 설치">
+            <span aria-hidden="true">📲</span>
+            <span>설치</span>
+          </button>
           <button type="button" id="open-almanac-btn" class="icon-pill-btn">
             <span aria-hidden="true">📚</span>
             <span>도감</span>
@@ -143,6 +154,32 @@
     </div>
   </dialog>
 
+  <!-- iOS 홈 화면 앱 설치 안내 모달 -->
+  <dialog id="ios-install-dialog" closedby="any" aria-labelledby="ios-install-dialog-title">
+    <div class="dialog-panel">
+      <div class="dialog-header">
+        <h1 id="ios-install-dialog-title">📲 아이폰 홈 화면에 앱 설치</h1>
+        <form method="dialog">
+          <button type="submit" value="close" class="dialog-close-btn" aria-label="설치 안내 닫기">✕</button>
+        </form>
+      </div>
+      <p class="dialog-subtitle">Safari에서 아래 2단계만 거치면 주소창 없는 전체화면 앱으로 매일 바로 실행할 수 있습니다.</p>
+      <ol class="ios-install-steps">
+        <li>
+          <strong>1. 하단 공유 버튼 탭</strong>
+          <span>Safari 화면 하단 중앙의 <b>공유 아이콘(□↑)</b>을 누르세요. (크롬 등 다른 브라우저라면 Safari로 열어주세요)</span>
+        </li>
+        <li>
+          <strong>2. '홈 화면에 추가' 선택</strong>
+          <span>메뉴를 아래로 내려 <b>'홈 화면에 추가'</b>를 누른 뒤 우측 상단 <b>'추가'</b>를 탭하면 완료됩니다.</span>
+        </li>
+      </ol>
+      <form method="dialog">
+        <button type="submit" value="close" class="primary-cta">확인했습니다</button>
+      </form>
+    </div>
+  </dialog>
+
   <!-- 접근성 알림 토스트 및 라이브 리전 -->
   <div role="region" aria-label="알림" class="toast-region">
     <div id="app-toast" popover="manual" class="toast">
@@ -154,6 +191,6 @@
   <p class="visually-hidden">화면 알림</p>
   <div id="sr-announcer" aria-live="polite" aria-atomic="true" class="visually-hidden"></div>
 
-  <script type="module" src="./src/app.js?v=9"></script>
+  <script type="module" src="./src/app.js?v=10"></script>
 </body>
 </html>
