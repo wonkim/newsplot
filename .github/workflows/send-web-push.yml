@@ -1,0 +1,48 @@
+name: Send NewsPlot Web Push Notification
+
+on:
+  workflow_dispatch:
+    inputs:
+      edition_date:
+        description: "Edition date (YYYY-MM-DD, leave blank for today KST)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Web Push dependencies
+        run: python3 -m pip install --quiet pywebpush cryptography
+
+      - name: Resolve edition date (KST)
+        id: meta
+        run: |
+          if [ -n "${{ github.event.inputs.edition_date }}" ]; then
+            EDITION_DATE="${{ github.event.inputs.edition_date }}"
+          else
+            EDITION_DATE="$(TZ=Asia/Seoul date +%Y-%m-%d)"
+          fi
+          echo "edition_date=${EDITION_DATE}" >> "$GITHUB_OUTPUT"
+
+      - name: Send Web Push notifications to all subscribers
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          VAPID_SUBJECT: ${{ vars.VAPID_SUBJECT || 'mailto:newsplot-alerts@users.noreply.github.com' }}
+        run: |
+          python3 scripts/send_web_push.py \
+            --edition-date "${{ steps.meta.outputs.edition_date }}" \
+            --edition-file "apps/newsplot-poc/data/editions/${{ steps.meta.outputs.edition_date }}.json" \
+            --summary-output "$GITHUB_STEP_SUMMARY"
