@@ -18,7 +18,7 @@ const FB_CDN = "https://www.gstatic.com/firebasejs/11.6.0";
 
 let sdkPromise = null;
 
-async function getFirebaseClients() {
+export async function getFirebaseClients() {
   if (!isFirebaseConfigured(FIREBASE_CONFIG)) {
     return null;
   }
@@ -41,7 +41,7 @@ async function getFirebaseClients() {
   return sdkPromise;
 }
 
-async function ensureAnonymousUid(clients) {
+export async function ensureAnonymousUid(clients) {
   if (clients.auth.currentUser?.uid) {
     return clients.auth.currentUser.uid;
   }

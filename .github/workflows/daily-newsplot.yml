@@ -147,3 +147,32 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  notify-subscribers:
+    needs: [build-and-commit, deploy-pages]
+    if: needs.build-and-commit.outputs.published == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout updated main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Web Push dependencies
+        run: python3 -m pip install --quiet pywebpush cryptography
+
+      - name: Send Web Push notifications to subscribers
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          VAPID_SUBJECT: ${{ vars.VAPID_SUBJECT || 'mailto:newsplot-alerts@users.noreply.github.com' }}
+        run: |
+          python3 scripts/send_web_push.py \
+            --edition-date "${{ needs.build-and-commit.outputs.edition_date }}" \
+            --edition-file "apps/newsplot-poc/data/editions/${{ needs.build-and-commit.outputs.edition_date }}.json" \
+            --summary-output "$GITHUB_STEP_SUMMARY"

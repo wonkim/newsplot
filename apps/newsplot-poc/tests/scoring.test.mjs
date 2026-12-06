@@ -17,6 +17,11 @@ import {
   scoreToBucket
 } from "../src/stats-math.js";
 import { isIosDevice, isStandaloneMode } from "../src/pwa.js";
+import { VAPID_PUBLIC_KEY } from "../src/push-config.js";
+import {
+  extractSubscriptionPayload,
+  urlBase64ToUint8Array
+} from "../src/push-service.js";
 
 test("calculateRoundScore: REAL correct with 0, 1, 2 clues and combo multiplier", () => {
   const r0 = calculateRoundScore({
@@ -244,4 +249,28 @@ test("pwa helpers: standalone mode and iOS device detection", () => {
   assert.equal(isIosDevice({ userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)" }), true);
   assert.equal(isIosDevice({ userAgent: "Mozilla/5.0 (Macintosh)", platform: "MacIntel", maxTouchPoints: 5 }), true);
   assert.equal(isIosDevice({ userAgent: "Mozilla/5.0 (Linux; Android 15; Pixel 9)", platform: "Linux armv8l", maxTouchPoints: 5 }), false);
+});
+
+test("push-service helpers: VAPID public key decoding and subscription extraction", () => {
+  const bytes = urlBase64ToUint8Array(VAPID_PUBLIC_KEY);
+  assert.equal(bytes.length, 65);
+  assert.equal(bytes[0], 0x04); // Uncompressed EC P-256 point marker
+
+  const valid = extractSubscriptionPayload({
+    toJSON: () => ({
+      endpoint: "https://fcm.googleapis.com/fcm/send/sample-endpoint-123456",
+      keys: { p256dh: "BOr7sampleKey1234567890", auth: "sampleAuthSecret" }
+    })
+  });
+  assert.equal(valid.endpoint, "https://fcm.googleapis.com/fcm/send/sample-endpoint-123456");
+  assert.equal(valid.p256dh, "BOr7sampleKey1234567890");
+  assert.equal(valid.auth, "sampleAuthSecret");
+
+  assert.equal(
+    extractSubscriptionPayload({
+      endpoint: "http://insecure.example.com/push",
+      keys: { p256dh: "BOr7sampleKey", auth: "sampleAuth" }
+    }),
+    null
+  );
 });

@@ -19,8 +19,13 @@ import {
 } from "./storage.js";
 import { renderRadarFigure } from "./radar.js";
 import { computeRoundCommunityRate } from "./stats-math.js";
-import { fetchEditionStats, submitEditionRun } from "./stats-service.js?v=3";
+import { fetchEditionStats, submitEditionRun } from "./stats-service.js?v=11";
 import { initPwaInstall } from "./pwa.js?v=10";
+import {
+  getPushStatus,
+  subscribeDailyPush,
+  unsubscribeDailyPush
+} from "./push-service.js?v=11";
 
 const TOOL_ORDER = [
   { key: "source_trace", icon: "🏛️", label: "출처 계보" },
@@ -74,6 +79,8 @@ class NewsPlotApp {
     this.edition = null;
     this.communityStats = null;
     this.nationwideResult = null;
+    this.pushState = "loading";
+    this.pushBusy = false;
     this.state = loadState();
     soundEngine.setEnabled(this.state.settings.soundEnabled);
 
@@ -110,6 +117,7 @@ class NewsPlotApp {
       iosDialog: this.iosInstallDialog,
       onStatus: (msg) => this.showToast(msg)
     });
+    this.refreshPushState();
     this.setupThemeControls();
     this.setupToast();
     this.updateHeaderChrome();
@@ -231,6 +239,14 @@ class NewsPlotApp {
       }
     });
 
+    const pushToggle = document.getElementById("setting-push");
+    if (pushToggle) {
+      pushToggle.addEventListener("change", async (e) => {
+        const wantEnable = e.target.checked;
+        await this.handleTogglePush(wantEnable);
+      });
+    }
+
     document.getElementById("reset-progress-btn").addEventListener("click", () => {
       this.state = resetState();
       soundEngine.setEnabled(this.state.settings.soundEnabled);
@@ -284,6 +300,115 @@ class NewsPlotApp {
     }
     document.getElementById("setting-sound").checked = Boolean(this.state.settings.soundEnabled);
     document.getElementById("setting-classroom").checked = Boolean(this.state.settings.classroomSafeOnly);
+    this.syncPushSettingControl();
+  }
+
+  async refreshPushState() {
+    const info = await getPushStatus();
+    this.pushState = info.state;
+    this.syncPushSettingControl();
+    if (this.screen === "BRIEFING" || this.screen === "SUMMARY") {
+      this.render();
+    }
+  }
+
+  syncPushSettingControl() {
+    const toggle = document.getElementById("setting-push");
+    const hint = document.getElementById("setting-push-hint");
+    if (!toggle || !hint) return;
+    toggle.checked = this.pushState === "subscribed";
+    toggle.disabled = this.pushBusy || this.pushState === "unsupported";
+    if (this.pushState === "subscribed") {
+      hint.textContent = "✅ 매일 아침 새 뉴스가 발행되면 알림을 받습니다.";
+    } else if (this.pushState === "denied") {
+      hint.textContent = "브라우저에서 알림이 차단되어 있습니다. 사이트 설정에서 알림을 허용해 주세요.";
+    } else if (this.pushState === "ios-needs-pwa") {
+      hint.textContent = "아이폰은 먼저 홈 화면에 앱 설치(📲) 후 실행해야 알림을 받을 수 있습니다.";
+    } else if (this.pushState === "unsupported") {
+      hint.textContent = "현재 브라우저에서는 웹 푸시 알림을 지원하지 않습니다.";
+    } else {
+      hint.textContent = "새 데일리 에디션이 발행되면 푸시 알림 수신";
+    }
+  }
+
+  async handleTogglePush(wantEnable) {
+    if (this.pushBusy) return;
+    if (wantEnable && this.pushState === "ios-needs-pwa") {
+      this.syncPushSettingControl();
+      if (this.iosInstallDialog?.showModal) {
+        this.iosInstallDialog.showModal();
+      }
+      this.showToast("아이폰은 홈 화면에 앱을 먼저 설치한 뒤 알림을 켤 수 있습니다.");
+      return;
+    }
+
+    this.pushBusy = true;
+    this.syncPushSettingControl();
+    try {
+      if (wantEnable) {
+        const res = await subscribeDailyPush();
+        if (res.status === "subscribed") {
+          this.pushState = "subscribed";
+          this.showToast("🔔 매일 새 뉴스 푸시 알림이 켜졌습니다!");
+        } else if (res.status === "denied") {
+          this.pushState = "denied";
+          this.showToast("알림 권한이 거부되었습니다. 브라우저 설정에서 허용할 수 있습니다.");
+        } else if (res.status === "ios-needs-pwa") {
+          this.pushState = "ios-needs-pwa";
+          if (this.iosInstallDialog?.showModal) this.iosInstallDialog.showModal();
+        } else {
+          this.showToast("알림 설정이 취소되었습니다.");
+        }
+      } else {
+        await unsubscribeDailyPush();
+        this.pushState = "unsubscribed";
+        this.showToast("🔕 새 뉴스 푸시 알림을 해제했습니다.");
+      }
+    } catch (err) {
+      console.error("[NewsPlot Push] toggle failed:", err);
+      this.showToast("알림 설정 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.");
+    } finally {
+      this.pushBusy = false;
+      this.syncPushSettingControl();
+      if (this.screen === "BRIEFING" || this.screen === "SUMMARY") {
+        this.render();
+      }
+    }
+  }
+
+  renderPushOptInBanner() {
+    if (this.pushState === "unsubscribed") {
+      return el("div", { className: "push-optin-banner" }, [
+        el("div", { className: "push-optin-copy" }, [
+          el("strong", { textContent: "🔔 매일 새 뉴스 알림 받기" }),
+          el("small", { textContent: "새 5라운드가 발행되면 바로 알려드립니다." })
+        ]),
+        el("button", {
+          type: "button",
+          className: "push-optin-btn",
+          disabled: this.pushBusy,
+          textContent: this.pushBusy ? "설정 중…" : "알림 켜기",
+          onClick: () => this.handleTogglePush(true)
+        })
+      ]);
+    }
+    if (this.pushState === "ios-needs-pwa") {
+      return el("div", { className: "push-optin-banner" }, [
+        el("div", { className: "push-optin-copy" }, [
+          el("strong", { textContent: "🔔 아이폰 새 뉴스 알림 안내" }),
+          el("small", { textContent: "홈 화면에 앱 설치 후 푸시 알림을 켤 수 있어요." })
+        ]),
+        el("button", {
+          type: "button",
+          className: "push-optin-btn",
+          textContent: "설치 방법",
+          onClick: () => {
+            if (this.iosInstallDialog?.showModal) this.iosInstallDialog.showModal();
+          }
+        })
+      ]);
+    }
+    return null;
   }
 
   setupToast() {
@@ -749,7 +874,8 @@ class NewsPlotApp {
           className: "secondary-cta",
           textContent: `⚡ 60초 뉴스룸 서바이벌 (최고 ${this.state.bestSurvivalScore || 0}점)`,
           onClick: () => this.startSurvivalPlay()
-        })
+        }),
+        this.renderPushOptInBanner()
       ])
     ]);
 
@@ -1243,7 +1369,8 @@ class NewsPlotApp {
             onClick: handleCopyShare
           }),
           el("div", { className: "share-social-row" }, socialButtons)
-        ])
+        ]),
+        this.renderPushOptInBanner()
       ]),
 
       el("section", { className: "paper-card stack-sm" }, [

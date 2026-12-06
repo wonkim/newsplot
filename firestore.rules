@@ -1,7 +1,7 @@
 rules_version = '2';
 
 // ===============================================================
-// Assumed Data Model (NewsPlot — Nationwide Percentile Statistics)
+// Assumed Data Model (NewsPlot — Nationwide Percentile Statistics & Web Push)
 // ===============================================================
 //
 // Authentication:
@@ -38,6 +38,19 @@ rules_version = '2';
 //                      with attempts == totalPlays and 0 <= correct <= attempts;
 //                      attempts increments by +1 and correct increments by 0 or +1 matching
 //                      submission's roundOutcomes)
+//   - updatedAt: timestamp (required, == request.time via serverTimestamp())
+//
+// Collection: push_subscriptions
+// Document ID: {uid} (Firebase Auth UID, including Anonymous Auth)
+// Lifecycle: Per-user create/update/delete by owner only; server dispatches
+//            Web Push notifications via Admin SDK.
+// Access: Private per-user single-document `get`, `create`, `update`, `delete`
+//         strictly for `request.auth.uid == uid`; `list` is always denied to
+//         prevent endpoint/key enumeration.
+// Fields (all 4 required; no extraneous fields allowed):
+//   - endpoint: string (required, length 20..1024, matches ^https://.*) - Web Push endpoint URL
+//   - p256dh: string (required, length 20..256) - Base64url P-256 public key
+//   - auth: string (required, length 10..128) - Base64url auth secret
 //   - updatedAt: timestamp (required, == request.time via serverTimestamp())
 //
 // ===============================================================
@@ -260,6 +273,28 @@ service cloud.firestore {
     }
 
     // ===============================================================
+    // Domain Validators: push_subscriptions
+    // ===============================================================
+
+    // Core schema validator invoked on BOTH create and update
+    function isValidPushSubscription(data) {
+      return data.size() == 4 &&
+             data.keys().hasOnly(['endpoint', 'p256dh', 'auth', 'updatedAt']) &&
+             data.endpoint is string &&
+             data.endpoint.size() >= 20 &&
+             data.endpoint.size() <= 1024 &&
+             data.endpoint.matches('^https://.*') &&
+             data.p256dh is string &&
+             data.p256dh.size() >= 20 &&
+             data.p256dh.size() <= 256 &&
+             data.auth is string &&
+             data.auth.size() >= 10 &&
+             data.auth.size() <= 128 &&
+             data.updatedAt is timestamp &&
+             data.updatedAt == request.time;
+    }
+
+    // ===============================================================
     // Collection Rules
     // ===============================================================
 
@@ -290,6 +325,20 @@ service cloud.firestore {
       allow create: if isAuthenticated() && isValidEditionStatsCreate(editionId);
       allow update: if isAuthenticated() && isValidEditionStatsUpdate(editionId);
       allow delete: if false;
+    }
+
+    // Per-user Web Push notification subscription (private credentials; zero enumeration)
+    match /push_subscriptions/{uid} {
+      // Only the authenticated owner (including Anonymous Auth) may inspect their own subscription
+      allow get: if isOwner(uid);
+      // Never allow listing subscriptions so endpoints and push keys cannot be enumerated
+      allow list: if false;
+
+      // Validate strict schema on BOTH create and update to prevent Update Bypass & DoS
+      allow create: if isOwner(uid) && isValidPushSubscription(request.resource.data);
+      allow update: if isOwner(uid) && isValidPushSubscription(request.resource.data);
+      // Allow users to delete their own subscription when disabling push notifications
+      allow delete: if isOwner(uid);
     }
 
     // Explicit default deny for all other collections and subcollections

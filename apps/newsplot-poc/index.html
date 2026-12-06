@@ -35,7 +35,7 @@
   <meta name="twitter:description" content="진짜 뉴스 vs AI 변조 뉴스! 4가지 단서로 모순을 검거하고 오늘 전국 상위 몇 %인지 확인해 보세요.">
   <meta name="twitter:image" content="https://wonkim.github.io/newsplot/og-card.png">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2319191c'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='34' font-family='Georgia,serif' font-weight='900' fill='%23fff099'%3EN%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./styles.css?v=6">
+  <link rel="stylesheet" href="./styles.css?v=7">
 </head>
 <body>
   <a href="#main-content" class="skip-link visually-hidden">본문으로 건너뛰기</a>
@@ -145,6 +145,13 @@
             </span>
             <input id="setting-classroom" type="checkbox">
           </label>
+          <label class="toggle-option" for="setting-push">
+            <span>
+              <strong>🔔 매일 새 뉴스 알림 (웹 푸시)</strong>
+              <small id="setting-push-hint">새 데일리 에디션이 발행되면 푸시 알림 수신</small>
+            </span>
+            <input id="setting-push" type="checkbox">
+          </label>
         </fieldset>
 
         <div class="settings-danger">
@@ -191,6 +198,6 @@
   <p class="visually-hidden">화면 알림</p>
   <div id="sr-announcer" aria-live="polite" aria-atomic="true" class="visually-hidden"></div>
 
-  <script type="module" src="./src/app.js?v=10"></script>
+  <script type="module" src="./src/app.js?v=11"></script>
 </body>
 </html>

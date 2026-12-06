@@ -1453,3 +1453,42 @@ dialog::backdrop {
 .ios-install-steps span {
   color: var(--ink-muted);
 }
+
+/* Web Push Opt-In Banner */
+.push-optin-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.65rem;
+  border: 1.5px dashed var(--border-ink);
+  background: var(--bg-elevated);
+}
+
+.push-optin-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  font-size: 0.84rem;
+}
+
+.push-optin-copy small {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.push-optin-btn {
+  flex-shrink: 0;
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.55rem;
+  border: 2px solid var(--border-ink);
+  background: var(--color-highlight);
+  color: var(--ink-primary);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.push-optin-btn:hover {
+  filter: brightness(1.03);
+}
