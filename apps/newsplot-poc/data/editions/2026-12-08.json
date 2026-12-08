@@ -1,0 +1,376 @@
+{
+  "edition_id": "2026-12-08",
+  "title": "NewsPlot 데일리 에디션 #2026-12-08",
+  "real_count": 3,
+  "fake_count": 2,
+  "clue_budget_per_round": 2,
+  "rounds": [
+    {
+      "round_number": 1,
+      "round_id": "2026-12-08-R1",
+      "category_tag": "테크/보안",
+      "difficulty": 2,
+      "classroom_safe": true,
+      "verdict": "FAKE",
+      "manipulation_code": "M1",
+      "article_card": {
+        "display_date": "2026-12-08",
+        "headline": "연구교육망 8%서 주거용 프록시 출구 장치 발견",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "연구진이 주거용 프록시(RESIP) 제공업체 17곳의 사용자 설치형 소프트웨어를 역공학해 출구 장치 탐지 방법을 개발했다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "백홀 서버를 추적해 8개월간 고유 IP 주소 3,900개를 식별하고, 업체별 탐지 목록을 구축했다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "이를 대규모 국가 연구교육망(NREN)에 적용한 결과 연결된 기관 고객의 약 8%에서 출구 장치가 발견됐다."
+          }
+        ],
+        "watermark_required": true
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "보안 연구 커뮤니티(GeekNews)에 공유된 심층 인프라 분석 보고서에서 유래한 기사다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "caution",
+          "finding": "원문 보고서에서는 국가 연구교육망 내 프록시 출구 장치 확산 수준을 훨씬 심각한 비율로 경고하고 있다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "alert",
+          "finding": "기관 고객에서 발견된 비율 수치가 원문 데이터의 자릿수와 일치하지 않는 정황이 포착됐다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "기술 용어와 문장 구조가 자연스러우며 과장된 감정 표현은 발견되지 않았다."
+        }
+      },
+      "pinpoint": {
+        "target_segment_id": "seg_3",
+        "expected_code": "M1"
+      },
+      "diff_spans": [
+        {
+          "segment_id": "seg_3",
+          "fake_text": "약 8%",
+          "real_text": "약 80%",
+          "reason": "실제 원문의 '약 80%'를 '약 8%'로 자릿수를 축소 왜곡함"
+        }
+      ],
+      "fact_brief": {
+        "headline": "Exit Signs: 주거용 프록시의 백홀 인프라 심층 분석 (GeekNews)",
+        "summary_bullets": [
+          "주거용 프록시 업체 17곳의 소프트웨어를 역공학해 기존 플로 데이터만으로 출구 장치를 탐지하는 기법을 개발했다.",
+          "8개월간 백홀 서버를 추적해 고유 IP 주소 3,900개를 식별하고 지속 갱신형 탐지 목록을 구축했다.",
+          "대규모 국가 연구교육망(NREN) 적용 결과, 연결된 기관 고객의 약 80%에서 프록시 출구 장치가 발견됐다."
+        ],
+        "source_name": "GeekNews",
+        "source_url": "https://news.hada.io/topic?id=38582&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+        "published_date": "2026-12-08",
+        "literacy_tip": "통계 비율(%)이 등장할 때는 자릿수 누락이나 과장 여부를 원문 보고서와 대조해 확인하세요.",
+        "bias_feedback_on_wrong": "기술 전문 용어가 정확하면 수치까지 모두 사실일 것이라 믿는 '권위·전문성 편향'에 빠지기 쉽습니다."
+      }
+    },
+    {
+      "round_number": 2,
+      "round_id": "2026-12-08-R2",
+      "category_tag": "과학/사회",
+      "difficulty": 1,
+      "classroom_safe": true,
+      "verdict": "REAL",
+      "manipulation_code": "R0",
+      "article_card": {
+        "display_date": "2026-12-08",
+        "headline": "네이처 '올해의 10인', 오픈AI 맞선 수학자 등 선정",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "국제 학술지 네이처가 '2026년 과학계 10인'을 선정해 발표했다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "올해 명단에는 오픈AI의 조건을 거부하고 AI와 난제 경쟁을 펼친 수학자가 포함됐다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "또한 췌장암 치료의 돌파구를 연 연구자와 에볼라 현장에 달려간 과학자 등도 함께 이름을 올렸다."
+          }
+        ],
+        "watermark_required": false
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "국제 학술지 네이처의 공식 연말 기획 발표를 국내 주요 언론사들이 일제히 인용 보도했다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "clean",
+          "finding": "연합뉴스, 조선일보, 동아사이언스 등 복수의 매체에서 동일한 인물 구성과 선정 배경을 확인했다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "clean",
+          "finding": "선정 연도(2026년)와 인원 규모(10인)가 원문 발표 기준과 정확히 일치한다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "사실 전달 중심의 건조한 보도 문체로 인위적인 변조 흔적이 없다."
+        }
+      },
+      "pinpoint": null,
+      "diff_spans": [],
+      "fact_brief": {
+        "headline": "오픈AI에 맞선 수학자부터 췌장암 연구자까지… 네이처 올해의 10인 (Chosunbiz)",
+        "summary_bullets": [
+          "국제 학술지 네이처가 '2026년 과학계 10인'을 공식 선정했다.",
+          "오픈AI의 조건을 거부하고 AI와 난제 경쟁을 벌인 수학자가 명단에 올랐다.",
+          "췌장암 치료 돌파구를 연 연구자, 에볼라 현장 과학자, 항체 오류 500건 규명자 등이 포함됐다."
+        ],
+        "source_name": "Chosunbiz",
+        "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPaWoxa2VPdmVlbm5pN1BjT25zbEZuNE03WUI5dXlWZnktdHVzVE93NnFQTFkxYzZrRlRtc090NTk1ZjlGVGF6MjlROHlzN3p6ZWExYU52aW5CbTZvc3hDejVxdXpuZHdFRHJFVmQ5VnlnTENZc0pFbng3NnFxNnRPZjYtdDJRMG1sMVhZMtIBoAFBVV95cUxQYzlnUEVBU1kzSWRfZ1NDZjNqR1M1UG52UTlYTW1ZNkRjOVhBMzM4NjFMNnhMVG0wY1lFdGZoOTlxeTMzNmcydDVwTTJmcEd1TVBvNDZMbEd1ZjlndW5lUkM0V0RJUGtjeUc4VkpUWk8yWWhtOGc2VHZyM1J1YnJaRm5qWDNaUWtpVWc3Rm1DWk5nUUlINUtEWUJrdmlMbVpN?oc=5",
+        "published_date": "2026-12-08",
+        "literacy_tip": "주요 학술지나 국제기구 발표는 여러 언론사의 교차 보도 여부를 확인하면 진위를 빠르게 파악할 수 있습니다.",
+        "bias_feedback_on_wrong": "'오픈AI에 맞선 수학자'라는 극적인 표현 때문에 과장된 가짜 뉴스로 오해하는 '회의주의 편향'이 작용했을 수 있습니다."
+      }
+    },
+    {
+      "round_number": 3,
+      "round_id": "2026-12-08-R3",
+      "category_tag": "테크/보안",
+      "difficulty": 2,
+      "classroom_safe": true,
+      "verdict": "FAKE",
+      "manipulation_code": "M2",
+      "article_card": {
+        "display_date": "2026-12-08",
+        "headline": "미 의회, 신원 확인 업체 데이터 보안 전격 조사",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "IDScan.net 유출 사고로 한국과 미국 주민의 운전면허증 스캔 1억 5,300만 건 이상이 노출됐다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "이에 미 상하원 초당파 의원들이 주요 신원 확인 업체 5곳의 보안과 개인정보 처리 관행 조사에 나섰다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "의원들은 제로 트러스트 아키텍처 도입과 취약점 점검, 개인정보 보유 최소화를 강력히 요구했다."
+          }
+        ],
+        "watermark_required": true
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "미 의회의 초당파적 데이터 보안 조사 소식을 다룬 외신 기반 기술 뉴스다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "alert",
+          "finding": "피해 대상 지역이 북미 권역으로 한정된 원문과 달리, 동아시아 국가가 포함된 것으로 서술돼 있다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "caution",
+          "finding": "유출 건수(1억 5,300만 건 이상)와 조사 대상 업체 수(5곳)는 원문과 일치하나 피해 국가 맥락이 어긋난다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "문장 흐름이 매끄러워 지역 명칭 변조를 문맥상 바로 눈치채기 어렵다."
+        }
+      },
+      "pinpoint": {
+        "target_segment_id": "seg_1",
+        "expected_code": "M2"
+      },
+      "diff_spans": [
+        {
+          "segment_id": "seg_1",
+          "fake_text": "한국과 미국 주민의",
+          "real_text": "미국과 캐나다 주민의",
+          "reason": "실제 피해 대상인 '미국과 캐나다'를 '한국과 미국'으로 맥락을 변조함"
+        }
+      ],
+      "fact_brief": {
+        "headline": "미 의회, 신원 확인 업체들의 데이터 보안 조사 (GeekNews)",
+        "summary_bullets": [
+          "IDScan.net 유출 사고로 미국과 캐나다 주민의 운전면허증 스캔 1억 5,300만 건 이상이 노출됐다.",
+          "미 상하원 초당파 의원들이 주요 신원 확인 업체 5곳에 데이터 수집·공유·보관 관행을 질의했다.",
+          "의원들은 제로 트러스트 아키텍처와 취약점 점검, 개인정보 보유 최소화를 요구했다."
+        ],
+        "source_name": "GeekNews",
+        "source_url": "https://news.hada.io/topic?id=38565&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+        "published_date": "2026-12-07",
+        "literacy_tip": "해외 보안 사고 보도에서 국내 피해가 언급될 때는 실제 피해 대상 국가에 한국이 포함되는지 원문을 꼭 확인하세요.",
+        "bias_feedback_on_wrong": "자국과 관련된 정보가 섞여 있으면 사실 여부를 꼼꼼히 따지지 않고 위기감을 먼저 느끼는 '근접성 편향'이 나타날 수 있습니다."
+      }
+    },
+    {
+      "round_number": 4,
+      "round_id": "2026-12-08-R4",
+      "category_tag": "사회/재난",
+      "difficulty": 1,
+      "classroom_safe": true,
+      "verdict": "REAL",
+      "manipulation_code": "R0",
+      "article_card": {
+        "display_date": "2026-12-08",
+        "headline": "영덕군, 겨울 폭우에 저수지 118곳 전수 안전점검",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "이례적인 12월 겨울 폭우로 영덕 저수지 제방이 유실돼 주민 150여 명이 긴급 대피했다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "영덕군은 추가 비 피해를 예방하기 위해 관내 농업용 저수지 118곳에 대한 긴급 안전점검에 착수했다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "군은 저수지를 포함한 재해취약시설 전반에 대해 전수조사를 실시할 방침이다."
+          }
+        ],
+        "watermark_required": false
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "지자체 발표와 현장 취재를 바탕으로 지역지 및 중앙 언론사가 동시 보도한 재난 기사다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "clean",
+          "finding": "연합뉴스, 경향신문, YTN 사이언스 등에서 대피 인원과 점검 대상 규모가 동일하게 확인된다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "clean",
+          "finding": "점검 대상 저수지 118곳과 대피 주민 150여 명 등 핵심 수치가 원문과 일치한다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "전형적인 국내 재난·행정 보도 문체로 인위적인 편집 흔적이 없다."
+        }
+      },
+      "pinpoint": null,
+      "diff_spans": [],
+      "fact_brief": {
+        "headline": "영덕군, 저수지 118곳 등 재해취약시설 안전점검 전수조사 (데일리대구경북뉴스)",
+        "summary_bullets": [
+          "12월 겨울 폭우로 영덕 저수지 제방이 유실되며 주민 150여 명이 대피하는 상황이 발생했다.",
+          "영덕군은 비 피해 예방을 위해 관내 농업용 저수지 118곳에 대한 긴급 안전점검에 나섰다.",
+          "저수지 외에도 지역 내 재해취약시설 전반에 대한 전수조사를 진행하고 있다."
+        ],
+        "source_name": "데일리대구경북뉴스",
+        "source_url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1hNmJoWXBWMHhYRHVrVHJhaW16Z192OVJCUnlUcVRKN1hrQUFGU2xuRmZJUUJVSDN6MzhSQUFSdUJRTXd2cFBvT2pFcmowMzFjRERQUmVPNW02R1RzbmJoUVoyTmpaUQ?oc=5",
+        "published_date": "2026-12-08",
+        "literacy_tip": "계절에 맞지 않는 기상 이변 뉴스라도 기상청 특보나 복수 언론사의 현장 보도가 있다면 실제 상황일 가능성이 높습니다.",
+        "bias_feedback_on_wrong": "'12월 장마'라는 낯선 표현 때문에 계절적 고정관념이 작동해 가짜 뉴스로 오판했을 가능성이 있습니다."
+      }
+    },
+    {
+      "round_number": 5,
+      "round_id": "2026-12-08-R5",
+      "category_tag": "테크/경제",
+      "difficulty": 2,
+      "classroom_safe": true,
+      "verdict": "REAL",
+      "manipulation_code": "R0",
+      "article_card": {
+        "display_date": "2026-12-08",
+        "headline": "공개키 노출된 비트코인 690만 개, 보안 위협 경고",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "공개키가 외부에 노출된 비트코인 물량이 약 690만 개에 달한다는 분석이 제기됐다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "전문가들은 향후 암호 체계가 해독될 경우 해당 물량이 탈취 위험에 놓일 수 있다고 경고했다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "이에 따라 가상자산 업계에서는 보안 취약점 점검과 대응책 마련의 필요성이 거론되고 있다."
+          }
+        ],
+        "watermark_required": false
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "국내 주요 일간지(동아일보)가 보도한 가상자산 보안 관련 기사다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "clean",
+          "finding": "공개키 노출 물량과 암호 해독 시 탈취 가능성이라는 핵심 논지가 원문 제목 및 내용과 일치한다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "clean",
+          "finding": "제시된 비트코인 물량 수치(690만 개)가 원문 보도 내용과 정확히 부합한다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "원문의 경고성 논조를 객관적인 요약 문체로 옮겼으며 조작된 문구가 없다."
+        }
+      },
+      "pinpoint": null,
+      "diff_spans": [],
+      "fact_brief": {
+        "headline": "“공개키 노출된 비트코인 690만개, 암호 뚫리면 다 털릴수도” (동아일보)",
+        "summary_bullets": [
+          "공개키가 노출된 비트코인이 690만 개에 달한다는 보안 경고가 나왔다.",
+          "암호 체계가 뚫릴 경우 공개키가 노출된 비트코인이 탈취될 수 있다는 우려가 제기됐다.",
+          "가상자산 보안 강화와 잠재적 암호 해독 위협에 대한 대비가 필요하다는 지적이다."
+        ],
+        "source_name": "동아일보",
+        "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1PbXROR1dIR1ZkS09MeFJhenUyS05GeEExdXU5ZXZmZTZlSnlPWVg5bV9MSzZ1Z19Bb0JfSW9qa3BjVy1uc2NlcE5lLXAzYjhiTk16RDV2MUxXY2pNVFc5M3RKS1hsb1p4WkYxWko1VlFrZE1hd1HSAWZBVV95cUxPR0pfdTlsckxuT21oTkl3YkNkX0ZOMHg0MUpXUENHaXhOLWZSTzJMQU01bVB4bUdSZHp1dzhVbVI0Z0Y2WG4yZU5ocktQZE9HUURRN2NFM2ZGbUM2bnQ0TkREWS1OcFE?oc=5",
+        "published_date": "2026-12-07",
+        "literacy_tip": "자극적인 제목을 가진 기사라도 실제 언론사 원문에서 다룬 기술적 경고인지 출처를 먼저 확인하는 습관이 중요합니다.",
+        "bias_feedback_on_wrong": "'다 털릴 수도' 같은 자극적 표현을 보면 무조건 가짜 뉴스나 낚시성 글로 단정 짓는 경향이 나타날 수 있습니다."
+      }
+    }
+  ],
+  "source_dataset": "data/2026-12-08-raw-issues.json",
+  "generated_at": "2026-12-08T15:48:07+09:00"
+}
