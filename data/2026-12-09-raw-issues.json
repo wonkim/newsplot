@@ -1,0 +1,1469 @@
+{
+  "generated_at": "2026-12-09T06:06:53.320457+00:00",
+  "window_days": 2,
+  "cutoff_date": "2026-12-07",
+  "total_items": 143,
+  "sources_meta": {
+    "hackernews": {
+      "status": "ok",
+      "count": 25
+    },
+    "github_trending": {
+      "status": "error",
+      "count": 0,
+      "error": "HTTPError: HTTP Error 403: rate limit exceeded"
+    },
+    "geeknews": {
+      "status": "ok",
+      "count": 20
+    },
+    "producthunt": {
+      "status": "ok",
+      "count": 23
+    },
+    "google_news_kr": {
+      "status": "ok",
+      "count": 25
+    },
+    "google_news_tech_kr": {
+      "status": "ok",
+      "count": 25
+    },
+    "google_news_global": {
+      "status": "ok",
+      "count": 25
+    }
+  },
+  "items": [
+    {
+      "source": "hackernews",
+      "category": "global_tech",
+      "title": "Tell HN: Ten years ago I asked HN for help",
+      "url": "https://news.ycombinator.com/item?id=50805617",
+      "published_at": "2026-12-08T08:17:34+00:00",
+      "score": 1456,
+      "comments": 245,
+      "summary": "2016: https://news.ycombinator.com/item?id=13134183 2018: https://news.ycombinator.com/item?id=17745688 10 years ago today, I posted on here because I didn't know what else to do. I graduated with a software engineering degree 3 months earlier and was back living with my paren..."
+    },
+    {
+      "source": "hackernews",
+      "category": "global_tech",
+      "title": "Thank You HN: Six Years of Mathematics",
+      "url": "https://news.ycombinator.com/item?id=50798828",
+      "published_at": "2026-12-07T18:46:09+00:00",
+      "score": 1256,
+      "comments": 164,
+      "summary": "Six years ago, the HN comment https://news.ycombinator.com/item?id=22407624 inspired me to sign up for a mathematics module at the Open University, Milton Keynes, United Kingdom. I had a full-time job and had been away from formal education for 15 years. I took up the study of..."
+    },
+    {
+      "source": "hackernews",
+      "category": "global_tech",
+      "title": "Ask HN: Is learning a waste of time?",
+      "url": "https://news.ycombinator.com/item?id=50797973",
+      "published_at": "2026-12-07T17:37:36+00:00",
+      "score": 980,
+      "comments": 865,
+      "summary": "I spent the last 3 years or so and ~3.1k hours building a time tracker that I always wished existed. I was proud of a small design for the timer I had put into the app, so I shared it on Reddit. Soon after, even though I had only really asked for feedback on the timer design,..."
+    },
+    {
+      "source": "hackernews",
+      "category": "global_tech",
+      "title": "Nano Banana 3",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+      "published_at": "2026-12-08T17:03:55+00:00",
+      "score": 956,
+      "comments": 476,
+      "summary": "HN discussion (956 points, 476 comments)"
+    },
+    {
+      "source": "hackernews",
+      "category": "global_tech",
+      "title": "On Donald Knuth’s lecture “Claude and The Art of Computer Programming”",
+      "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
+      "published_at": "2026-12-08T14:48:53+00:00",
+      "score": 784,
+      "comments": 540,
+      "summary": "HN discussion (784 points, 540 comments)"
+    },
+    {
+      "source": "hackernews",
+      "category": "global_tech",
+      "title": "Ask HN: I'm burned out",
+      "url": "https://news.ycombinator.com/item?id=50808749",
+      "published_at": "2026-12-08T14:25:02+00:00",
+      "score": 779,
+      "comments": 426,
+      "summary": "I don't think I'm alone, or at least I don't want to think that I am, when I say that I'm equally excited about all the things that AI, agentic coding, and frontier models are allowing us to do. Yet at the same time, I don't think I've been this burnt out in my entire career...."
+    },
+    {
+      "source": "hackernews",
+      "category": "global_tech",
+      "title": "Security Update Regarding HashiCorp CI Systems",
+      "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
+      "published_at": "2026-12-08T12:57:15+00:00",
+      "score": 772,
+      "comments": 331,
+      "summary": "HN discussion (772 points, 331 comments)"
+    },
+    {
+      "source": "hackernews",
+      "category": "global_tech",
+      "title": "Materia-UI: A Final Fantasy VII UI component library",
+      "url": "https://www.materia-ui.com/",
+      "published_at": "2026-12-07T14:32:15+00:00",
+      "score": 769,
+      "comments": 160,
+      "summary": "HN discussion (769 points, 160 comments)"
+    },
+    {
+      "source": "hackernews",
+      "category": "global_tech",
+      "title": "Unprivileged users can hijack TCP ports on Linux kernels since 4.11",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/07/3",
+      "published_at": "2026-12-07T21:06:26+00:00",
+      "score": 753,
+      "comments": 172,
+      "summary": "https://agus.red/writeups/tcp-port-hijack/"
+    },
+    {
+      "source": "hackernews",
+      "category": "global_tech",
+      "title": "Alpöge claims proofs for ABC, Vojta, and other major number theory conjectures",
+      "url": "https://twitter.com/__alpoge__/status/2130080183470411888",
+      "published_at": "2026-12-07T23:34:06+00:00",
+      "score": 752,
+      "comments": 710,
+      "summary": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements..."
+    },
+    {
+      "source": "hackernews",
+      "category": "global_tech",
+      "title": "The EU is sneaking Chat Control through the backdoor",
+      "url": "https://www.thomasfazi.com/p/the-eu-is-sneaking-mass-surveillance",
+      "published_at": "2026-12-08T16:59:41+00:00",
+      "score": 752,
+      "comments": 290,
+      "summary": "HN discussion (752 points, 290 comments)"
+    },
+    {
+      "source": "hackernews",
+      "category": "global_tech",
+      "title": "They are vibecoding in the field",
+      "url": "https://fig.blue/posts/they-are-vibecoding-in-the-field/",
+      "published_at": "2026-12-07T17:00:54+00:00",
+      "score": 682,
+      "comments": 373,
+      "summary": "HN discussion (682 points, 373 comments)"
+    },
+    {
+      "source": "hackernews",
+      "category": "global_tech",
+      "title": "So all software is free as in money now?",
+      "url": "https://matduggan.com/so-all-software-is-free-as-in-money-now/",
+      "published_at": "2026-12-07T08:43:46+00:00",
+      "score": 658,
+      "comments": 503,
+      "summary": "HN discussion (658 points, 503 comments)"
+    },
+    {
+      "source": "hackernews",
+      "category": "global_tech",
+      "title": "No Internet, No Problem: LoRa for an Off-Grid Alpine Hut",
+      "url": "https://www.jakobmaier.at/posts/off-grid-lora-in-the-alps/",
+      "published_at": "2026-12-07T10:46:20+00:00",
+      "score": 597,
+      "comments": 198,
+      "summary": "HN discussion (597 points, 198 comments)"
+    },
+    {
+      "source": "hackernews",
+      "category": "global_tech",
+      "title": "Ask HN: Were you notified by DoorDash about its 274M-account data breach?",
+      "url": "https://news.ycombinator.com/item?id=50795410",
+      "published_at": "2026-12-07T14:06:55+00:00",
+      "score": 583,
+      "comments": 169,
+      "summary": "This morning, I received a notification from Have I Been Pwned that my personal information was exposed in the October 2026 DoorDash data breach. According to HIBP, the compromised data includes names, email addresses, phone numbers and physical addresses. What caught my atten..."
+    },
+    {
+      "source": "hackernews",
+      "category": "global_tech",
+      "title": "Critical Vulnerability Chain in TeamViewer Clients",
+      "url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/",
+      "published_at": "2026-12-07T11:35:17+00:00",
+      "score": 576,
+      "comments": 160,
+      "summary": "HN discussion (576 points, 160 comments)"
+    },
+    {
+      "source": "hackernews",
+      "category": "global_tech",
+      "title": "Senators at Jensen Huang's Hearing Got $1.2M in Anthropic-Related Donations",
+      "url": "https://www.ibtimes.co.uk/anthropic-linked-contributions-senate-banking-committee-1837380",
+      "published_at": "2026-12-08T18:09:27+00:00",
+      "score": 557,
+      "comments": 291,
+      "summary": "HN discussion (557 points, 291 comments)"
+    },
+    {
+      "source": "hackernews",
+      "category": "global_tech",
+      "title": "Show HN: I found a dead Microsoft URL on a $3 shirt and registered it",
+      "url": "https://defyallchallenges.com/",
+      "published_at": "2026-12-07T19:11:24+00:00",
+      "score": 525,
+      "comments": 105,
+      "summary": "HN discussion (525 points, 105 comments)"
+    },
+    {
+      "source": "hackernews",
+      "category": "global_tech",
+      "title": "P-256, Workhorse Elliptic Curve, Dies at 29",
+      "url": "https://www.int08h.com/post/p-256-obituary/",
+      "published_at": "2026-12-07T13:02:00+00:00",
+      "score": 490,
+      "comments": 175,
+      "summary": "HN discussion (490 points, 175 comments)"
+    },
+    {
+      "source": "hackernews",
+      "category": "global_tech",
+      "title": "Ask HN: Is AI \"Skill\" Irrelevant?",
+      "url": "https://news.ycombinator.com/item?id=50796504",
+      "published_at": "2026-12-07T15:39:06+00:00",
+      "score": 483,
+      "comments": 434,
+      "summary": "Last month at work we had some sharing sessions where people talked about their AI workflows for different purposes. And I am increasingly of the opinion that AI skill is irrelevant, or doesn't really even exist. I think the user's domain knowledge and the model's ability almo..."
+    },
+    {
+      "source": "hackernews",
+      "category": "global_tech",
+      "title": "Small acts of kindness matter more than you think (2023)",
+      "url": "https://www.vox.com/even-better/23670005/small-acts-kindness-matter-liking-gap",
+      "published_at": "2026-12-07T16:44:34+00:00",
+      "score": 443,
+      "comments": 263,
+      "summary": "HN discussion (443 points, 263 comments)"
+    },
+    {
+      "source": "hackernews",
+      "category": "global_tech",
+      "title": "Cohere Transcribe 2: Open-Weight Speech Recognition",
+      "url": "https://cohere.com/blog/transcribe-2",
+      "published_at": "2026-12-07T19:49:54+00:00",
+      "score": 438,
+      "comments": 124,
+      "summary": "HN discussion (438 points, 124 comments)"
+    },
+    {
+      "source": "hackernews",
+      "category": "global_tech",
+      "title": "State of AI, 2026",
+      "url": "https://openrouter.ai/state-of-ai/2026",
+      "published_at": "2026-12-08T17:00:16+00:00",
+      "score": 398,
+      "comments": 135,
+      "summary": "HN discussion (398 points, 135 comments)"
+    },
+    {
+      "source": "hackernews",
+      "category": "global_tech",
+      "title": "Tesla and SpaceX end talks over merger",
+      "url": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2",
+      "published_at": "2026-12-07T12:12:10+00:00",
+      "score": 370,
+      "comments": 616,
+      "summary": "https://apnews.com/article/tesla-spacex-elon-musk-merger-ma-... https://www.wsj.com/livecoverage/stock-market-today-dow-sp-5..."
+    },
+    {
+      "source": "hackernews",
+      "category": "global_tech",
+      "title": "21-year-old Linux kernel flaw enables firewall bypass via crafted IPv6 packets",
+      "url": "https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/",
+      "published_at": "2026-12-07T21:20:41+00:00",
+      "score": 361,
+      "comments": 123,
+      "summary": "HN discussion (361 points, 123 comments)"
+    },
+    {
+      "source": "geeknews",
+      "category": "kr_tech",
+      "title": "Zig, C, Rust, Go: 어떤 작업에 어떤 언어를 쓸까",
+      "url": "https://news.hada.io/topic?id=38653&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "published_at": "2026-12-09T05:02:15+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "언어 선택은 기존 프로젝트, 하드웨어 제약, 보안 요구, 유지보수 기간 에 따라 달라짐. Zig를 자주 선택하더라도 모든 작업의 답으로 삼지는 않음 C 는 기존 C 프로젝트에 코드를 추가하거나 대상 하드웨어가 C 컴파일러만 제공할 때 선택함. 언어 변화가 느려 오랫동안 손대지 않을 프로그램에도 고려함 Rust 는 신뢰할 수 없는 입력을 처리하고 메모리 버그가 보안 문제로 이어질 때 선택함. 가비지 컬렉터 없이도 해제 후 사용을 컴파일 시점에 막는 보장이 빌림 검사기의 추가 부담을 감수할 이유..."
+    },
+    {
+      "source": "geeknews",
+      "category": "kr_tech",
+      "title": "GameStop, 매입가보다 낮은 가격에 비트코인 포지션 전량 정리",
+      "url": "https://news.hada.io/topic?id=38652&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "published_at": "2026-12-09T04:32:51+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "GameStop 이 2026년 8~10월 분기에 비트코인 매각과 옵션 결제로 보유분을 모두 처분하며, 5억 달러($500m) 규모의 투자 를 2년도 안 돼 종료함 약 3,858개를 3억 2,870만 달러 에 매각했으며, 역산한 평균 매각가는 개당 약 8만 5,200달러로 매입가보다 거의 20% 낮음 나머지 약 864개는 커버드콜 옵션 결제 를 위해 인도했으며, 이 거래에서는 현금 수입이 발생하지 않음 해당 분기에 옵션 계약 손실과 디지털 자산 관련 이익을 각각 기록했지만, 이 회계 수치만으로..."
+    },
+    {
+      "source": "geeknews",
+      "category": "kr_tech",
+      "title": "Ask GN: ai 사용하실 때(특히 코딩 특화 모델) 가이드를 어떻게, 얼마나 활용하시는지 궁금합니다.",
+      "url": "https://news.hada.io/topic?id=38651&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "published_at": "2026-12-09T04:09:10+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "이게...각 개인의 노하우를 묻는 거라서 좀 조심스럽긴 합니다만 다른 분들의 생각이나 대안이 궁금해서 질문 올립니다. 최근에 클로드 코드를 사용하면서 계속 제 머리속에 남는 고민 같은 게 생겼거든요. '규칙을 더 빡빡하게 만들어서 모델의 행동에 더 강한 제약을 가하는 방식으로 예측 가능성을 높여야 하나, 아니면 확 풀어서 최대한 할 수 있는 걸 다 하게 만든 후에 결과물을 재조정하는 과정을 반복해야 하나' 하는 고민이요. 어설픈 제 생각에는 후자가 더 맞는 것 같은데... 이게 토큰 비용이..."
+    },
+    {
+      "source": "geeknews",
+      "category": "kr_tech",
+      "title": "한국어권 Vim 사용자 모임 VIMRC 2026 발표자료 공유",
+      "url": "https://news.hada.io/topic?id=38649&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "published_at": "2026-12-09T03:21:36+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "한국어권 Vim 사용자 커뮤니티 vim.kr이 2026년 12월 5일 래블업 오피스에서 연 VIMRC 2026의 발표 영상 6편 올해 주제는 \"Vim 주변의 생태계 / CLI 특집\"으로, 터미널·셸·CLI 도구·코딩 에이전트를 다룸 재생목록: https://www.youtube.com/playlist?list=PLaXpx2Jn5O1g 채널: https://www.youtube.com/@vim-kr GitHits로 모범사례 리서치하기 - @kecan0406 에이전트에게 웹 검색을 시키면 반복..."
+    },
+    {
+      "source": "geeknews",
+      "category": "kr_tech",
+      "title": "오래 다니고 싶은 22살 개발자의 네 번째 회사",
+      "url": "https://news.hada.io/topic?id=38648&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "published_at": "2026-12-09T03:16:23+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "열아홉에 첫 회사에 들어갔을 때는 한 회사에 10년 넘게 다니고 싶었습니다. 스물두 살인 지금은 네 번째 회사의 첫 출근을 기다리고 있어요. 새 회사를 앞두고 그동안의 일을 돌아봤습니다. 고객사 DB를 옮기다 새벽에 퇴근한 일, 연구원들이 실제로 쓰는 도구를 만든 일, 마케팅 영상을 찍고 댓글에 답하다 다시 코드를 쓰게 된 일을 담았습니다. 재밌었던 경험과 함께, 일이 안 풀릴 때 다른 사람에게서 이유를 먼저 찾았던 제 모습도 돌아봤어요. 지금이라면 첫 회사에 더 오래 남았을 것 같다는 생각..."
+    },
+    {
+      "source": "geeknews",
+      "category": "kr_tech",
+      "title": "업스테이지 Solar Mini 4.5 (34B-A3B) AA 종합점수 24.45점, 150B 이하 최상위권",
+      "url": "https://news.hada.io/topic?id=38646&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "published_at": "2026-12-09T02:55:11+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "업스테이지의 34B MoE 모델로, 토큰마다 3B만 활성화해 A100 80GB 한 장(FP8)으로 구동 가능함 Artificial Analysis Intelligence Index v5.0.2에서 24.45점을 기록함. 같은 체급의 중국 모델 Qwen4-35B-A3B(24.7)와 0.25점 차이임 Qwen3.8-27B, Inkling 2 Mini(20.1)와 120B 규모의 Nemotron 3.5 Super(13.6)보다 높은 점수임 자체 설계한 하이브리드 어텐션 구조 linear atten..."
+    },
+    {
+      "source": "geeknews",
+      "category": "kr_tech",
+      "title": "OpenAI, AI로 Exchange·SharePoint 공통 취약점의 영향 범위를 분석하고 공동 대응한 사례 공개",
+      "url": "https://news.hada.io/topic?id=38645&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "published_at": "2026-12-09T02:02:47+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "Searchlight Cyber 연구원 Adam Kues가 Codex와 OpenAI의 Daybreak 모델을 써서, Microsoft Exchange Server와 SharePoint Server가 함께 쓰는 Windows용 .NET 소프트웨어에서 여러 논리 결함이 이어진 취약점 체인을 발견함 같은 코드를 공유해도 제품마다 쓰는 방식이 달라, 한 제품이 취약하다는 확인만으로는 다른 제품의 위험을 거의 알 수 없었음 여러 버전 설치·설정, 버전별 동작 비교, 영향받는 버전과 설정 확인 같은 조..."
+    },
+    {
+      "source": "geeknews",
+      "category": "kr_tech",
+      "title": "암호학계의 절박한 호소: 암호 연구에서 LLM 사용을 제한하는 것은 해롭다",
+      "url": "https://news.hada.io/topic?id=38642&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "published_at": "2026-12-09T01:34:30+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "AI를 활용한 암호 분석 성과 이후 정부와 AI 기업이 암호 연구용 LLM 접근 제한 을 확대하고 있음. 안전 우려는 정당하지만, 광범위한 제한은 독립적인 공개 암호 연구를 위축시킬 수 있음 암호 설계와 암호 분석은 분리할 수 없음 . 안전성 증명에도 공격 구성이 필요하므로, 암호 해독을 막는 보호 장치가 정상적인 수학 연구와 안전한 프로토콜 설계까지 차단할 수 있음 제한은 단기적으로 취약한 시스템 식별과 대체 암호 설계를 방해하고, 장기적으로 학계의 상대적 연구 생산성 을 떨어뜨려 인력,..."
+    },
+    {
+      "source": "geeknews",
+      "category": "kr_tech",
+      "title": "KpqC 구현, \"어느 판\"인지부터 확인해야 합니다",
+      "url": "https://news.hada.io/topic?id=38641&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "published_at": "2026-12-09T01:10:06+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "KpqC 최종 배포(2026년 1월) 뒤에 네 알고리즘 가운데 세 개의 참조 구현 KAT가 바뀌었습니다. 같은 이름의 'SMAUG-T 구현'이나 'AIMer 구현'이라도 판에 따라 키, 암호문, 서명 가운데 일부가 다르게 나옵니다. 라이브러리를 고르거나 직접 구현할 때 알고리즘 이름만 맞추면, 다른 판을 따르는 쪽과 결과가 어긋날 수 있습니다. 바뀐 것 아래 내용은 KAT 목록을 2026-11-19에 확인한 내용입니다. '최신 참조판'은 각 팀이 가장 나중에 낸 판이라는 뜻이고, 국내 표준화..."
+    },
+    {
+      "source": "geeknews",
+      "category": "kr_tech",
+      "title": "Node.js 2026년 12월 9일 이후 보안업데이트 예정",
+      "url": "https://news.hada.io/topic?id=38640&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "published_at": "2026-12-09T01:08:20+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "가장 심각한 문제는 HIGH 라고 하고 2026년 12월 9일 수요일 또는 그 직후에 출시될 예정이라네요. 내용은 아직없습니다. …"
+    },
+    {
+      "source": "geeknews",
+      "category": "kr_tech",
+      "title": "AGI 이후 데이터 분석은 어떻게 될까?",
+      "url": "https://news.hada.io/topic?id=38639&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "published_at": "2026-12-09T01:00:04+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "AI가 대부분의 지식 업무를 사람보다 잘하게 된다고 가정하면, 데이터 분석에서 AI가 맡는 일은 분석 실행 → 실험과 의사결정 → 탐구할 질문 선택 으로 넓어질 수 있음 에이전트가 쿼리와 대시보드를 만들면, 사람은 팀마다 다른 지표 정의와 집계 기준을 맞추고 분석을 검증 하는 데 집중함. 가입자 수가 줄었을 때 실제 감소인지, 집계 방식이 바뀐 탓인지 구분할 수 있어야 함 두 번째 단계에서는 에이전트 팀이 가설과 실험을 운영하고 의사결정까지 맡음. 개별 정답 검사 대신 맥락의 일관성과 결론의..."
+    },
+    {
+      "source": "geeknews",
+      "category": "kr_tech",
+      "title": "삶에는 일곱 가지 비밀이 있지만, 나는 한 번에 하나밖에 기억하지 못한다",
+      "url": "https://news.hada.io/topic?id=38638&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "published_at": "2026-12-09T00:34:18+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "삶을 소중히 여기겠다는 다짐은 큰 충격 뒤에도 쉽게 사라짐. 중요한 교훈은 새로운 지식을 얻는 일보다 이미 아는 것을 진심으로 믿고 살아가는 일 에 가까움 망각과 재학습 은 반드시 실패만은 아닐 수 있음. 같은 교훈을 여러 상황에서 다시 만나야 그것이 정말 중요한지 확인하고 깊이와 범위를 이해할 수 있음 인간이 이야기를 갈망하는 이유는 단순한 오락을 넘어 직접 겪을 수 없는 경험으로 삶의 진실을 찾기 위해서 일 수 있음. 꿈과 이야기가 익숙한 경험에 대한 과적합을 막는다는 가설을 여기까지 확..."
+    },
+    {
+      "source": "geeknews",
+      "category": "kr_tech",
+      "title": "디자이너를 대체하는 것은 AI가 아니라 AI를 쓰는 동료들이다",
+      "url": "https://news.hada.io/topic?id=38637&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "published_at": "2026-12-09T00:30:03+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "AI가 전문 디자이너만큼 잘하지 못해도, 동료들이 일부 디자인 업무를 충분히 잘 수행 하도록 돕는다면 디자이너 참여는 선택 사항이 될 수 있음 동료들은 최고의 디자인보다 품질 향상이 협업에 드는 시간과 비용을 정당화하는지 를 판단함. 간단한 제품 질문을 검증하는 데는 AI로 만든 프로토타입만으로 충분할 수 있음 디자이너가 고객 조사와 제품 전략에 집중 해도 역할이 보장되지는 않음. 제품 관리자와 엔지니어도 AI로 조사와 초기 설계를 직접 맡기 시작했고, 회사가 전략을 맡길 자리는 실행 업무보..."
+    },
+    {
+      "source": "geeknews",
+      "category": "kr_tech",
+      "title": "Projections - PR이 시스템을 어떻게 바꾸는지 보여주는 코드 리뷰 도구",
+      "url": "https://news.hada.io/topic?id=38635&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "published_at": "2026-12-09T00:26:02+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "GitHub Next의 오픈소스 실험 프로젝트 로, PR에서 바뀐 코드를 줄마다 읽기 전에 공개 API, DB 스키마, 서비스 의존성에 어떤 변화가 생기는지 그림으로 확인할 수 있음 예를 들어 TypeScript 패키지에서 기존 호출 코드가 깨질 수 있는 API 변경 을 표시하거나, Terraform 변경으로 어떤 클라우드 리소스가 추가되고 연결되는지 보여줌 GitHub Next의 시각화 예제 두 커밋에서 관심 있는 구조를 각각 JSON으로 추출 한 뒤, 추가/삭제/변경을 비교해 대화형 화면..."
+    },
+    {
+      "source": "geeknews",
+      "category": "kr_tech",
+      "title": "버섯 껍질을 벗기듯 디자인하기",
+      "url": "https://news.hada.io/topic?id=38634&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "published_at": "2026-12-09T00:20:02+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "AI는 실행 능력 을 늘리지만 시간, 주의력, 판단력까지 늘려주지는 않음. 디자인의 병목은 무엇이든 만드는 일에서 무엇을 만들 가치가 있는지 결정하는 일로 옮겨가고 있음 기업마다 AI로 얻은 속도를 쓰는 방식 이 다름. 어떤 곳은 기존 업무의 비용을 줄이고, 어떤 곳은 그동안 시간과 비용 때문에 엄두를 못 냈던 아이디어를 시도함 제품의 차별점은 무엇을 넣고 무엇을 덜어냈는지 , 그리고 쓰는 내내 느껴지는 일관성과 개성에서 생김. 《더 베어》에서 요리사가 버섯 껍질까지 벗기듯, 작은 디테일에서..."
+    },
+    {
+      "source": "geeknews",
+      "category": "kr_tech",
+      "title": "OpenAI, Codex에서 앱 데모를 녹화하고 PR에 첨부하는 Capture 플러그인 공개",
+      "url": "https://news.hada.io/topic?id=38633&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "published_at": "2026-12-09T00:15:02+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "Capture 는 Codex가 실행 중인 앱을 직접 조작해 스크린샷이나 짧은 데모 영상 을 만드는 플러그인 리뷰어가 브랜치를 체크아웃하지 않고도 화면과 동작이 어떻게 바뀌었는지 볼 수 있음 Codex와 대화 중에 @Capture 로 보여줄 장면을 지정 하면, Codex가 앱 조작, 화면 구도, 녹화 타이밍을 잡고 영상을 편집함 OpenAI의 출시 영상 참고 레이아웃이 변경된 것에 대해서는 변경 전후 스크린샷에 달라진 부분을 표시 하고, 새로운 기능은 사용자가 따라가는 과정을 자막이 있는 영상..."
+    },
+    {
+      "source": "geeknews",
+      "category": "kr_tech",
+      "title": "Gödel이 von Neumann에게 보낸 편지(1956)",
+      "url": "https://news.hada.io/topic?id=38632&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "published_at": "2026-12-09T00:01:16+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "Gödel 은 주어진 논리식에 길이 n인 증명이 존재하는지 판정하는 튜링 기계가 얼마나 빠를 수 있는지 묻고, 최적 기계의 계산 단계 수 증가율을 탐구함 최악의 단계 수 φ(n) 이 선형 또는 이차 수준으로 증가하는 기계가 있다면, 판정 문제의 결정 불가능성에도 불구하고 수학자의 예/아니요 문제에 관한 정신적 작업을 기계로 완전히 대체할 수 있다고 봄 이러한 속도가 가능할 여지를 열어 두고, 전수 탐색 대비 큰 폭의 계산량 감소 사례로 상호법칙을 반복 적용하는 이차 잉여 기호 계산을 듦 소수..."
+    },
+    {
+      "source": "geeknews",
+      "category": "kr_tech",
+      "title": "아이오와의 아지드화 납 폭파 이후",
+      "url": "https://news.hada.io/topic?id=38631&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "published_at": "2026-12-08T23:32:43+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "아이오와의 아지드화 납 폭파 이후, EPA와 아이오와대학교의 독립 조사 모두 주변 지역에서 납 농도 상승이나 납 침적을 확인하지 못함 아이오와대학교는 폭파 지점 주변과 바람이 불어가는 방향의 14개 지점 에서 토양과 내려앉은 먼지를 여러 분석법으로 조사함 모든 침강 먼지 분석에서 납이 검출한계 미만 이었으며, 토양의 납 농도도 폭파 전 배경 수준 이하였음 대학 조사에는 탄약공장 부지 내부 측정소가 없었음 . 현재 결과로는 납 오염이 폭파 지점 가까이에 제한된 것으로 보이지만, 현장 자체의 정..."
+    },
+    {
+      "source": "geeknews",
+      "category": "kr_tech",
+      "title": "경제성 따위는 상관없다",
+      "url": "https://news.hada.io/topic?id=38629&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "published_at": "2026-12-08T23:02:02+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "코드 품질과 장애 빈도를 개선할 재작성 제안 을 경영진이 거절하는 상황은, 재작성이 비용만큼 가치 있는 경우와 거절이 경제적으로 옳은 경우로 나눠 볼 수 있음 첫 번째 경우에는 코드 품질 투자 가 기능 출시를 앞당기고 사업 목표를 더 빨리 달성하게 해주지만, 그 가치에도 불구하고 투자가 이뤄지지 않음 가치 있는 재작성이 무산되는 이유로는 경영진의 판단 부족, 단기 지표 중심의 유인 , 개발자의 조직 내 설득력 부족 등이 있을 수 있음 두 번째 경우에는 장애 대응 비용이 낮고 대규모 재작성은..."
+    },
+    {
+      "source": "geeknews",
+      "category": "kr_tech",
+      "title": "로컬 LLM으로 개발할 시대가 왔나?",
+      "url": "https://news.hada.io/topic?id=38628&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "published_at": "2026-12-08T22:38:56+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "실제 프런트엔드/백엔드 작업에서 로컬 Qwen4 35B A3B와 GPT Terra 6.1의 응답 속도는 비슷했지만 , Qwen4는 수정 요청이 더 많이 필요해 구현에 시간이 더 걸렸음 GPT는 프롬프트에 명시하지 않은 요구사항을 더 잘 채웠음. Qwen4로 비슷한 결과를 내려면 당연하다고 여긴 조건까지 먼저 적어야 했음 Qwen4는 계획을 더 빨리 만들었지만 일부 보안 검사를 빠뜨렸음. Copilot Review는 Qwen4 코드에서 보안 문제 2건, GPT 코드에서 0건 을 보고함 이 작업..."
+    },
+    {
+      "source": "producthunt",
+      "category": "product_launch",
+      "title": "Shotik",
+      "url": "https://www.producthunt.com/products/shotik",
+      "published_at": "2026-12-07T17:38:34+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "The AI growth engineer for your app Discussion | Link"
+    },
+    {
+      "source": "producthunt",
+      "category": "product_launch",
+      "title": "Exaflop by Luminal",
+      "url": "https://www.producthunt.com/products/exaflop-by-luminal",
+      "published_at": "2026-12-08T04:56:14+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "Launch a swarm of coding agents that check their work. Discussion | Link"
+    },
+    {
+      "source": "producthunt",
+      "category": "product_launch",
+      "title": "Yarkr",
+      "url": "https://www.producthunt.com/products/yarkr",
+      "published_at": "2026-12-07T08:56:22+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "Explore 469k+ skills, agents and MCP configs for your AI Discussion | Link"
+    },
+    {
+      "source": "producthunt",
+      "category": "product_launch",
+      "title": "Cohere Transcribe 2",
+      "url": "https://www.producthunt.com/products/cohere-2",
+      "published_at": "2026-12-07T14:37:02+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "Top open-weight ASR with word timestamps and a 450M Nano Discussion | Link"
+    },
+    {
+      "source": "producthunt",
+      "category": "product_launch",
+      "title": "Trigger.dev: Agent observability",
+      "url": "https://www.producthunt.com/products/trigger-dev",
+      "published_at": "2026-12-07T20:39:20+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "See why your AI agent runs fail, then fix and replay them Discussion | Link"
+    },
+    {
+      "source": "producthunt",
+      "category": "product_launch",
+      "title": "Callhome by Casco",
+      "url": "https://www.producthunt.com/products/callhome-by-casco",
+      "published_at": "2026-12-07T20:25:43+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "Test webhooks without leaving your coding agent Discussion | Link"
+    },
+    {
+      "source": "producthunt",
+      "category": "product_launch",
+      "title": "Weave Code Max",
+      "url": "https://www.producthunt.com/products/weave",
+      "published_at": "2026-12-07T17:50:46+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "High-quality coding agent work for $10 / month Discussion | Link"
+    },
+    {
+      "source": "producthunt",
+      "category": "product_launch",
+      "title": "Mito Health",
+      "url": "https://www.producthunt.com/products/mito-health",
+      "published_at": "2026-12-07T18:15:36+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "Book DEXA, Calcium Heart and VO2 tests Discussion | Link"
+    },
+    {
+      "source": "producthunt",
+      "category": "product_launch",
+      "title": "Mo for Pull Requests",
+      "url": "https://www.producthunt.com/products/momentic-3",
+      "published_at": "2026-12-07T17:36:18+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "Catch bugs before you merge with automated PR testing Discussion | Link"
+    },
+    {
+      "source": "producthunt",
+      "category": "product_launch",
+      "title": "Loopback Inbox",
+      "url": "https://www.producthunt.com/products/loopback-inbox",
+      "published_at": "2026-12-07T23:51:14+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "One inbox for every agent you run Discussion | Link"
+    },
+    {
+      "source": "producthunt",
+      "category": "product_launch",
+      "title": "Postatron",
+      "url": "https://www.producthunt.com/products/postatron",
+      "published_at": "2026-12-07T14:50:55+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "Let your AI agent run your social media on 8 platforms Discussion | Link"
+    },
+    {
+      "source": "producthunt",
+      "category": "product_launch",
+      "title": "Evals by Agnost AI",
+      "url": "https://www.producthunt.com/products/agnost-ai",
+      "published_at": "2026-12-07T10:34:10+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "Self-maintaining evals for your AI agents Discussion | Link"
+    },
+    {
+      "source": "producthunt",
+      "category": "product_launch",
+      "title": "Signal",
+      "url": "https://www.producthunt.com/products/vouch-4",
+      "published_at": "2026-12-08T02:34:51+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "Turn one customer interview into a full case study campaign Discussion | Link"
+    },
+    {
+      "source": "producthunt",
+      "category": "product_launch",
+      "title": "Remix 2.0",
+      "url": "https://www.producthunt.com/products/remix-9",
+      "published_at": "2026-12-07T06:42:06+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "Idea→researched→tested→shipped, by agents on your real app Discussion | Link"
+    },
+    {
+      "source": "producthunt",
+      "category": "product_launch",
+      "title": "Zo Cloud",
+      "url": "https://www.producthunt.com/products/zo-computer",
+      "published_at": "2026-12-07T18:24:06+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "Infrastructure for autonomous software Discussion | Link"
+    },
+    {
+      "source": "producthunt",
+      "category": "product_launch",
+      "title": "Aux Browser",
+      "url": "https://www.producthunt.com/products/aux-browser",
+      "published_at": "2026-12-07T17:42:50+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "The browser built for you and your agents Discussion | Link"
+    },
+    {
+      "source": "producthunt",
+      "category": "product_launch",
+      "title": "Supermux Applets",
+      "url": "https://www.producthunt.com/products/supermux-the-mobile-first-ade",
+      "published_at": "2026-12-07T19:03:07+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "Ask your agent for a little app for all your devices. Discussion | Link"
+    },
+    {
+      "source": "producthunt",
+      "category": "product_launch",
+      "title": "Reflex Workflows",
+      "url": "https://www.producthunt.com/products/reflex-5",
+      "published_at": "2026-12-08T00:01:36+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "Build AI workflows into the software that runs your business Discussion | Link"
+    },
+    {
+      "source": "producthunt",
+      "category": "product_launch",
+      "title": "Hestia",
+      "url": "https://www.producthunt.com/products/hestia",
+      "published_at": "2026-12-07T17:04:53+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "A calm to-do list that forgives, for you and your agents Discussion | Link"
+    },
+    {
+      "source": "producthunt",
+      "category": "product_launch",
+      "title": "MagicOS by Magic Patterns",
+      "url": "https://www.producthunt.com/products/magicpatterns",
+      "published_at": "2026-12-07T21:22:37+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "Claude Design alternative Discussion | Link"
+    },
+    {
+      "source": "producthunt",
+      "category": "product_launch",
+      "title": "Suncly for Agent Tool Assurance",
+      "url": "https://www.producthunt.com/products/suncly",
+      "published_at": "2026-12-07T16:56:55+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "Verify how your MCP tools actually behave Discussion | Link"
+    },
+    {
+      "source": "producthunt",
+      "category": "product_launch",
+      "title": "HappyWan",
+      "url": "https://www.producthunt.com/products/happywan-4",
+      "published_at": "2026-12-07T18:36:03+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "Alibaba's next-generation video model Discussion | Link"
+    },
+    {
+      "source": "producthunt",
+      "category": "product_launch",
+      "title": "redu.cloud Sandboxes",
+      "url": "https://www.producthunt.com/products/redu-cloud",
+      "published_at": "2026-12-07T15:18:42+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "Open-source performance sandboxes Discussion | Link"
+    },
+    {
+      "source": "google_news_kr",
+      "category": "kr_news",
+      "title": "박지원 “한준호 잘생겨 자아도취…사과했으니 장관 결격사유 아냐” - 한겨레",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9LOWh3a2FNRDQ5ZURnQnUwQl9IWGlZbGxDV0JWU1M5cmtoMFdxOGNZTDEtQmhac1MzX0d4eGF1eFlnLW9naWdEajlrd1l6R1BzVEZCdFZVMjJfTDFHVlphQkFmZkdXUmpPQVFNX05XU2FxcnVm?oc=5",
+      "published_at": "2026-12-09T04:37:00+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[한겨레] 박지원 “한준호 잘생겨 자아도취…사과했으니 장관 결격사유 아냐” 한겨레 ‘연세대 서울’ 기재에 육아휴직 논란까지…여당서 난색 기류도 KBS 뉴스 이만희 의원, 공직후보자 학력 누락 방지법 대표발의 일간투데이 ‘I am 멘사예요’ ‘한청조’…한준호 패러디 잇따라 동아일보 고양시 교사가 제주서 감귤재배?…한준호, 배우자 의혹에 “30일 농사” 국민일보"
+    },
+    {
+      "source": "google_news_kr",
+      "category": "kr_news",
+      "title": "법무부 \"촉법소년 연령 14→13세·가석방 없는 무기형 도입\" - 조선일보",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOUHVBblpZU1gzcGNCUm02LUtDaGpyYXdYVWZNTzJ3MjFWc0NEZGZaU01PZkx0RzlSYW52VkY4b2lJeUlDUnhKTUxtc1RJV3NKWnZ2RUd4Y1hGQk4ta3Z1X1VLQXJPYk5ubXg5c1R0c1AtNUxWNkZWNHVkaU5FTFNDTW1EQTE2ZGs?oc=5",
+      "published_at": "2026-12-09T02:25:00+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[조선일보] 법무부 \"촉법소년 연령 14→13세·가석방 없는 무기형 도입\" 조선일보 [속보]법무부, 촉법소년 연령 하향·가석방 없는 무기형 본격 추진 경향신문 '한 살' 낮춘 촉법소년 연령, 효과 의견 분분…\"경미범죄 선도 우선해야\" 뉴시스 [인&아웃] 열세 살이라는 경계선 연합뉴스 민변, 촉법소년 연령 하향에 \"비겁하고 무책임한 대응\" 규탄 MBC 뉴스"
+    },
+    {
+      "source": "google_news_kr",
+      "category": "kr_news",
+      "title": "‘헌정사 초유’ 대법원장 탄핵심판 현실화…범여 5당 발의 - 동아일보",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBwTm1Ia1lLVWxfN0FIUFdwYXNOd2lfa3hoN3JiakEyMUVNY0R1UkZraDJRVnhMbXdRZDhxc3VNWjJCUlZBbkZfUDczYTRjVmhJaDNPWXEwcUhfNW5JaG1RTEhQazVFVnRHTE1NTVk5Rk9KeTgtVTJJ0gFmQVVfeXFMTjB0bnJQTDZOb2V4aUwwZnB3T2lxLVM1WVlEU1JJZE01WFlnWVlIdVdRNjE5QTJyeEdHMmE1M256V080bzVzZDc5SDI0RDdvd1FadDMzeHNtMHl1QTVnMHlzYXlpYVhR?oc=5",
+      "published_at": "2026-12-09T04:21:09+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[동아일보] ‘헌정사 초유’ 대법원장 탄핵심판 현실화…범여 5당 발의 동아일보 조희대 탄핵안서 '임성근 판례' 13차례 인용‥\"전혀 맞지 않는 사례\" 비판도 MBC 뉴스 부산지법 전체판사회의, 대법원장 탄핵 관련 논의 없어 연합뉴스 대법원장의 ‘비상계엄’ 무대응, 비난할 일인가? 법률신문 국민의힘 판사출신 의원들 “조정식, ‘조희대 탄핵안’ 표결 안 부치고 폐기시켜야” KBS 뉴스"
+    },
+    {
+      "source": "google_news_kr",
+      "category": "kr_news",
+      "title": "겨울이 내려앉은 풍경…설경 펼쳐진 강원 산지 - 연합뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9ack1oWmg0ODRpd3BIdXQ1OEFrVkhteEFfbzNaalpzSTBKYnF4MXRBUVZpT3pydjhrMTlCR2Y1d01JU0FiMkwxbHpMbl93b2tLM0NNV1llaDZvLUk?oc=5",
+      "published_at": "2026-12-09T00:58:20+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[연합뉴스] 겨울이 내려앉은 풍경…설경 펼쳐진 강원 산지 연합뉴스 설악산 34.7㎝ 적설… 속초시 재난안전대책본부 운영 강원도민일보 겨울비 금요일까지 계속...주말 -4도 기온 뚝 조선일보 겨울비 끝나가는데 강원 산지는 폭설 계속…11일까지 70㎝ 이상 기후에너지데이터뱅크 전국에 비, 동쪽에 눈…강원 산지 최대 70cm 이상 KBS 뉴스"
+    },
+    {
+      "source": "google_news_kr",
+      "category": "kr_news",
+      "title": "경찰, 한준호 '지인회사 법카 사용 의혹' 영등포서에 배당 - MBC 뉴스",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFA3c1lVUEdNVkZZcXYzcTVuYUtWUGdnSTAzR3hhRThvRGZKam1Fb245YVhpUFA2czVGX0xqdklOSGZSMGU5OUNrZHRSYjZGZ2l4MHpKSEVBOEFNdzhOMWRZMGNucjVrR3lRdTNKYzN3SXI1VU9zUnVz0gF3QVVfeXFMUHBVZlRSQkFfWUpyYXlYeG1zaUJGRmJQVDY3eVVHSlQ4Q2RNY0podkVjUEI4eGdmMjdrTGFJc3hsUUI5R2pDc253UkFwWkUzaXRVT3UtSnh4eHlUdV9GU3BwVjNDdVZ0TVRIWWI3RVllWHp6TnNMYUU?oc=5",
+      "published_at": "2026-12-09T04:58:30+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[MBC 뉴스] 경찰, 한준호 '지인회사 법카 사용 의혹' 영등포서에 배당 MBC 뉴스 한준호, 이번엔 ‘직접 고액후원’한 보좌진 채용 의혹에 “전액 반환”…국민의힘 “청문회 전 사퇴하라” 경향신문 한준호 뇌물수수 혐의 고발 사건, 서울 영등포서 배당 YTN 한준호 보좌진, 채용 전 ‘1500만원 가족 후원’ 정황…한준호 측 \"채용과 무관, 일부 돌려줘\" JTBC 현 보좌관도 채용전 한준호에 490만원 후원했다 문화일보"
+    },
+    {
+      "source": "google_news_kr",
+      "category": "kr_news",
+      "title": "’대전 강도살인’ 지성오, 한때 유튜브 구독자 10만 명?…과거 영상 보니 - 연합뉴스TV",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFAxMER5aEdiZlZ0RzVvVi1jbVlBZDduSTlxUVctSlpiMG1UM2tlaXFNaUxVeGtqSWRtcG51U1BtWnFSc1R2THVGZEIxVXJSSE81Zmk2VTkwZlE0TXBnMGtTZTdhUHVwZEE?oc=5",
+      "published_at": "2026-12-09T00:30:00+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[연합뉴스TV] ’대전 강도살인’ 지성오, 한때 유튜브 구독자 10만 명?…과거 영상 보니 연합뉴스TV ‘대전 강도살인’ 지성오, 복싱 유튜버였다…\"전 여친 흉기로 위협·폭행\" JTBC 대전 강도살인 지성오, 알고 보니 구독자 10만명 복싱 유튜버? 주간조선 “게임 소액결제 등으로 진 빚 갚으려고”···‘대전 강도살인’ 지성오, 범행 3일 전 ‘강도 살해’ 검색했다 경향신문 ‘대전 주택가 여성 흉기 살해’ 32살 지성오 신상 공개…“치밀한 계획 범죄” KBS 뉴스"
+    },
+    {
+      "source": "google_news_kr",
+      "category": "kr_news",
+      "title": "철도노조 총파업 D-2…\"교섭 진전 없으면 10일 시행\" - 연합뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBMMDcxeEJreFhqWnBaYzRhRWVTWEVXb3RMVkVWeHZwQmg5R3otYXdHcTFHU1Q4Vmx1M1lENkZnWDR3OEtldjZ0OC1ZUmxPRWUteDdUQ1BXR3V2WWvSAWBBVV95cUxPakdtNnFza1NkVTBCcXhybWNwUVlWODhoek02REM5OUV2UGVPaGJuRVZkYXlhZUhDbjBqeXJVR29sQ1FVM0hLN1NqVEpPVjZDcE5RdG9fTFFHV29fWDQ5ZEM?oc=5",
+      "published_at": "2026-12-08T04:06:11+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[연합뉴스] 철도노조 총파업 D-2…\"교섭 진전 없으면 10일 시행\" 연합뉴스 무기한 총파업 예고한 철도노조 뉴시스 내일 철도노조 파업… 서울 지하철 1·3·4호선 증차 조선일보 인천교통공사노조, 철도노조 파업 대비 대체 인력 투입 전면 거부 인천일보 오산시, 철도노조 파업 대비 비상 수송대책 마련 연합뉴스"
+    },
+    {
+      "source": "google_news_kr",
+      "category": "kr_news",
+      "title": "﻿핵의학과 전공의 지원율 추락 ‘18% 최하위’ - 데일리메디",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE04WkE3bG9zWnM5Z2hBWXMyZjh3Yy1nTjJQNG1iMXZyVl9KOGs0Z3dJZWptQmh4VXc4Vi04RWhraldfWHFjc2d5b2d3LWJGcXRyY0RXY1FoYkpHVDRhZ1Y2UmxZQQ?oc=5",
+      "published_at": "2026-12-09T02:39:00+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[데일리메디] ﻿핵의학과 전공의 지원율 추락 ‘18% 최하위’ 데일리메디 [단독] '빅5'도 구멍, 응급의학과 전공의 지원율 78.6%…수도권 97.7% vs 비수도권 60.6% MEDI:GATE NEWS 대전협 1인 시위, 전공의 5:5 배정 폐기 촉구 뉴시스 2027년 소아청소년과 전공의 지원율 33.5%‥'필수의료 8과' 중 가장 저조 MBC 뉴스 \"핵의학 검사 128만 건인데…새 전문의는 한 해 4명도 안 돼\" 뉴스1"
+    },
+    {
+      "source": "google_news_kr",
+      "category": "kr_news",
+      "title": "필리핀·태국 등 거점 옮겨가며 불법 도박사이트 운영‥28명 검거 - MBC 뉴스",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9PcjR4enRUb0RwZ1pGeEwyb0tqeThYYVltOERVanZhYUdvT2tvS044WmFFMGZ4VF9BcmRwYi0wRU96M01XT3ZmZmtEZVRBTEVreGNIeUMzQ2pHbXU1eUZzNUFwYzMwS2pYd3NlNlUzeDZWUHExaWhr0gF3QVVfeXFMTkRyUS1vcGN0ZFIxeGtXVWdrSmpFSlhlN3cxZFpXeVloQzAxem9NU0swdlc3LXoxMnZ2Q1p2N0lpTkpEdWhYTEdKdUtvWlUyMWhFQ3JoSDBDZmRhUWlHUWR4eFJLb1owYzJvWjZUeC1HRXotNC1DRG8?oc=5",
+      "published_at": "2026-12-09T02:39:09+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[MBC 뉴스] 필리핀·태국 등 거점 옮겨가며 불법 도박사이트 운영‥28명 검거 MBC 뉴스 거점 옮겨 다니며 7천억 원대 도박 사이트 운영한 일당 검거 KBS 뉴스 7000억원대 불법 도박사이트 운영… 일당 28명, 경찰에 덜미 조선일보 CIB 총 겨누고 급습하자 '광속 항복'‥한·태국 '동시 검거' 작전 MBC 뉴스 해외로 빠진 OTP 추적…방콕 거점 500억원대 도박 조직 덜미 연합뉴스"
+    },
+    {
+      "source": "google_news_kr",
+      "category": "kr_news",
+      "title": "AI 전환(AX)과 안전한 데이터 활용 지원 예산 22억 원 편성 - 대한민국 정책브리핑",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxORWUtakRaOEdUNlMzUzEyNnpVWlpPSDRWLTNyalI4SDlRNGVaMURUcEdXbEQ0MDlGVlJvb1RVRW1wdUs5Y0xvcjJwMXFNYUltcGp6eXByem84bkxueXExa2RrMDF6VzNlNGlpckt4WE1zUnVIWGJDZTNMMVZ6WG5qMC05Vkp1Tl83NVNF?oc=5",
+      "published_at": "2026-12-08T23:25:34+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[대한민국 정책브리핑] AI 전환(AX)과 안전한 데이터 활용 지원 예산 22억 원 편성 대한민국 정책브리핑 경찰청-KISA, 병원 노린 랜섬웨어 ‘나이트스파이어’ 주의보 보안뉴스 의료정보보호 협의체, 의료기관 정보보호 강화 방안 본격 논의 연합뉴스 환자 정보 빼돌리더니 \"연매출 10% 내놔\"…병원들 '초비상' 한국경제 경찰청, 병원 5곳 파일 627만개 복구…\"나이트스파이어 랜섬웨어 주의\" 지디넷코리아"
+    },
+    {
+      "source": "google_news_kr",
+      "category": "kr_news",
+      "title": "젤렌스키 \"러, 북한군 5만명 파병 받을 계획\" 다시 언급 - 연합뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE54RWd1TERBdk1EYmphUFdXNVU0aGxhOGxWQjNpenVwUXd6bVkzb3ROTFZOUmlqMW02TFZvNjlZMDN3NmNGNVloYlJiVUNOTG0yRGRtUXk4M01wTlXSAWBBVV95cUxONFV0VlMxV1BfcldBU280eGV0NFZlVTNQUlFsUzlDTFZaVlc1VmVHV3JZSmV0ZHNfM2FZdmpyM1doNFkyRjR1QXgzdGlLVWxuRnBBWi12NFFURVhhend5Y3Q?oc=5",
+      "published_at": "2026-12-08T19:11:01+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[연합뉴스] 젤렌스키 \"러, 북한군 5만명 파병 받을 계획\" 다시 언급 연합뉴스 젤렌스키 “러, 북한군 5만명 파병 받을 계획” 다시 언급 KBS 뉴스 英은 우크라 지원 “내달 ‘스톰섀도’ 장거리미사일 추가 제공” 동아일보 젤렌스키, 핀란드서 우크라 방공호 지원 호소…\"1천200개 필요\"(종합) 연합뉴스 \"러시아, 가장 약한 상태\"...전쟁 끝낼 수 있다는 젤렌스키 [자막뉴스] YTN"
+    },
+    {
+      "source": "google_news_kr",
+      "category": "kr_news",
+      "title": "트럼프, ‘뉴욕 중국인 폭행 사망’ 12살 가해자에 “짐승... 더 큰 대가 치러야” - 조선일보",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNNXduZmphcWFsemdIZlBlZ1FreDk3M0tBLVRmVGVZNk9leDdBRmJrVzlQUmozYmZ5em5sZkdfTEdTQ3YzTWZJYVJnUzBqWmZ1S0RUTTg0VFZJdUs4QmVSSFVtSERiY0I5ZFhYYzczMTVzMkdhMXFXc1dJWEh0TGFEbWVtaFk?oc=5",
+      "published_at": "2026-12-09T02:31:00+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[조선일보] 트럼프, ‘뉴욕 중국인 폭행 사망’ 12살 가해자에 “짐승... 더 큰 대가 치러야” 조선일보 뉴욕 지하철서 숨진 중국계 남성 유족에 111억원…머스크도 기부 약속 주간조선 살인해도 8일 차로 종신형 대신 18개월형?…미국판 ‘촉법소년’ 논란 미주중앙일보 중국계 이민자 집단폭행 사망에 불안 커지자···뉴욕시, 순찰 인력 확대 경향신문 뉴욕 지하철 참혹 살해에도 18개월형…미국판 '촉법소년' 논란 연합뉴스"
+    },
+    {
+      "source": "google_news_kr",
+      "category": "kr_news",
+      "title": "네타냐후 “새 정부는 파괴의 정부, 모두 시위에 나와달라” 막판 총력 저지 - 한겨레",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5MQXdweEttN1pHcFk5SkhUTUJRbXpZUkotY2dNR3AwbTkzcWxpOTBmVXIwaVlyV0NWZVE2dnh6Y2c0NkpZVGVPMGNhMk5PTmFjWnNKbElmQ2pNRkJMamkzVmlNRjBxUF8zVEZya3Z1eXpKTFU?oc=5",
+      "published_at": "2026-12-09T05:28:00+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[한겨레] 네타냐후 “새 정부는 파괴의 정부, 모두 시위에 나와달라” 막판 총력 저지 한겨레 최연소 총리, 19년 장기집권, 3개의 전쟁… 네타냐후 정말 끝일까 조선일보 이스라엘 아이젠코트 소속당 의원 1명 사퇴…불확실성 일부 해소 연합뉴스 실각 앞둔 네타냐후 전화 걸었지만···손사래 치며 안 받은 트럼프 경향신문 이스라엘 총선 후 아이젠코트, 의회 신임 투표로 총리 취임 가능성 커져 동아일보"
+    },
+    {
+      "source": "google_news_kr",
+      "category": "kr_news",
+      "title": "미 재무 “이란 경제 대공황 수준···보복 공격 땐 파괴적 대응” - 경향신문",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9uMWVUdW0yaWMtb0FlT25VaXRNN19EeWxtakJFV0pQZWdzVlhvVTFRWmVoZ1Jna09IU01hZHp2WHlyZ3hEX2sxb2xGVHdSYkxtTWZJTnZWNzZsdw?oc=5",
+      "published_at": "2026-12-08T22:56:00+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[경향신문] 미 재무 “이란 경제 대공황 수준···보복 공격 땐 파괴적 대응” 경향신문 \"미국 20억 대 이란 0\"… 이란 고립 작전 100일, 美 \"앞으로는 심판의 시간\" 조선일보 ‘경제적 고립’ 100일 “이란 경제 붕괴 ‘대공황’” KBS 뉴스 美, 이란 석유 거래망 추가 제재…\"석유 한 방울도 못 팔게 할 것\" 뉴시스 미 재무 \"이란 경제 '대공황' 상태\"...이란, 연료난에 임시공휴일 선포 YTN"
+    },
+    {
+      "source": "google_news_kr",
+      "category": "kr_news",
+      "title": "삼성전자, 美 모덱서스 19조 원에 인수‥AI 냉각 기술 확보 - MBC 뉴스",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5XVHdPZndkeE9McWtMazhDRk9pbUVIZGhPZ1BJUVFDdDdmZXVVdVdoQm5NcTFnY2dxb3YxTzM1VEFYZzJ5VzVUYXFKVDVYY05qQlpYVVdoeV9uTGtUbGRJWUhBeEExa05iM1VONm5UVlJmcjJ50gF0QVVfeXFMUFJLOFh0LURKeWtUN2hOZjgtVzdHMjRfZjd6XzlMc1ZkTFZWRmp6Z3ZiWFIwTVhTemdzQ2VOdC1YZkZQMUtKZHB1S253b1NDWVF3N3BvaktyV0RMT3Q0dXFCUkFoWVplRUdKWEFFT1hmU2xkRWc?oc=5",
+      "published_at": "2026-12-09T00:45:12+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[MBC 뉴스] 삼성전자, 美 모덱서스 19조 원에 인수‥AI 냉각 기술 확보 MBC 뉴스 삼성전자 '19조' 빅딜에 車 부품주가 불기둥?…증권가 \"묻지마 투자 안돼\" 머니투데이 삼성전자 19조 베팅 '냉각 시장' 경쟁 뜨겁다…\"AI인프라 투자에 새 먹거리로\" 뉴시스 [연합뉴스 이 시각 헤드라인] - 10:30 연합뉴스 삼전 19조 빅딜에 상한가 찍은 ‘삼성공조’…“삼성과 무관합니다” 결국 상승폭 반토막 매일경제 마켓"
+    },
+    {
+      "source": "google_news_kr",
+      "category": "kr_news",
+      "title": "코스피, FOMC 경계감·외국인 매도에 하락 출발 - 연합인포맥스",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE12ekpWTEZ2VDdTR3R0TEZUT00tMy1HNlBnNnZwVWpGOVhEdm9rZk4ydzhDRXFORUFLZzIxZ0lyeFprQjVaWFFCb2phMDljTzlpX1ZXM1p2cGM5SDZ0NXJ1cTdRUlpxTE5GYVRfbWNVSzM?oc=5",
+      "published_at": "2026-12-09T00:14:00+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[연합인포맥스] 코스피, FOMC 경계감·외국인 매도에 하락 출발 연합인포맥스 코스피, FOMC 앞두고 관망 심리에 장 초반 약세 YTN 코스피, 반도체 부진 속 1%대 하락 5273선…코스닥은 낙폭 축소 725선 마켓인 하락 출발하는 국내 증시 뉴시스 ‘메모리 정점론’에도 코스피 5300선 회복…이번 주 FOMC가 변수 경향신문"
+    },
+    {
+      "source": "google_news_kr",
+      "category": "kr_news",
+      "title": "과기정통부, 핵심 산업 양자내성암호 전환 지원…\"정부-민간 원팀 협력\" - 머니투데이",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBoYlY5eXB0X01vMHh5QXkxdmVjUWozWTQwLTgwZkZWd1JkdFJVTzlsYWxRaVJEdUhwa19BRXlkdHpZdHpMSXU3cFdBUDA5N2c4RXBmWFg1dDNvX1JjQUZvTWVFZF9iWUXSAWxBVV95cUxQTG5oaHI1WnJCR3dON215dVZOZnoxT3A1cm4xMG1wbkJIUXFuc1JpMHZ6MDVacmVycW1sVnZuQUt4akoxZF9XUE5WY2pZOVhTMU44YWlLdnhudGJ3UnhsR3pLQ3k0am9oSGw3RjM?oc=5",
+      "published_at": "2026-12-09T01:00:00+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[머니투데이] 과기정통부, 핵심 산업 양자내성암호 전환 지원…\"정부-민간 원팀 협력\" 머니투데이 엔트로픽의 보안시장 공습…살아남을 보안주는? [박신영의 월가 아나토미] 한국경제 인터넷뱅킹 암호 깨는 연구도 이제 클로드로는 못 한다 뉴시스 \"한국인 10명 중 7명, '주 1회 이상' 웹툰 본다\" YTN 사이언스 AI가 발견한 취약점은 '타원곡선 암호'…양자컴퓨터 없이도 공격 가능성 AI타임스"
+    },
+    {
+      "source": "google_news_kr",
+      "category": "kr_news",
+      "title": "3분기 명목 GDP 47년만 최고, “1인당 국민소득 4만5천달러”···민간소비는 뒷걸음질 - 경향신문",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE40SnUxUW5zSGE0NnN3NDlPbEw5RnpWQzJSM294Z2JDRzRrTk9LcVY3eHRQeURMcjY4STQwajRVM3RQQ3NGM0NKMjZuNUJZMkNDNkotZm9NMlVHQQ?oc=5",
+      "published_at": "2026-12-09T01:24:00+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[경향신문] 3분기 명목 GDP 47년만 최고, “1인당 국민소득 4만5천달러”···민간소비는 뒷걸음질 경향신문 반도체는 잔치 분위기인데…국민들 지갑은 더 굳게 닫혔다 한국경제 [경제 포커스] 소득 늘었는데 지갑은 닫혀… 가계 순저축률 팬데믹 이후 최고 Chosunbiz 3분기 명목 GDP 지난해보다 29.7% 상승‥47년 만에 최고 MBC 뉴스 [속보] 3분기 실질 GDP 1.1% 성장...기존 속보치보다 상향 YTN"
+    },
+    {
+      "source": "google_news_kr",
+      "category": "kr_news",
+      "title": "허블 망원경의 100배…나사 차세대 우주망원경의 첫 우주 사진 [잇슈 SNS] - KBS 뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1Qd3lRZ0dwMGVGd0NMNWVmakNUTjE4Unh1WC00M3ZvQ0VKaUVOcHp5Rlp6MVdCeVhXTlV5MWV3QWtsOVBZbUpHRXBBSGdqaF9DOG5mQThGXy0yMXFxQXI3SkFOWVhzdw?oc=5",
+      "published_at": "2026-12-08T22:32:00+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[KBS 뉴스] 허블 망원경의 100배…나사 차세대 우주망원경의 첫 우주 사진 [잇슈 SNS] KBS 뉴스 '허블보다 100배 넓게'…NASA 차세대 우주망원경 첫 사진 공개 연합뉴스 사진 1장에 담긴 별만 3억개…나사가 쏘아 올린 차세대 우주 망원경 한겨레 '제임스 웹' 다음 주자 '로먼'이 공개한 첫 우주…'별 3억개' 100억 화소에 담았다 전자신문 로먼 우주망원경으로 촬영한 오리온성운 뉴시스"
+    },
+    {
+      "source": "google_news_kr",
+      "category": "kr_news",
+      "title": "삼성 스마트 TV로 콘솔 없이 'GTA6' 즐긴다... 엑스박스 클라우드 게이밍 지원 - 전자신문",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBvMzlDcUVXM0RQNzAyc2hWYlAxeEI5bm5UTTN6YVhaSFZMLXo5UHlMU0xWMzBkcE5sNjhUengxUWlMamVqdjB5ajR0aw?oc=5",
+      "published_at": "2026-12-09T04:34:00+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[전자신문] 삼성 스마트 TV로 콘솔 없이 'GTA6' 즐긴다... 엑스박스 클라우드 게이밍 지원 전자신문 별도 게임기 없이도 'GTA6' 즐긴다…삼성 스마트 TV서 지원 연합뉴스 [culture game] 씨네21 GTA6, 삼성 스마트TV서 콘솔 없이 플레이 가능…엑스박스 클라우드 지원 지디넷코리아 무디스, Grand Theft Auto VI 흥행에 테이크투인터랙티브 소프트웨어 신용등급 상향 Investing.com 한국어"
+    },
+    {
+      "source": "google_news_kr",
+      "category": "kr_news",
+      "title": "MS 익스체인지 제로데이 공격 '임시변통'…정식 패치는 언제? - 디일렉",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBqTUZwRFVOZkRjM1lVOXZUTlZsRGxNVHJZSGRpMU5kZTBxZk0xQ3l0VEhnWmFyc3l0Nm5CZjBQLXVINUdmTkhrZU5UM3dSLTZjOTRSVk1mZzJOVFNSY1BsQXBoWDN5QQ?oc=5",
+      "published_at": "2026-12-09T05:20:39+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[디일렉] MS 익스체인지 제로데이 공격 '임시변통'…정식 패치는 언제? 디일렉 조작 메일 열면 악성 코드 실행될 수도... 마이크로소프트 익스체인지 결함 악용 중 보안뉴스 MS 기업용 메일 서버서 치명적 취약점…KISA \"보안 조치 권고\" 아이뉴스24 OWA에서 악용 중인 Exchange 취약점 - 임시 방어책과 그 함정 Korben MS 익스체인지 서버 취약점 악용 확인, 5개월 전 해제 보안 조치 재적용 보드나라"
+    },
+    {
+      "source": "google_news_kr",
+      "category": "kr_news",
+      "title": "잠정조치 기간에 또‥'황정민 스토킹' 40대 여성 구속 - MBC 뉴스",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE0yRWxpdHVwak15Sl91WjhTU1hIb1FZeG9tWWxVcXBwMW9ob0x5b3ppNXY4QmJTUDhRSFZSb2dHRVh2QTVqSUtOR1B3TTZ6YmtmVHBtMjMycnlsbG14akdRRFpfVlJmRzZ4X3daTVFxYkh0UGdxdDQw0gF3QVVfeXFMUFhyWW9ZUUZMc2w3bklXUVhZTWV4LTlJTXRudV9Za0NLWThnNGFzM2gySENXR1R1YTU3MVNzYzZjSmw0cW9jOHBsTWdWaTdJYzJzTDhRZUhEMGQwMGhBUDhCUDZYdGFPU25OLU5uVG9FS1BhTVJROHc?oc=5",
+      "published_at": "2026-12-09T03:52:50+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[MBC 뉴스] 잠정조치 기간에 또‥'황정민 스토킹' 40대 여성 구속 MBC 뉴스 황정민 스토킹으로 벌금형 받고도 또 협박글…40대 여성 구속 경기일보 '황정민이 추가 고소' 스토킹 혐의 40대女 구속…\"증거 인멸 우려\" 머니투데이 ‘스토킹 피의자 구속’ 황정민, 법적 공방 속 ‘크로스2’ 공식 석상 선다 매일경제 [공식] '스토킹 혐의 40대女 구속' 황정민, 5개월만 공식석상 나온다..'염정아와 참석' 조선일보"
+    },
+    {
+      "source": "google_news_kr",
+      "category": "kr_news",
+      "title": "고현정 새 예능, 시작 전부터 논란...\"너무 똑같다\" 표절 의혹 - 머니투데이",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5KT00tRHV1MEU5bTBaV091MUhCZVFJTFBEMHlmSUxLZm1aRjRqN1NNMWFEcEZIeUg3Z2QzT2JFMXZndVNPYVBrLVY5ajBtS1R6aU9MSHh5cnloS3RIUkpQYWRRNS1sVTc3enF1STdrelh3YjDSAXhBVV95cUxNSk11MUJnM3ViNWx4SEVNaTQzT2ZKUmxpLW1lbGs1MXo5M1VaZ0d6RDVKRC1VZmhRWnVHU2ZGWl9UaVAzRm12eWFuLXRRc0IzT1kzc0tPNWN1QnppanJrUXZIUVJoRjF6VU9YeHZIM0JtMTNuYTdFLXo?oc=5",
+      "published_at": "2026-12-09T01:36:16+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[머니투데이] 고현정 새 예능, 시작 전부터 논란...\"너무 똑같다\" 표절 의혹 머니투데이 JTBC, 새 예능 '고현정X김원훈의 최애로그' 내년 선봬 뉴시스 “가제라도 이건 아니죠”…고현정, 15년 만 MC 복귀작 ‘시끌’ 왜? 매일경제 [공식] 고현정, 김원훈과 손잡았다…‘최애로그’ 27년 첫방 스포츠동아 ‘표절 의혹’에…고현정 예능, ‘최애로그’로 이름은 바꿨다 스포츠경향"
+    },
+    {
+      "source": "google_news_kr",
+      "category": "kr_news",
+      "title": "뉴진스, 내년 해린·혜인 2인 체제 컴백…민지 연기·하니 솔로(종합2보) - 연합뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5QZll3Vzd2VlBBRWVkTnJrVF9YdEVTMzlTQ1NnZlVvMTFvSGRtbzJKaDg3VWxUaUdRV25wSmpGbU5mZGdPS2VKWUlyZ2hfTm5iLTdsWFBnVEUwbDDSAWBBVV95cUxPUXk0dzNOM2N6NUEyWnRZQ3h6UmZKUkNNaFFESzdiX1dlQzQtTWYzYWNZT252RW9JUW1IS1Jfd1JVYjdnbnBGaWUwOGdaTFZMUWJGaWlHN0dqY1Ixdmh5blI?oc=5",
+      "published_at": "2026-12-08T09:09:51+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[연합뉴스] 뉴진스, 내년 해린·혜인 2인 체제 컴백…민지 연기·하니 솔로(종합2보) 연합뉴스 뉴진스 민지, 배우 데뷔작 확정…'응답하라' 작가 신작 출연 머니투데이 “일단 둘만 먼저”…뉴진스, 해린·혜인만 데리고 기존 화력 이어갈까 녹색경제신문 뉴진스 민지, 배우 행보 예고 하루 만에 캐스팅설 뉴시스 뉴진스 민지, 배우로 연기 도전 나선다…“다양한 제안 검토 중” YTN"
+    },
+    {
+      "source": "google_news_kr",
+      "category": "kr_news",
+      "title": "“조진웅 처음 보자마자…” 두번째 시그널 엇갈린 반응 - 한겨레",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE02STRHU0RKSjBDa284Y0dkTnBneHN5UnFTQWJDTFVaUmtkNHlxZFVuUHRRdk0tblN6czZCcndYZlBWUnMtMHBUTnBYbktGSmZLeXVtbUNOaUxTRE5FRXBibHY2eWMxc3RMREV0eDlsRFJVdw?oc=5",
+      "published_at": "2026-12-09T00:08:00+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[한겨레] “조진웅 처음 보자마자…” 두번째 시그널 엇갈린 반응 한겨레 김혜수 “‘시그널’ 촬영장 매일 출근…인생서 가장 소중한 순간” 동아일보 '두번째 시그널', 조진웅 논란에도 시청률 반등…3회 5.9% 기록 YTN '두번째 시그널' 10년의 기다림 끝에 남은 아쉬움 [드라마 쪼개보기] 머니투데이 “나를 죽여주세요”…소년범 전력 조진웅, ‘정의로운 형사’로 TV 복귀 서울경제"
+    },
+    {
+      "source": "google_news_tech_kr",
+      "category": "kr_tech",
+      "title": "삼성전자, 美 모덱서스 19조원 빅딜…AI 공조에 미래 건다(종합) - 이데일리",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOY1N0a2lSNmRERzd6clh3bjhZMGRZQS1qXzNhaWFlaWFqQmZKM0t0c1VYb2pEM2Z0bjlxY2tnczJ3YnJrdU45ejJDMjY4cDdwRkxUeTQxS3ZXN3N6Z2xpYTFZTGNZWGUzNG9YQmxodWtMSjJtdWFkY3NiZEFUSGhLcw?oc=5",
+      "published_at": "2026-12-08T23:21:43+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[이데일리] 삼성전자, 美 모덱서스 19조원 빅딜…AI 공조에 미래 건다(종합) 이데일리"
+    },
+    {
+      "source": "google_news_tech_kr",
+      "category": "kr_tech",
+      "title": "삼성전자·SK하이닉스·마이크론, CES 2027 총출동… “HBM 다음 격전지는 AI 서버 메모리“ - Chosunbiz",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOeXFLeFRNZ2hZODNGTF9OQnR2WWoxdzVTN1loRlI0WHVQN3FaZW1mT3pMZnltSnFsb25qa01wSzEtR3B3VTJXQThmT3lXVVg3UXJBNHNCLU5qWUhSUUNiSkNjeXEtbGtYOExyRl9sWkpCdWQxc0tYbHFVWVJPM1JXX2VR0gGWAUFVX3lxTE9FbUZnV00tbFluUXdseXdWNzdsVnlEMXcwb2x5TENTQUNvQkhBWEFKeUVRTHo2NFptRkNnNm4tc21ScUZROWtfZ0lvVXB5WjdwX0xwdm0ySWRmZ0JXSlFMTEEyYU1EWVZrRHFVRk1Xb2hoUk5XV18wNjJWVFVTVHJTeHZBbEszU2xSc3o0a2pvYXU0dndNUQ?oc=5",
+      "published_at": "2026-12-08T21:03:22+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[Chosunbiz] 삼성전자·SK하이닉스·마이크론, CES 2027 총출동… “HBM 다음 격전지는 AI 서버 메모리“ Chosunbiz"
+    },
+    {
+      "source": "google_news_tech_kr",
+      "category": "kr_tech",
+      "title": "고영테크놀로지 기술자료 유출됐나... 해커, 협상 안 하자 데이터 공개 - 보안뉴스",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5ic0U2OGxYeWo4LUFIajlyVEhnbUNYZ0RmTnlveWdyN1RVYW9zT3dIQ1pvYkw5QV9YUFN4Z2JPYmo1ZHJiUG9laGJBU1RjQVE2cTlyYnJycEJzTk5RREtIeTdPaUhUT2VPVkNN?oc=5",
+      "published_at": "2026-12-08T23:20:00+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[보안뉴스] 고영테크놀로지 기술자료 유출됐나... 해커, 협상 안 하자 데이터 공개 보안뉴스"
+    },
+    {
+      "source": "google_news_tech_kr",
+      "category": "kr_tech",
+      "title": "어, 자주포는 어디 갔지?... 드론·우주 무기가 뜬다 - 조선일보",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPTzRhVGl6V04xcmFpWHZfZVRJOHNyM3R3Rm9uSEpSdllfS1VHMEhOaFpBWDNHV0lBMkNmZV83OHJoeno5OU5GQzJCcnAzSnlXRTZLT1M5UUVzSHBISFNEVmstRTFpQVd5VnZXS0ZZZHNtRC1SX0VJYVVkUnJXTUh1c0FEbmhpQ1dmbVVpdDRjRQ?oc=5",
+      "published_at": "2026-12-08T08:05:38+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[조선일보] 어, 자주포는 어디 갔지?... 드론·우주 무기가 뜬다 조선일보"
+    },
+    {
+      "source": "google_news_tech_kr",
+      "category": "kr_tech",
+      "title": "“그만 좀 훔쳐가라” AI 도둑질에…복사하면 외계어 되는 글꼴 나왔다 - 매일경제",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1KMmJCckYyc3dxVEpkYURHSUd0bVJEOFZURWlNWnlGNFpGbWs1ZDJ6WjE2N2JxNGpRS3BkdW5USksyVXExSUhjWXdyc0l3MWhYcVE?oc=5",
+      "published_at": "2026-12-09T01:29:32+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[매일경제] “그만 좀 훔쳐가라” AI 도둑질에…복사하면 외계어 되는 글꼴 나왔다 매일경제"
+    },
+    {
+      "source": "google_news_tech_kr",
+      "category": "kr_tech",
+      "title": "[단독] 삼성 휴머노이드 참전에…로봇 협력사 쟁탈전 가열 - 한국경제",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9KSmU2UkVWMnFkd0F1MFRXMS10RXk1VVN3N0JUUmpFQTFKY3MtNlZBd05kbE1VTU9MamlCUWo0dGljdXJfTlMtblFfZ1JlQ2lTZmRWN1dmaXpCQQ?oc=5",
+      "published_at": "2026-12-08T09:03:48+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[한국경제] [단독] 삼성 휴머노이드 참전에…로봇 협력사 쟁탈전 가열 한국경제"
+    },
+    {
+      "source": "google_news_tech_kr",
+      "category": "kr_tech",
+      "title": "양자 이슈에 비트코인 창시자가 움직였다? - 네이버페이 머니스토리",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE41aEF6ajEzMXhnOFdSZ01tMXZ3QmlZbU03VW5zdC00eHVNd2JpQmtNTzZ2dENibkVjNXFmUnBMRFRHVFoyMnZUQzc5OWhxRnJ3c0E?oc=5",
+      "published_at": "2026-12-08T09:11:33+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[네이버페이 머니스토리] 양자 이슈에 비트코인 창시자가 움직였다? 네이버페이 머니스토리"
+    },
+    {
+      "source": "google_news_tech_kr",
+      "category": "kr_tech",
+      "title": "\"1년내 암호체계 싹 바꿔야\"… AI 해독에 美기업 패닉 - 매일경제",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBQWUlIenNmVE9KVUY1RnhOVnZPU0hRbmJWS0dLNW14UVpPYU5YYm1CbUZ2VkFMVlI4ZnREaG5uZ2JTM1lTaWk1NXlLenJTUEVBc3c?oc=5",
+      "published_at": "2026-12-08T08:41:13+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[매일경제] \"1년내 암호체계 싹 바꿔야\"… AI 해독에 美기업 패닉 매일경제"
+    },
+    {
+      "source": "google_news_tech_kr",
+      "category": "kr_tech",
+      "title": "엔비디아, 中과 '비공개 합의' 파장…\"美에 기술 이전 않기로\" - 이데일리",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQZzNnNXdIRmJ2QUtKNkUyRG1VZHJJVGUyZll6aUxQN1p5RG44cEJPRTl1cXYwbjM5NjNOUkJGcmRsRzFZdHhrQUh3OVViQS1PYVhvcExQT3UzRENoVVNSMjVNd0dXY05qRFdnVFRVMVJQS2lRWThjX3RqTTR4T2N3Sg?oc=5",
+      "published_at": "2026-12-07T23:00:03+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[이데일리] 엔비디아, 中과 '비공개 합의' 파장…\"美에 기술 이전 않기로\" 이데일리"
+    },
+    {
+      "source": "google_news_tech_kr",
+      "category": "kr_tech",
+      "title": "릴리 한마디에 흔들린 K바이오…펩트론·올릭스 ‘진화’ 나서 - 이데일리",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQVmszcG04WFJoTGs0Z2NEXzc3Ui1hWUZMRVN0TEFvUk5UOENPTVJEeDJybGJaWWE5djY3UGtQYUFRZ3FzczFycU5oaWlPQTc2UnRpaFI4SEFfOF9pNlZEN29ORGdBYUxUSTkxczVsZ0JVTnRVMVB4VkpXWXJWS2FDbA?oc=5",
+      "published_at": "2026-12-08T23:14:02+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[이데일리] 릴리 한마디에 흔들린 K바이오…펩트론·올릭스 ‘진화’ 나서 이데일리"
+    },
+    {
+      "source": "google_news_tech_kr",
+      "category": "kr_tech",
+      "title": "[단독]LG전자, 모니터 한 대를 여러 대처럼…CES서 신기술 선보이나 - 이데일리",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOeVdXQTN2SEQzT1BJWkRWSVdHV2dGMWtzMTRRZkpXcHpCWWNNOS1JQ0t0d1BHMmJhQklRU3otNWE0aTg0b3oxMTMxa1MyakVlMDVnQmZCelVaLXBxdDR5bHJnTVFpaURuMVI1U1lFbGFCUGZmTU1ld2VKcGhLTndhMw?oc=5",
+      "published_at": "2026-12-08T08:46:40+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[이데일리] [단독]LG전자, 모니터 한 대를 여러 대처럼…CES서 신기술 선보이나 이데일리"
+    },
+    {
+      "source": "google_news_tech_kr",
+      "category": "kr_tech",
+      "title": "비트코인 붕괴 위기⋯ 앤트로픽, 자사 AI 암호해독 활용금지 - 국민일보",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE0tckpFQjhXX2d5WmhyTHpDOGI2SVdxTnhBa2ZsRVk4REppRURrNDBadkVVWnB1ckFudHpaNTFVT2FJME1Rb1IxR19GSGdrRVRpMzB3aGdZalo?oc=5",
+      "published_at": "2026-12-08T21:12:10+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[국민일보] 비트코인 붕괴 위기⋯ 앤트로픽, 자사 AI 암호해독 활용금지 국민일보"
+    },
+    {
+      "source": "google_news_tech_kr",
+      "category": "kr_tech",
+      "title": "현대차마저 CATL 쓰니… K-배터리, 내년에도 전기차 ‘보릿고개’ 우려 - Chosunbiz",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPSnFOTllKcWJ6Mm1SS0lRXzNaNnVvbTB2RVh2TW41Yno2a3Brb193elZza1JRaExteU1JSmtRZFJRcC1VQld2Y0l3by1UUlc3T1pMRFJiZk9CX3JBcDl4N1R4eURXaFYtNldYa3dSRnVYbnVwa25FcGhYRzFDdjlubVpCQljSAZgBQVVfeXFMT1lCU0FOZlZHa2FrMzVEaW1mZktfaTNhbUdqLUtQbUhESng1Y0NiYmlOMFBvMmEyT3hOclVSaTFWem4zc3N0a3hPUHRPY0xMRVlUX2MtVTB1VFh5Q25Cak4yWENVbFJiTnc3bUZNcmljbWU3YTVmSTlqXzdYX2xIOHdjQWptSGc5SUhVNXRMdTFtMHYwQ3RjQzk?oc=5",
+      "published_at": "2026-12-07T21:00:00+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[Chosunbiz] 현대차마저 CATL 쓰니… K-배터리, 내년에도 전기차 ‘보릿고개’ 우려 Chosunbiz"
+    },
+    {
+      "source": "google_news_tech_kr",
+      "category": "kr_tech",
+      "title": "LG CNS 해킹 직후 생긴 수상한 파일 'Read me' 협박글 - 이데일리",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNc283UGJ2NFhOdXNuaEVTamxOWFI0TzVFdmkxWG1ZNWJsTWxsekROaFQ4a0dSZnBNdVE0ODgzN1kyVHRYeXhaWXpSSWprZGRWUlJYaDlUbkRyUi1hWTEwaExzZ0FvaHJSNXd0d0pKVDc5X3RFdGw1NnNLNlF1b2V6eA?oc=5",
+      "published_at": "2026-12-08T13:34:14+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[이데일리] LG CNS 해킹 직후 생긴 수상한 파일 'Read me' 협박글 이데일리"
+    },
+    {
+      "source": "google_news_tech_kr",
+      "category": "kr_tech",
+      "title": "구글, '나노 바나나 3' 출시…이미지 생성 넘어 전문 편집 도구로 - AI타임스",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE8zODljYzZ1UWw3Y1l5U3duejhzRjFveVV4WkQ3NjZhZkV5NUN2M3dvbndZeG5nSzdUNF9YTXlxVi1TV2taQWpZZ0Jfd1ZlbFVidEt6VjZtbXV5c2pBTmIzb0pleEZOV0tfUGc?oc=5",
+      "published_at": "2026-12-08T20:52:41+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[AI타임스] 구글, '나노 바나나 3' 출시…이미지 생성 넘어 전문 편집 도구로 AI타임스"
+    },
+    {
+      "source": "google_news_tech_kr",
+      "category": "kr_tech",
+      "title": "머스크 원했는데 왜 깨졌나…테슬라-스페이스X 메가딜 좌초 결정타 - 연합인포맥스",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5iczVVcmVTZ0FJRzFnM1ppTFFQakE0X0dfaTNZTHR3cDdhMFE2RFNVN1RWR1ZSLVFwUl9pR2JqT2NXVDZXWEpZcXppQV96a2J3WEJHZXJjMzlmY1NxeENiN2xLdTdNTHFncWYyb2F3dm4?oc=5",
+      "published_at": "2026-12-07T16:18:00+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[연합인포맥스] 머스크 원했는데 왜 깨졌나…테슬라-스페이스X 메가딜 좌초 결정타 연합인포맥스"
+    },
+    {
+      "source": "google_news_tech_kr",
+      "category": "kr_tech",
+      "title": "해킹은 없었는데, 비트코인은 하루 만에 무너졌다 - 네이버페이 머니스토리",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5ReVc1Nk9wZHJudlVqeGV0a1I4NzVXS2c4VUlXWVpLRWY1NkxuYWQ3dzFOLV83Vzlxa2E0ZkIyOEw5ZUQwa0J3SzBLZUp4cEpTeUE?oc=5",
+      "published_at": "2026-12-09T00:52:49+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[네이버페이 머니스토리] 해킹은 없었는데, 비트코인은 하루 만에 무너졌다 네이버페이 머니스토리"
+    },
+    {
+      "source": "google_news_tech_kr",
+      "category": "kr_tech",
+      "title": "[단독] 네이버, ‘AI슬롭’ 거르는 시스템 개발...저품질 게시물 노출 90% 감소 - 조선일보",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQSWFuUjNjZEtoeXo4M1dnMnZjTkpLZjdkQnNxMzZONEltZzRVZk5jLWNrb0gyVHo1eHJmRERpZ0VSQWZHdTRQcDI0RXlfV2h6R3luQnNrZHBMM3pmUlkwLVJkUlVNVXNINHRiOU1GNER6SjBYalBLOHNqSVhaU2Z1a0VHOA?oc=5",
+      "published_at": "2026-12-08T21:07:27+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[조선일보] [단독] 네이버, ‘AI슬롭’ 거르는 시스템 개발...저품질 게시물 노출 90% 감소 조선일보"
+    },
+    {
+      "source": "google_news_tech_kr",
+      "category": "kr_tech",
+      "title": "현대카드, 해킹으로 가맹점주 80만명 개인정보 유출 - 조선일보",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPdVYzdkUwMFFiaURJOXh6TTc1Zy1yd3BhSWU1MlhidmF0eG53SHFELVQ3SlVXZlNLQzA4U21ta0tMcmZlOE42ZW1kdDlWRGkxUkdyZzd1cVNQM0pMOXp0NnZBZk5nWEp4a2hnaDBFSzZwaFd2OFduTTd0alRfWlpSTFQ5bS1RZ1NhZmhZ?oc=5",
+      "published_at": "2026-12-08T09:40:20+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[조선일보] 현대카드, 해킹으로 가맹점주 80만명 개인정보 유출 조선일보"
+    },
+    {
+      "source": "google_news_tech_kr",
+      "category": "kr_tech",
+      "title": "NHN페이코 606만명 정보 유출…주소·계좌번호·연락처 포함 - 한겨레",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1XRjJyR21qRmtkRkVoM1B0ZllFRXNNWnB4ZC1vR2NSWGxuSXZXc18zNWJUSFRxUXllMEhweWhBX2QxTXdQb0ZXSEl0STEwMkVwbm5EMXFjNUlObUl3YlpXcDdWTFFsMXM?oc=5",
+      "published_at": "2026-12-08T09:23:00+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[한겨레] NHN페이코 606만명 정보 유출…주소·계좌번호·연락처 포함 한겨레"
+    },
+    {
+      "source": "google_news_tech_kr",
+      "category": "kr_tech",
+      "title": "“내수 스타트업엔 투자 안 해...‘제2의 한강의 기적’은 세계 시장에” - 조선일보",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOMDVFRnc1NHE2OVZhM2NYM1l0ZkRyUzUzU1Y4Y1FDY2hxMVJ2ZFB3Z3pNb1M3d0x1UENnR0c0b0wzTVJ4Y041RFhPRS1oeHNPemlzTFBLRTUtYi1sM1JFZGM5Y21Za0g1UERkd0FFbzRtdzQ2UXpjczZPSXZ2c3VUUmNtQQ?oc=5",
+      "published_at": "2026-12-08T23:27:00+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[조선일보] “내수 스타트업엔 투자 안 해...‘제2의 한강의 기적’은 세계 시장에” 조선일보"
+    },
+    {
+      "source": "google_news_tech_kr",
+      "category": "kr_tech",
+      "title": "비트코인 개발진, 양자 위협 대응책 공개…거래 승인 방식 다양화 - 지디넷코리아",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBWdlZnbnpEWmt4S1gxRWZKYXA0dG9JRndzelZ5UkZUZGR1VGhqb1hnZ3FPS1ZVbGNGbzBTeHhtRjVLNUE0MEVQZk5yNUE0Vkw5dG9DVDdR?oc=5",
+      "published_at": "2026-12-09T00:47:04+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[지디넷코리아] 비트코인 개발진, 양자 위협 대응책 공개…거래 승인 방식 다양화 지디넷코리아"
+    },
+    {
+      "source": "google_news_tech_kr",
+      "category": "kr_tech",
+      "title": "\"LTE 섞어 쓰던 5G 안녕\"…5G 단독모드, 오해와 진실 - 지디넷코리아",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBFVTJpOEI1TGRZRFdURG9MWk5wLWV2bDlqVmswT3ctaFBqUHh4UHFYaGpCcjlrWWpYWkt4cXExTUdKdUNFUUFJUG1GUmxyZzR5OThER2xR?oc=5",
+      "published_at": "2026-12-08T07:54:16+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[지디넷코리아] \"LTE 섞어 쓰던 5G 안녕\"…5G 단독모드, 오해와 진실 지디넷코리아"
+    },
+    {
+      "source": "google_news_tech_kr",
+      "category": "kr_tech",
+      "title": "[단독] 원전 확대 측 복귀 결정… ‘반쪽’ 공론화 가까스로 정상화 - 세계일보",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5oVkRaNkNrMndOWW9EMmlGV3JKOEdaQVUwMDZZNG1ZM2ZUM0l2Ml92LWtDeGpYamRUczJ2V1VIWldqay1DaDZWTVgxMlNCRDh2N1l5clV3RkPSAVRBVV95cUxOYWJVWHJ6Q0ltZ3ZHb0RNYm95dVFmZDQ0RFRUU0NKVEFnRUR5UHQ0ZnhPWlVlZ1NYelBLMVRUSzE0Z1FDV3ZtbG4tcjJvOXhXaHJTNzI?oc=5",
+      "published_at": "2026-12-08T05:18:20+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[세계일보] [단독] 원전 확대 측 복귀 결정… ‘반쪽’ 공론화 가까스로 정상화 세계일보"
+    },
+    {
+      "source": "google_news_tech_kr",
+      "category": "kr_tech",
+      "title": "피클이 달군 ‘AI 비서’ 시장⋯ 토종·외산 5개사 격돌 - 국민일보",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5VLVlnaktuTFBsVHJvRmxkcThyeVlhQkY5XzdrQUl2ekJpYXB2ZGE5bnQ2aFhqMVB0M2Z2MXgxVVVSMlRhaTl5Mkx4Nk9Ja3YzdUtkeWV0S1o?oc=5",
+      "published_at": "2026-12-08T09:49:36+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[국민일보] 피클이 달군 ‘AI 비서’ 시장⋯ 토종·외산 5개사 격돌 국민일보"
+    },
+    {
+      "source": "google_news_global",
+      "category": "global_news",
+      "title": "How AOC Decided to Run for Senate Instead of for President - The New York Times",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNdFk1eXlHenJzYUFHUTRtSWczRnNOdk5HLTRTQTFtRWxUUXdTbURJSENEVk81U0RtT3VUOXVsRHZDWkpvdUJTNC04ZDJ1Q3k0enEycEtEQm5rM0lxbDNoYUJKTXRUTTFIUjYydkxfbHZ4VGM4a3dUVzExNkpBNzBXdmlQeU4zOVZBeFFaRHJHdw?oc=5",
+      "published_at": "2026-12-09T02:04:06+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[The New York Times] How AOC Decided to Run for Senate Instead of for President The New York Times Why AOC chose the Senate instead of a 2028 presidential campaign CNN AOC isn't running for president. Which other Bernie Sanders loyalists are stepping into the void? AP News AOC de"
+    },
+    {
+      "source": "google_news_global",
+      "category": "global_news",
+      "title": "Senate GOP debuts funding patch to scuttle House ‘jam’ - Politico",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNNUtvS1JkbkQ3OGdXQkFoM3M2QWJrY0ktQ0x2RzVBTXloTXpHYUJIejB0cUFWRWtfWFFxazVZdGU5Tl82UmtzUGNYNEVVNjh6a2oyb0lRR29Yb1ItSWVRZmR6enlxaldQaUhzeV9tLWZRdnhQS0tSOUF6bHM4ZVdsZnFmTTkxZnJESWZyZktmMllnRThxZW94NjlLT3hZbGhEeUlwY0s5WnJsOFpobVNpZjJpWGdqb2JXWl80?oc=5",
+      "published_at": "2026-12-09T03:05:17+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[Politico] Senate GOP debuts funding patch to scuttle House ‘jam’ Politico GOP leaders on collision course with government shutdown looming CNN Senate unveils text of bill to avert shutdown The Hill Republicans remain at odds over how to fund the government as House plows ahead w"
+    },
+    {
+      "source": "google_news_global",
+      "category": "global_news",
+      "title": "Bessent says Iran's economy is collapsing as fresh sanctions target oil transport - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQUzU1QkpLWmhfNFNMSUl3QXhOdktjNHVWX2ZqZ3BlQmFxM3VzX3FQellUTWpaalJTZFoxcE4tR1Y5M3pGVTNDYmZXbkxOLXE0RUY3cTJLZWNoVHJBYko1dnJvMlBvOVVPWWNWTDlDc2ZlS0lPRXBiQ1o0T2RuQ3JhY1lqSlMwaXBwa2tJUg?oc=5",
+      "published_at": "2026-12-08T20:54:29+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[Reuters] Bessent says Iran's economy is collapsing as fresh sanctions target oil transport Reuters Bessent tightens noose around Iran by targeting shadow oil network, as US military ramps up pressure, blockade Fox Business Bessent says 'Iran is in a depression' as U.S. ratchets "
+    },
+    {
+      "source": "google_news_global",
+      "category": "global_news",
+      "title": "Steven Cheung, Trump’s combative communications director, is leaving - The Washington Post",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPemJ6VVhhbFA1d0I5d2xCWGZxODlHRDg0aHNzU3lmQ0drSlRRa1dKU0JmMlFSVkdURUJzekRGc253S0FQOS1zbWpXZnJwUE9CdlBBT09rTkJPbkVVNGV0RlNGazNWb0JpRGJQU0U3ZHVnaUk4ei1EMHgtRGNFUjg0MVZMRkFZVW5La2xJRA?oc=5",
+      "published_at": "2026-12-09T03:22:10+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[The Washington Post] Steven Cheung, Trump’s combative communications director, is leaving The Washington Post Steven Cheung, Trump’s Communications Director, Will Leave the White House The New York Times Trump’s combative communications director plans to depart the White House C"
+    },
+    {
+      "source": "google_news_global",
+      "category": "global_news",
+      "title": "Tillis: Trump Ukraine post ‘disgusting, dangerous and deadly’ - The Hill",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNZEdPTmNOcmJUYWczRkFEaWlDTXdTeXJpcnVKb2d1cG9JWUFsRk1Db1FucjdYbjQ1V2hyeW1uWVNvM2owZy0zdmpyU3FHYzdyQXFsdjhqM1ExX2g4WkgxT1VGcFFRUHo3RERnY1dnLU54cXl3MmIybHdPd0ZHZGF0Q1oxSGnSAYoBQVVfeXFMUDlVWEVrOTM3ZGJDa0dLcTdVcFlRaTJ0Z0hJb3VHLVFtVGJnUmk1MVlEdVhuNWI5aS1acWo1UEIwZDhfMW0xLUV0WE9ualE5S3k3RGdHaXBmR18xbDlCTUZpaTZ3YkwwNVE5QnBwWUlOWmN6ajVRQnRpcm5QMmY0SkpUd3F1Z1RlOHNn?oc=5",
+      "published_at": "2026-12-08T18:51:00+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[The Hill] Tillis: Trump Ukraine post ‘disgusting, dangerous and deadly’ The Hill Exclusive | Hegseth Drafts Order to Halt Ukraine Aid, Pull Troops From Europe in Event of Shutdown WSJ Trump threatens to pull overseas troops, cut Ukraine aid if government shuts down CNBC Trump wa"
+    },
+    {
+      "source": "google_news_global",
+      "category": "global_news",
+      "title": "Why two teens charged with murder in NY subway beating may face very different fates - BBC",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5nVXltWXdnZFFPOUlWS2ZlcDVqVzlXanZvUVlHMEpLVDFDN25vT3I5cDIzY3lJTFZ4djlULWJSV2EzWHJObXhMM0ZYXzJvSkZ5QjhGaHR5UmRkWTA?oc=5",
+      "published_at": "2026-12-08T23:30:37+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[BBC] Why two teens charged with murder in NY subway beating may face very different fates BBC Michelle Yeoh, Ken Jeong Donate to Family of NYC Chef Beaten to Death Yahoo Teenage boys face murder charges in death of Brooklyn chef. Just years apart in age, their fates could look v"
+    },
+    {
+      "source": "google_news_global",
+      "category": "global_news",
+      "title": "NYC Mayor Zohran Mamdani wants to ‘tax the rich.’ Here’s how he would do it - AP News",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxORFpaT2pSZDZBeGp0NjVLQ2pIRUFJOHdpMmsyRzhIeXF3T05Ya3k4TGw2VXN1SmF3TDdiY3hGTEJMbU1iVEg5S0tYNDhmSV9lcVZVWGdRYko3RGxfY0lzUk5qck5xYkZUWTI4cUdNRlpncS01amtqQnBSMWV1ZTR2MENlYWttUzdReDQ0SngyRjdvZk0?oc=5",
+      "published_at": "2026-12-09T01:42:00+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[AP News] NYC Mayor Zohran Mamdani wants to ‘tax the rich.’ Here’s how he would do it AP News Mamdani warns billionaires like Bezos and Musk are ‘terrified’ as he pushes $8B ‘tax the rich’ hike Fox Business Mamdani tax plan: NYC mayor proposes hike on rich during Brooklyn rally A"
+    },
+    {
+      "source": "google_news_global",
+      "category": "global_news",
+      "title": "Woman fatally shoots 2 girls who were fighting near a school in Ohio, police say - NBC News",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNYXp0MldaWDFXb1JwYzlCOXFGTVA3YlQzc1hvOTlwQmxUcEU1VjUzQnFidi0zdDFVRjZSTnZDNy1pWmdVZnNZbmJQTHlQSXo5dExGRWppaHViLVFwRXE1dlVNbnFKalhrUzJIaWNMeU1mdGNFSlczSVplN0VDMjluNF96cjRlSkpLUW9Wa1N5dURuMGEtSjVjS3cySQ?oc=5",
+      "published_at": "2026-12-09T01:03:00+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[NBC News] Woman fatally shoots 2 girls who were fighting near a school in Ohio, police say NBC News Two girls dead in shooting near Columbus elementary school NBC4 WCMH-TV 2 girls -- ages 12, 14 -- die at hospital after being shot outside elementary school WSYX Adult pulled gun,"
+    },
+    {
+      "source": "google_news_global",
+      "category": "global_news",
+      "title": "ICE faces scrutiny from Texas Democrats after witnesses say an officer shot a fleeing man - AP News",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPOU5wbk1uVGJLV2xGZVBFV3lDS2ExVWdZTmRCTURWUHUyNFdJWnNvWnplT0liSFNSSncwWVdXYW1SOF9ra21KOHp0ZHVJQlJnM01zemZlX1hyb3lSanZaUVFSQjRVUmdRWGJsVkF3WkFtRmRhcHNrYzV6SkNTWmtxY3UxY1ZtN25MMWVuLTgzRDFJc28wTFN1bkZscDdnRHlXMTlTVTRR?oc=5",
+      "published_at": "2026-12-08T22:47:00+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[AP News] ICE faces scrutiny from Texas Democrats after witnesses say an officer shot a fleeing man AP News Different accounts emerge from the San Antonio ICE shooting. Here’s what we know CNN An ICE Officer Grabbed the Wrong Weapon The Atlantic San Antonio ICE Shooting Tests Tex"
+    },
+    {
+      "source": "google_news_global",
+      "category": "global_news",
+      "title": "Mother of Connor Hilton, Texas teen who claimed acne medication drove him to kill, is arrested - CBS News",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxObjN5YXVyeVo5eHBJOUd2bktRaDB1c3BjV1NtY0R3Sk5PcU9FckZEcVRVT09ZN3NCaHhSUk01MEtCRzN2czZ3RUtobk5sMklndHJmT1Bnb01CaGpfc2ZQU2YzTnVTSDN2eHFUcWppY2xfdG9VeDBLUW1iT01GRjRqWUNwbEdkbUdLQUR1VkR1OVpaUDVHbzFXVTJEbFJCeVVvSzdZWmVXVklnN1U?oc=5",
+      "published_at": "2026-12-09T01:04:00+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[CBS News] Mother of Connor Hilton, Texas teen who claimed acne medication drove him to kill, is arrested CBS News Mother of Friendswood teen shooter charged with criminally negligent homicide, prosecutors say ABC13 Houston Nearly 3 years after fatal Friendswood shooting, gunman'"
+    },
+    {
+      "source": "google_news_global",
+      "category": "global_news",
+      "title": "Saudi Kingdom Tower damaged, 13 injured in latest Houthi attack on a Riyadh landmark - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQWEV1aXA3TU5DQUFzbmVsbXQtejd2ejZESEwzalVwN24ycWR2Qmx5YldPQ0hPYzJHbm01MkdsWFhKcHBPVllqUEhVT1VNcFpnQW9ZNmFoX3RwT0J1VllhVl9MdWMyTTU4cjhWbHpJZnBKQ1AxV0t5NFNhQlNUanV1M2hHOVEwTnFBYnp5eXpEc0ZCdmYwY3RhOWJYU1NCZkZSU2ZkWEhCSzZsV3ZzckJKdjN5cFB6SFgzNVVLbmZDbkxZb3NfSW5SU0h2VnB6UQ?oc=5",
+      "published_at": "2026-12-09T05:10:08+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[Reuters] Saudi Kingdom Tower damaged, 13 injured in latest Houthi attack on a Riyadh landmark Reuters Houthis Strike Saudi Prince Alwaleed’s Iconic Tower, Injuring 13 Bloomberg.com Iran war live: US tightens sanctions; 13 wounded in attack on Riyadh tower Al Jazeera Iconic Kingd"
+    },
+    {
+      "source": "google_news_global",
+      "category": "global_news",
+      "title": "Syrians celebrate two years since ouster of Assad dynasty - Al Jazeera",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPWmNyYTlTU1JvUW5rRGFkMWJkZTRUOUFrQmlOWGZ0Q3IzejRnOGVBTG9JNWY0ZFZkRG9xemRBYWNxdWptRjBQZmU4V095ZDg0WjRWU3VvTmVRR2FKNmtlTU94ZVNOSnliUHJvcGdtOHM4Zm15YmNBUDRtdmVXeHZWQlNXQWtXbWJsd0N5dVBVTHJDYXJvMmw4SU1vZzc0blnSAaQBQVVfeXFMT29ZWThrZk9IeER6TC1BLW9pTTBqaFB5RDBiSlBOWlF5MHlaNG9vMVNMOVptMkhiX3EwX2YyLWM4V3lsX0EzWi00aXJrTU1oTzNOdG1KSHFQbUtTZ05YTEZrN2VkOTFiejAxclFsaUFGRHROQ3RqS0dEdnJ6TWxmQUM1RkpEbWhTVkwtS191VkdsZ0ItN2ZoMTU2aUhJYVU3akFFS1o?oc=5",
+      "published_at": "2026-12-08T19:14:28+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[Al Jazeera] Syrians celebrate two years since ouster of Assad dynasty Al Jazeera Two years after Assad, optimism gives way to realism in Syria BBC Two Years On: Syria's Transition in Six Charts CSIS | Center for Strategic and International Studies Syrians brave winter cold to ce"
+    },
+    {
+      "source": "google_news_global",
+      "category": "global_news",
+      "title": "Netanyahu pledges to lead protest against Eisenkot ‘government of disaster’ - Al Jazeera",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOZDdpR0VFT2JXTEhKY1dMd2FUWHFFSVB2aTJ2NHljRUZTTWZBeXA0V1AxNDlLRFhsVDZMamktcm9mbWM1N3F6NzlKcjJoaGJkbF8wbzVkQl90QkRndUdvc1FfRXVscUhzVDN2Zk4wRDdVMEpZdUgxTDdhTE1DTjBLWU5WMEMyallEWVdKVy04bXUxVTc5dDJ4WTFyQkNVNWRfZ0ZZelQ3WkVOZ1UzN28tZ9IBtgFBVV95cUxOZ0MyaHJRZVNOeUVMQ3lzNU56MlBITTd0YUtpV2g4Q0ZLUGkzY0hpdFdMaHZSaTFmdWFmQ0ZheUFmRnlCcmhzNTg4TmdwUDRSaEdaRmFiNWNYamFhcGhTNHFXaDRxVTF2NXR4Y0stNzZkS0FVYl9KT2hQTnNvWlczMnNtU1BWdTFCbTV5b2RXMElaOHphZVVjQkF1ejFNcElncmJ3LWNPLTd2TlJaSzc1MG1nM1JsUQ?oc=5",
+      "published_at": "2026-12-08T21:46:35+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[Al Jazeera] Netanyahu pledges to lead protest against Eisenkot ‘government of disaster’ Al Jazeera Opinion | Advice for Israel’s Next Prime Minister The New York Times COMMENTARY: New Israeli leadership may temper Iran war, not its path Reuters Who is Gadi Eisenkot, the Israeli "
+    },
+    {
+      "source": "google_news_global",
+      "category": "global_news",
+      "title": "Afghanistan launches retaliatory strikes on Pakistan as conflict intensifies - France 24",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQZWs1TWVZWm5aay1aS0JZWTlsWk5iQlRqeFB4VTNLcmUtMUF2dW5RcU5pTzA4M3M0NHNicXZfRG9XMl9Bb1gzVnhicGw3YmFKMTdXWUZReHdLdDhCY0JZVEp4M09fTnVzNDZySTMwWUtZaW85LWdVdlRheVlrMUNHWmpEVlc5TkthenIxQkJOemlob2UwUzBvaXhodkFTVExpbXRZY3Y5bjdYSi15bHotTU9CNU1LV2x2TGZDcHBKOGNjVTQ?oc=5",
+      "published_at": "2026-12-09T00:33:27+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[France 24] Afghanistan launches retaliatory strikes on Pakistan as conflict intensifies France 24 Afghanistan says retaliatory strikes on Pakistan intelligence site killed or wounded 24 Reuters Afghanistan, Pakistan Trade Strikes After Deadly Mine Attack Bloomberg.com Pakistan a"
+    },
+    {
+      "source": "google_news_global",
+      "category": "global_news",
+      "title": "US alleges Chinese CEO worked with Megaspeed to divert Nvidia technology to China - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQTzhqakNycFR5ZUptM08yMXhSS001andsNzZfeDJ4ZmhFcllVQ0ljUlJFTzNqdU5kVk9HelZ1enVPdHVfLXc3UU9MdW9GY1ZqX3diTngzd2kxZmRMR2RicTU1ajltMmlBLUx2VVByWXZDV0JWUUxwS2pVdUs4WkFRYUdTVURjQWIyZHZETW12SFNSbHRNaUVrVEswak9JMTVUV0lvalNXMV9xZXpvRFlwcmlZSlpnQmFVSThjX3hFdw?oc=5",
+      "published_at": "2026-12-09T03:33:13+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[Reuters] US alleges Chinese CEO worked with Megaspeed to divert Nvidia technology to China Reuters Three Defendants Charged in Superseding Indictment with Conspiring to Divert U.S. Technology to China Department of Justice (.gov) World in Brief: America’s allegations against Meg"
+    },
+    {
+      "source": "google_news_global",
+      "category": "global_news",
+      "title": "Stock futures slip as traders await Fed interest rate decision: Live updates - CNBC",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1BWlQ0QWdUZGJhV0ZSbENBSWlJcWp0Vi1TeEpGTEhINVlYV2t4SmNoc0NLZV9keW5XRFU2S1daSGtZbmZmZ1JmSS10VG5EbEIyQjMwRWxhWTNqQmNKNW5qZkE2OXpfYlVyZDZ1VUo3Z0VWeDdkN29j0gF8QVVfeXFMUFBadUNVcFhQVVB4MG4weE51TDZEbXRaUEY1amVjOXFNQnc4Ui1KSnhnSTMxSFpDS0RzS2xxcnhXeEplak1QbHQ3eERVQ0FpOXMzZHB2eGJkcDcwNVpWeS1ySmF1ZG9fZVVwNlRpZGxtU2F6U2hvRW50Q3Vxaw?oc=5",
+      "published_at": "2026-12-09T05:15:47+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[CNBC] Stock futures slip as traders await Fed interest rate decision: Live updates CNBC Wall Street indexes advance as tech rebounds, investors await Fed decision Reuters Dow Jones Futures Fall; Trump Makes This Demand With Fed Rate Hike Ahead Investor's Business Daily Markets N"
+    },
+    {
+      "source": "google_news_global",
+      "category": "global_news",
+      "title": "Why Tesla Stock Could Drop to $300 Now That a SpaceX Deal Is Dead - Barron's",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9yZTlpZldidUpBeDZmZmVYTHppUzY2UjN6TmV3eXlJaWJuRkFRRTVMOEItUEZZWDlfaGFxRjZHSFFtdVVOcXJzcFU1ZjhveHR3RGNKVE9pUVA4bkYtbDU4Zmx5RVRlQS1tR2hCNHhieTA3R0NCaTdMcjNwUQ?oc=5",
+      "published_at": "2026-12-08T21:10:00+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[Barron's] Why Tesla Stock Could Drop to $300 Now That a SpaceX Deal Is Dead Barron's Opinion | The Bizarre Math Behind Elon Musk’s Grandest Plan The New York Times Stock Market News, Dec. 8, 2026: Tesla Extends Slide After Failed SpaceX Talks WSJ Nvidia directors mull further de"
+    },
+    {
+      "source": "google_news_global",
+      "category": "global_news",
+      "title": "Asian shares dip on tech losses as Nvidia, Fed jitters weigh - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPa1pEQXRRWEVodDc3WlRrYVQ4YnZrcWoyd2tMYW1CYXdiZklmVEVEVU9QdjRZM01xbnA2VjNmLWhRQkFFeTBxaFBoVXdadlgxS0RwYk5ZSjZoX0FKU0c0dGpFRGF1MkExNXg2d25XWTBwU1RGSi1tX1J4azllVWVsb01sUQ?oc=5",
+      "published_at": "2026-12-09T04:06:29+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[Reuters] Asian shares dip on tech losses as Nvidia, Fed jitters weigh Reuters Asian Stocks Face AI Volatility, Fed Rate Test: Markets Wrap Bloomberg.com Asian Stocks Fall as Markets Await Fed Rate Decision WSJ Asian shares extend slump as AI jitters weigh; oil, Aussie dollar fal"
+    },
+    {
+      "source": "google_news_global",
+      "category": "global_news",
+      "title": "Gemini Notebook for Android gets Neural Expressive redesign & ‘Comics’ generation - 9to5Google",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE00SXRSME4zaU1JVG8yd0lFd0RHbUg3RE9PcS1ISkI4TDVLUlBVb1E1ZGlWMS01R2FyRTN0aDlXcmxnbUJfWjVJY2RHc2xiQlpxQ2N6UUNYZWtlT0FBVVZFVFZBd2FSUjIyc3M0?oc=5",
+      "published_at": "2026-12-08T18:55:00+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[9to5Google] Gemini Notebook for Android gets Neural Expressive redesign & ‘Comics’ generation 9to5Google Nano Banana 3 brings precise creative control to your images blog.google Introducing Nano Banana 3: Precision and control over every image, at enterprise scale Google Cloud G"
+    },
+    {
+      "source": "google_news_global",
+      "category": "global_news",
+      "title": "A New Health Band Built For Seniors Is Coming Out In 2027 - BGR",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9Ld090ZXlEUUpMelZlWmQ2WVJZODBrOEhobXVybkM3S3hacVY4ZVhIbEZiN0g1RGVxRjJwTWRUM2hPb3B3OXY1UlZfYVBkODFlVWJ2Vk55Unl6dlNmTXBMQ2hZLWVEX21SZDhqWEt0UDlSZw?oc=5",
+      "published_at": "2026-12-09T00:17:00+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[BGR] A New Health Band Built For Seniors Is Coming Out In 2027 BGR"
+    },
+    {
+      "source": "google_news_global",
+      "category": "global_news",
+      "title": "Apple Pushes to Launch Robotic Version of HomeView Speaker in 2027 - Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQbXBrVGFfTmRTOWJsWFJtX1ZsQlF6WTFiVGhZVVQzZ1lnSzNIUEJucjk2Zm1wZkJDeXFXTi1kUE5KU2tGbTRhTWp5S3NESDlnelltZmNWeEU2UTA4clVLUVBXeTM3bkNhbTNLYVh2ZVpWZzRyVmNPTTRHdmFMQnBXUHBhbTZYWVN2OFpTMmF3b3BpVndwZ2Z6RGtPelMxUGNUZEMtLTBVTHgtWUwxVWozb1M4NU9odW9mY0k4SlJDQ0NJMnRUTGFBaW9n?oc=5",
+      "published_at": "2026-12-08T20:12:46+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[Bloomberg.com] Apple Pushes to Launch Robotic Version of HomeView Speaker in 2027 Bloomberg.com Apple’s robot HomeView may launch next year The Verge Apple plans to launch an AI desktop robot next year; edge AI is currently in a phase of accumulating strength for future breakthr"
+    },
+    {
+      "source": "google_news_global",
+      "category": "global_news",
+      "title": "Outlook classic users will dodge a 2027 forced migration bullet - Ars Technica",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQSWh1eHVMZWFzSV81QXRqaTRydFN1UTlYQnF2YlFFUk44MDF4VlQyNF9zYUFlOUd5MUhreWRWUUNETmRjWS1vN0dkZWtoUjJBX1RUd0lKN0VFUlJLdDJXM2xSOVh1ZFVnX1p4eVIzeWFoQzRLQldraW9pNmJyS2E4WHlacGlEb05ldV9INkVFNmV2UWpaSUhsazhjbWRzdFNuNmg3N04zdkEwTHd2MlJZ?oc=5",
+      "published_at": "2026-12-08T23:09:00+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[Ars Technica] Outlook classic users will dodge a 2027 forced migration bullet Ars Technica Microsoft gives up on moving people to new Outlook as the Classic version will live on until 2029 XDA Outlook Classic holdouts win: Microsoft planned to switch you to New Outlook without a"
+    },
+    {
+      "source": "google_news_global",
+      "category": "global_news",
+      "title": "Mountain lion seen steps away from child walking to Southern California school - ABC News - Breaking News, Latest News and Videos",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPTDN1M0lBMXFabGxERUxmWjAzdGpOajI4ZDJXVmxGYWp2SjV4RVNMTTNVaFVLanZ1b3dmZ3pMdmd1MmY3NlI5Q19Wc05Udm52Qkk2bjIyMng0QXlJNlJWd0l1TzU2N2hyZG9wZjQ4Y1RPXzJnaVRud2NpcHdPVGtzODcxX0p5WmZPN2NMajEzc2FvZ3ctMWhsX1RIdUprVmZLM3A2YdIBqgFBVV95cUxNZFFDVDRwaTRadlFtbzBmVEhIZ3lCc3NLZUJZbFNVQ1RFMkpFR3lkWWJXVmkzWndMY3BVZGZtdFhRUUxuVDc0SEdrbk9XN1NlWnVZdV8xaVB2c2N3LUNwdWRINDRJR0dUejRjZGhWeU1sSHBQTEtOX3FRa1hlS2VfUWY2b1ZNenVPX3VqU3VJeDJsWnN1NHlNSWEySHdNWklCRE5kWTFQOGJuZw?oc=5",
+      "published_at": "2026-12-08T16:33:59+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[ABC News - Breaking News, Latest News and Videos] Mountain lion seen steps away from child walking to Southern California school ABC News - Breaking News, Latest News and Videos See more headlines & perspectives on Google News"
+    },
+    {
+      "source": "google_news_global",
+      "category": "global_news",
+      "title": "Frank Miller, Comic Book Force Behind ‘Sin City,’ Batman and More, Has Died - The New York Times",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1ucXhhVWluZ1RXMmZaVTZHeURabnVZNnc0M3VPYTY1OXFUNkR6U1JlTzVZS0d4eENwZVpJVEp2VmZNVXluQjdDOFV3Tml2ZGtwT0pubHZzSGVXYzRhUUN3ZEdQSUg4eUlYM0x5ZldMbjE?oc=5",
+      "published_at": "2026-12-08T22:25:48+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[The New York Times] Frank Miller, Comic Book Force Behind ‘Sin City,’ Batman and More, Has Died The New York Times Frank Miller, comics visionary behind ‘The Dark Knight Returns’ and ‘300,’ dies CNN Frank Miller, creator of Batman ‘Dark Knight Returns’ comics, dies at 69 The Was"
+    },
+    {
+      "source": "google_news_global",
+      "category": "global_news",
+      "title": "Pro wrestling legends' daughter releases statement on tragic death of 3-year-old son - Fox News",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNU2M2RktHMnB5MnBtUmwweF9CekxDOWFzWXdub1NNU0lWZkltaHl4VklsV2poeEduU1M4VWNMRmJlZzJZVENSbUxlZmNSLU9Lb18ySEp1cFFtekxvRjlCM2ZtWnplZUN0WVZlaEUyZjFxSVVFR3AwZjlOSVdlckxBMWJYREFuQm0wbTRWbDE0X2M5aDJUMXJwdy1sVTV6WkJmdlQ3SVU3MWpqckotVllQVVpFQzFTOVU?oc=5",
+      "published_at": "2026-12-09T02:12:08+00:00",
+      "score": null,
+      "comments": null,
+      "summary": "[Fox News] Pro wrestling legends' daughter releases statement on tragic death of 3-year-old son Fox News Terri Runnels and Dustin Rhodes: 3-Year-Old Grandson Died From Gunshot TMZ Dustin Rhodes and Terri Runnels’ Daughter Breaks Silence on “Horrific” Death of 3-Year-Old Son E! Ne"
+    }
+  ]
+}

@@ -1,0 +1,386 @@
+{
+  "edition_id": "2026-12-09",
+  "title": "NewsPlot 데일리 에디션 #2026-12-09",
+  "real_count": 2,
+  "fake_count": 3,
+  "clue_budget_per_round": 2,
+  "rounds": [
+    {
+      "round_number": 1,
+      "round_id": "2026-12-09-R1",
+      "category_tag": "경제/테크",
+      "difficulty": 2,
+      "classroom_safe": true,
+      "verdict": "FAKE",
+      "manipulation_code": "M1",
+      "article_card": {
+        "display_date": "2026-12-09",
+        "headline": "삼성전자, 美 모덱서스 190조 원에 인수",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "삼성전자가 AI 냉각 기술 확보를 위해 미국 모덱서스를 전격 인수하기로 결정했습니다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "이번 인수 규모는 무려 190조 원에 달하는 초대형 빅딜로, AI 인프라 투자에 새 먹거리를 확보했다는 평가입니다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "한편 빅딜 소식에 국내 증시에서 관련주들이 급등하자 증권가는 묻지마 투자를 경계하고 있습니다."
+          }
+        ],
+        "watermark_required": true
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "MBC 뉴스 등 국내 주요 언론사가 2026년 12월 9일 일제히 보도한 실제 인수합병 건입니다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "caution",
+          "finding": "타 매체 헤드라인과 비교했을 때 거래 금액의 자릿수가 크게 부풀려진 정황이 포착됩니다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "alert",
+          "finding": "삼성전자의 연간 영업이익이나 시가총액 규모를 고려할 때 단일 인수 금액 수치가 비정상적으로 과장되어 있습니다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "전형적인 경제·산업 기사 문체를 따르고 있으며 문장 구조상 어색한 비문은 없습니다."
+        }
+      },
+      "pinpoint": {
+        "target_segment_id": "seg_2",
+        "expected_code": "M1"
+      },
+      "diff_spans": [
+        {
+          "segment_id": "seg_2",
+          "fake_text": "190조 원",
+          "real_text": "19조 원",
+          "reason": "실제 인수 금액인 19조 원을 10배 부풀려 190조 원으로 수치를 왜곡했습니다."
+        }
+      ],
+      "fact_brief": {
+        "headline": "삼성전자, 美 모덱서스 19조 원에 인수‥AI 냉각 기술 확보 (MBC 뉴스)",
+        "summary_bullets": [
+          "삼성전자가 AI 냉각 기술 확보를 위해 미국 모덱서스를 19조 원에 인수합니다.",
+          "AI 인프라 투자 확대에 따라 냉각 시장 경쟁이 치열해지는 가운데 새 먹거리를 확보했습니다.",
+          "빅딜 소식에 삼성공조 등 일부 종목이 급등했으나 삼성 측은 무관함을 밝혔고 증권가도 주의를 당부했습니다."
+        ],
+        "source_name": "MBC 뉴스",
+        "source_url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5XVHdPZndkeE9McWtMazhDRk9pbUVIZGhPZ1BJUVFDdDdmZXVVdVdoQm5NcTFnY2dxb3YxTzM1VEFYZzJ5VzVUYXFKVDVYY05qQlpYVVdoeV9uTGtUbGRJWUhBeEExa05iM1VONm5UVlJmcjJ50gF0QVVfeXFMUFJLOFh0LURKeWtUN2hOZjgtVzdHMjRfZjd6XzlMc1ZkTFZWRmp6Z3ZiWFIwTVhTemdzQ2VOdC1YZkZQMUtKZHB1S253b1NDWVF3N3BvaktyV0RMT3Q0dXFCUkFoWVplRUdKWEFFT1hmU2xkRWc?oc=5",
+        "published_date": "2026-12-09",
+        "literacy_tip": "초대형 인수합병이나 예산 기사에서는 '조'와 '억' 단위 또는 0의 개수가 하나 더 붙지 않았는지 반드시 교차 확인하세요.",
+        "bias_feedback_on_wrong": "대기업의 빅딜이라는 자극적인 프레임에 시선이 쏠려 비현실적인 금액 단위를 의심하지 못했습니다."
+      }
+    },
+    {
+      "round_number": 2,
+      "round_id": "2026-12-09-R2",
+      "category_tag": "과학/우주",
+      "difficulty": 1,
+      "classroom_safe": true,
+      "verdict": "REAL",
+      "manipulation_code": "R0",
+      "article_card": {
+        "display_date": "2026-12-09",
+        "headline": "허블 100배 시야…NASA 로먼 망원경 첫 사진",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "미 항공우주국(NASA)이 제임스 웹의 뒤를 잇는 차세대 '로먼 우주망원경'의 첫 우주 사진을 공개했습니다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "허블 망원경보다 100배 넓은 시야를 자랑하며, 오리온성운을 촬영한 사진 1장에 별 3억 개를 100억 화소로 담았습니다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "천문학계는 이번 첫 관측 성과를 통해 광활한 우주 탐사의 새로운 지평이 열릴 것으로 기대하고 있습니다."
+          }
+        ],
+        "watermark_required": false
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "KBS 뉴스, 연합뉴스, 한겨레, 전자신문 등 다수 국내 언론이 NASA 발표를 인용해 보도했습니다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "clean",
+          "finding": "로먼 우주망원경의 시야(허블의 100배), 별 3억 개, 100억 화소 등 핵심 수치가 모든 매체에서 일치합니다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "clean",
+          "finding": "2026년 12월 8일 공개된 첫 관측 이미지의 제원과 촬영 대상(오리온성운)이 공식 기록과 부합합니다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "과학 보도 표준 문체로 작성되었으며 과장되거나 모호한 수식어가 발견되지 않았습니다."
+        }
+      },
+      "pinpoint": null,
+      "diff_spans": [],
+      "fact_brief": {
+        "headline": "허블 망원경의 100배…나사 차세대 우주망원경의 첫 우주 사진 (KBS 뉴스)",
+        "summary_bullets": [
+          "NASA가 제임스 웹 다음 주자인 차세대 '로먼 우주망원경'의 첫 우주 사진을 공개했습니다.",
+          "허블 망원경보다 100배 넓은 시야를 갖추었으며, 사진 1장에 별 3억 개를 100억 화소로 담아냈습니다.",
+          "공개된 첫 관측 대상에는 오리온성운의 모습이 포함되어 있습니다."
+        ],
+        "source_name": "KBS 뉴스",
+        "source_url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1Qd3lRZ0dwMGVGd0NMNWVmakNUTjE4Unh1WC00M3ZvQ0VKaUVOcHp5Rlp6MVdCeVhXTlV5MWV3QWtsOVBZbUpHRXBBSGdqaF9DOG5mQThGXy0yMXFxQXI3SkFOWVhzdw?oc=5",
+        "published_date": "2026-12-08",
+        "literacy_tip": "놀라운 과학 수치라도 여러 공신력 있는 언론사가 동일한 제원과 대상을 일관되게 보도한다면 사실일 가능성이 높습니다.",
+        "bias_feedback_on_wrong": "'3억 개', '100억 화소'처럼 스케일이 큰 숫자를 보자마자 과장이나 조작일 것이라 지레짐작하는 회의 편향이 작용했습니다."
+      }
+    },
+    {
+      "round_number": 3,
+      "round_id": "2026-12-09-R3",
+      "category_tag": "테크/보안",
+      "difficulty": 3,
+      "classroom_safe": true,
+      "verdict": "FAKE",
+      "manipulation_code": "M2",
+      "article_card": {
+        "display_date": "2026-12-09",
+        "headline": "KpqC 구현, '어느 판'인지부터 확인해야",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "2024년 1월 KpqC 최종 배포 이후, 네 알고리즘 가운데 세 개의 참조 구현 KAT가 바뀌었습니다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "같은 이름의 'SMAUG-T'나 'AIMer' 구현이라도 판에 따라 키, 암호문, 서명 일부가 다르게 나옵니다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "라이브러리를 고르거나 직접 구현할 때 알고리즘 이름만 맞추면 다른 판을 따르는 쪽과 결과가 어긋날 수 있습니다."
+          }
+        ],
+        "watermark_required": true
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "긱뉴스(GeekNews)에 2026년 12월 9일 공유된 한국형 양자내성암호(KpqC) 구현 주의사항 글입니다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "clean",
+          "finding": "SMAUG-T, AIMer 등 알고리즘 명칭과 참조 구현 KAT 변경에 따른 호환성 경고는 원문 내용과 일치합니다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "alert",
+          "finding": "KpqC 최종 배포 시점이 실제 기록보다 2년이나 앞당겨져 있어 시계열 맥락이 어긋납니다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "개발자 커뮤니티 기술 요약 문체로 자연스럽게 서술되어 있습니다."
+        }
+      },
+      "pinpoint": {
+        "target_segment_id": "seg_1",
+        "expected_code": "M2"
+      },
+      "diff_spans": [
+        {
+          "segment_id": "seg_1",
+          "fake_text": "2024년 1월",
+          "real_text": "2026년 1월",
+          "reason": "KpqC 최종 배포 시점을 실제(2026년 1월)보다 2년 과거인 2024년 1월로 변조해 시공간 맥락을 왜곡했습니다."
+        }
+      ],
+      "fact_brief": {
+        "headline": "KpqC 구현, \"어느 판\"인지부터 확인해야 합니다 (GeekNews)",
+        "summary_bullets": [
+          "2026년 1월 KpqC 최종 배포 이후 네 알고리즘 중 세 개의 참조 구현 KAT가 변경되었습니다.",
+          "같은 이름의 SMAUG-T나 AIMer 구현이라도 버전에 따라 키, 암호문, 서명 결과가 달라질 수 있습니다.",
+          "따라서 구현 시 알고리즘 이름뿐만 아니라 어느 판(버전)을 따르는지 반드시 확인해야 합니다."
+        ],
+        "source_name": "GeekNews",
+        "source_url": "https://news.hada.io/topic?id=38641&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+        "published_date": "2026-12-09",
+        "literacy_tip": "기술 표준이나 정책 기사에서는 본문이 전문적이라도 '시행 연도'나 '배포 시점'이 현재 시점과 맞는지 꼭 대조해 보세요.",
+        "bias_feedback_on_wrong": "생소한 암호학 용어와 전문적인 설명에 압도되어 기본적인 연도 오류를 무심코 지나쳤습니다."
+      }
+    },
+    {
+      "round_number": 4,
+      "round_id": "2026-12-09-R4",
+      "category_tag": "테크/플랫폼",
+      "difficulty": 2,
+      "classroom_safe": true,
+      "verdict": "REAL",
+      "manipulation_code": "R0",
+      "article_card": {
+        "display_date": "2026-12-09",
+        "headline": "네이버, 'AI슬롭' 거르는 시스템 개발",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "네이버가 생성형 AI로 무분별하게 찍어내는 저품질 콘텐츠, 이른바 'AI슬롭'을 걸러내는 시스템을 개발했습니다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "조선일보 단독 보도에 따르면, 해당 시스템 도입 이후 플랫폼 내 저품질 게시물 노출이 90% 감소한 것으로 나타났습니다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "AI 시대 검색 품질 저하 우려가 커지는 가운데, 플랫폼 차원의 자정 노력이 가시적인 성과를 거두고 있습니다."
+          }
+        ],
+        "watermark_required": false
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "조선일보가 2026년 12월 8일 단독 보도한 실제 IT 기사입니다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "clean",
+          "finding": "기사 제목과 요약에 명시된 '저품질 게시물 노출 90% 감소' 수치가 원문과 정확히 일치합니다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "clean",
+          "finding": "2026년 12월 기준 보도 시점과 시스템 도입 효과 수치가 원문 데이터와 부합합니다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "언론사 출처를 명시한 객관적 전달 문체로, 임의의 추론이나 과장이 없습니다."
+        }
+      },
+      "pinpoint": null,
+      "diff_spans": [],
+      "fact_brief": {
+        "headline": "[단독] 네이버, ‘AI슬롭’ 거르는 시스템 개발...저품질 게시물 노출 90% 감소 (조선일보)",
+        "summary_bullets": [
+          "네이버가 저품질 AI 생성 콘텐츠인 'AI슬롭'을 걸러내는 시스템을 개발했습니다.",
+          "시스템 적용 결과 저품질 게시물 노출이 90% 감소하는 효과를 거두었습니다.",
+          "해당 내용은 조선일보의 2026년 12월 8일 단독 보도를 통해 알려졌습니다."
+        ],
+        "source_name": "조선일보",
+        "source_url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQSWFuUjNjZEtoeXo4M1dnMnZjTkpLZjdkQnNxMzZONEltZzRVZk5jLWNrb0gyVHo1eHJmRERpZ0VSQWZHdTRQcDI0RXlfV2h6R3luQnNrZHBMM3pmUlkwLVJkUlVNVXNINHRiOU1GNER6SjBYalBLOHNqSVhaU2Z1a0VHOA?oc=5",
+        "published_date": "2026-12-08",
+        "literacy_tip": "수치가 극적으로 보이더라도 원문 출처가 명확하고 단독 보도 맥락과 일치한다면 사실 보도일 수 있습니다.",
+        "bias_feedback_on_wrong": "'90% 감소'라는 높은 수치를 보고 홍보성 과장이나 수치 왜곡일 것이라 섣불리 단정했습니다."
+      }
+    },
+    {
+      "round_number": 5,
+      "round_id": "2026-12-09-R5",
+      "category_tag": "정책/보안",
+      "difficulty": 3,
+      "classroom_safe": true,
+      "verdict": "FAKE",
+      "manipulation_code": "M4",
+      "article_card": {
+        "display_date": "2026-12-09",
+        "headline": "AX 예산 22억 편성 탓에 병원 랜섬웨어 비상?",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "정부가 AI 전환(AX)과 안전한 데이터 활용 지원을 위해 22억 원의 예산을 편성했습니다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "이처럼 지원 예산이 22억 원에 그친 탓에 병원들을 노린 '나이트스파이어' 랜섬웨어 공격이 발생했다는 지적이 나옵니다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "한편 경찰청과 KISA는 의료기관 정보보호 강화를 위해 주의보를 발령하고 피해 병원 파일 복구에 나섰습니다."
+          }
+        ],
+        "watermark_required": true
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "caution",
+          "finding": "대한민국 정책브리핑의 예산 발표와 보안뉴스·지디넷코리아의 랜섬웨어 주의보는 각각 별개의 기사입니다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "alert",
+          "finding": "어느 언론사도 정부의 AX 예산 편성 규모를 병원 랜섬웨어 공격의 직접적인 원인으로 지목하지 않았습니다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "clean",
+          "finding": "예산 22억 원 편성과 나이트스파이어 랜섬웨어 주의보 발령 자체는 2026년 12월 8일 실제 사실입니다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "caution",
+          "finding": "'~그친 탓에 ~발생했다는 지적이 나옵니다'처럼 두 사건을 인과적으로 억지 연결하는 문장 구조가 보입니다."
+        }
+      },
+      "pinpoint": {
+        "target_segment_id": "seg_2",
+        "expected_code": "M4"
+      },
+      "diff_spans": [
+        {
+          "segment_id": "seg_2",
+          "fake_text": "지원 예산이 22억 원에 그친 탓에 병원들을 노린 '나이트스파이어' 랜섬웨어 공격이 발생했다는 지적이 나옵니다.",
+          "real_text": "정부의 AX·데이터 활용 지원 예산 편성과 경찰청·KISA의 병원 대상 랜섬웨어 주의보 발령은 서로 별개의 사안입니다.",
+          "reason": "무관한 두 뉴스(정부 예산 편성과 병원 랜섬웨어 피해)를 인과관계로 억지 연결(비약)했습니다."
+        }
+      ],
+      "fact_brief": {
+        "headline": "AI 전환(AX)과 안전한 데이터 활용 지원 예산 22억 원 편성 (대한민국 정책브리핑)",
+        "summary_bullets": [
+          "정부가 AI 전환(AX)과 안전한 데이터 활용 지원을 위해 22억 원의 예산을 편성했습니다.",
+          "별개로 경찰청과 KISA는 의료기관을 노린 '나이트스파이어' 랜섬웨어 주의보를 발령하고 복구 지원을 진행했습니다.",
+          "두 사안은 같은 날 보도된 별개의 뉴스일 뿐, 예산 규모가 랜섬웨어 공격의 원인이라는 인과관계는 확인된 바 없습니다."
+        ],
+        "source_name": "대한민국 정책브리핑",
+        "source_url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxORWUtakRaOEdUNlMzUzEyNnpVWlpPSDRWLTNyalI4SDlRNGVaMURUcEdXbEQ0MDlGVlJvb1RVRW1wdUs5Y0xvcjJwMXFNYUltcGp6eXByem84bkxueXExa2RrMDF6VzNlNGlpckt4WE1zUnVIWGJDZTNMMVZ6WG5qMC05Vkp1Tl83NVNF?oc=5",
+        "published_date": "2026-12-08",
+        "literacy_tip": "사실인 두 사건을 '~탓에'나 '~때문에'로 묶어 놓았을 때는 실제 인과관계가 입증되었는지 반드시 따져보세요.",
+        "bias_feedback_on_wrong": "개별 사실들이 모두 진짜라는 점에 안심해 두 사건을 억지로 엮은 인과관계 비약을 놓쳤습니다."
+      }
+    }
+  ],
+  "source_dataset": "data/2026-12-09-raw-issues.json",
+  "generated_at": "2026-12-09T15:07:27+09:00"
+}
