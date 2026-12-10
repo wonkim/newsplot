@@ -1,0 +1,376 @@
+{
+  "edition_id": "2026-12-10",
+  "title": "NewsPlot 데일리 에디션 #2026-12-10",
+  "real_count": 3,
+  "fake_count": 2,
+  "clue_budget_per_round": 2,
+  "rounds": [
+    {
+      "round_number": 1,
+      "round_id": "2026-12-10-R1",
+      "category_tag": "AI/바이오",
+      "difficulty": 2,
+      "classroom_safe": true,
+      "verdict": "REAL",
+      "manipulation_code": "R0",
+      "article_card": {
+        "display_date": "2026-12-10",
+        "headline": "Meta, 뇌 측정 장치 5종 통합 '유니버설 브레인 모델' 공개",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "메타가 EEG, MEG, 두개내 EEG, fMRI, fNIRS 등 뇌 측정 장치 5종을 하나의 공통 인코더로 처리하는 뇌 신호 파운데이션 모델을 공개했습니다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "이 모델은 11만 3천 시간 분량의 기록으로 가려진 뇌 신호를 복원하고 텍스트, 음성, 이미지, 영상 자극을 예측하도록 사전학습됐습니다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "74개 과제와 60개 모델을 비교하는 벤치마크 'NeuralBench'에서 장치별 평가 모두 1위를 기록하며 연산량 증가에 따른 성능 향상을 입증했습니다."
+          }
+        ],
+        "watermark_required": false
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "개발사 공식 연구 발표와 국내 기술 커뮤니티 요약이 동일한 실험 구조를 가리킵니다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "clean",
+          "finding": "다수의 AI 연구 요약 채널에서 동일 벤치마크 명칭과 모델 구성이 일치하게 확인됩니다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "clean",
+          "finding": "제시된 측정 장치 종류, 학습 시간, 비교 과제 수와 모델 수가 원문 기록과 부합합니다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "과장된 감정어 없이 기술 사양과 벤치마크 결과를 건조하게 전달하는 문체입니다."
+        }
+      },
+      "pinpoint": null,
+      "diff_spans": [],
+      "fact_brief": {
+        "headline": "Meta의 Universal Brain Model: 뇌 측정 장치 5종을 하나의 인코더로 처리, 11만 3천 시간 사전학습 (GeekNews)",
+        "summary_bullets": [
+          "메타가 뇌 측정 장치 5종(EEG, MEG, 두개내 EEG, fMRI, fNIRS)을 하나의 공통 인코더로 처리하는 뇌 신호 파운데이션 모델을 공개했다.",
+          "11만 3천 시간의 기록을 바탕으로 가려진 뇌 신호를 복원하고 텍스트·음성·이미지·영상 자극을 예측하도록 사전학습됐다.",
+          "74개 과제와 60개 모델을 비교하는 NeuralBench에서 장치별 평가 모두 1위를 기록했다."
+        ],
+        "source_name": "GeekNews",
+        "source_url": "https://news.hada.io/topic?id=38725&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+        "published_date": "2026-12-10",
+        "literacy_tip": "연구 성과 기사에서는 벤치마크 이름과 비교 대상 규모가 구체적으로 제시되는지 확인하세요.",
+        "bias_feedback_on_wrong": "생소한 첨단 기술 용어가 많다는 이유만으로 과장된 가짜 뉴스라고 단정하는 회의 편향이 작동했을 수 있습니다."
+      }
+    },
+    {
+      "round_number": 2,
+      "round_id": "2026-12-10-R2",
+      "category_tag": "테크/환경",
+      "difficulty": 2,
+      "classroom_safe": true,
+      "verdict": "FAKE",
+      "manipulation_code": "M1",
+      "article_card": {
+        "display_date": "2026-12-10",
+        "headline": "OpenAI, ChatGPT 질의당 전력·물 소비량 추산 공개",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "OpenAI가 2026년 7월 ChatGPT와 Codex의 실제 요청 및 데이터센터 기록을 분석해 질의당 전력과 물 소비량, 배출량을 추산했습니다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "분석 결과 질의당 전력 소비는 중앙값 0.33Wh, 평균 290Wh로 나타나, 일부 복잡한 작업이 평균을 크게 끌어올린 것으로 조사됐습니다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "데이터센터의 직접 물 소비와 발전 과정의 간접 물 소비를 함께 측정한 결과, 질의당 물 소비는 중앙값 0.002mL, 평균 0.97mL로 집계됐습니다."
+          }
+        ],
+        "watermark_required": true
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "OpenAI의 공식 데이터센터 분석 보고서를 인용한 기술 요약에서 출발한 기사입니다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "caution",
+          "finding": "일부 복잡한 작업이 평균을 높였다는 설명은 맞지만, 평균 전력 수치가 다른 보도보다 자릿수 차이를 보입니다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "alert",
+          "finding": "중앙값과 평균 전력 소비량 사이의 격차가 원문 데이터보다 과도하게 부풀려져 있습니다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "통계 수치를 나열하는 전형적인 요약문 형식을 유지하고 있습니다."
+        }
+      },
+      "pinpoint": {
+        "target_segment_id": "seg_2",
+        "expected_code": "M1"
+      },
+      "diff_spans": [
+        {
+          "segment_id": "seg_2",
+          "fake_text": "평균 290Wh로 나타나",
+          "real_text": "평균 2.9Wh로 나타남",
+          "reason": "질의당 평균 전력 소비량을 실제보다 100배 부풀려 수치를 왜곡함"
+        }
+      ],
+      "fact_brief": {
+        "headline": "AI는 물과 전기를 얼마나 사용할까? (GeekNews)",
+        "summary_bullets": [
+          "OpenAI가 2026년 7월 ChatGPT와 Codex의 실제 요청 및 데이터센터 기록을 분석해 질의당 전력과 물 소비량을 추산했다.",
+          "질의당 전력 소비는 중앙값 0.33Wh, 평균 2.9Wh로 나타났으며 일부 길고 복잡한 작업이 평균을 끌어올렸다.",
+          "데이터센터 직접 소비와 발전 간접 소비를 합산한 질의당 물 소비는 중앙값 0.002mL, 평균 0.97mL였다."
+        ],
+        "source_name": "GeekNews",
+        "source_url": "https://news.hada.io/topic?id=38712&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+        "published_date": "2026-12-10",
+        "literacy_tip": "중앙값과 평균이 함께 제시될 때는 소수점 위치나 자릿수가 상식적인 범위인지 반드시 대조해 보세요.",
+        "bias_feedback_on_wrong": "전문적인 통계 용어와 소수점 수치가 섞여 있으면 숫자 자체를 검증 없이 신뢰하는 권위 편향에 빠지기 쉽습니다."
+      }
+    },
+    {
+      "round_number": 3,
+      "round_id": "2026-12-10-R3",
+      "category_tag": "교육/사회",
+      "difficulty": 1,
+      "classroom_safe": true,
+      "verdict": "REAL",
+      "manipulation_code": "R0",
+      "article_card": {
+        "display_date": "2026-12-10",
+        "headline": "2027 수능 영어 1등급 9.76%…정시 변수는 수학",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "2027학년도 대학수학능력시험에서 영어 영역 1등급 비율이 9.76%를 기록해 이른바 '불영어' 논란을 피했습니다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "올해 수능 만점자는 재학생과 졸업생 각각 2명씩 총 4명으로 집계됐으며, 부정행위자 475명은 채점에서 제외됐습니다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "영어의 변별력이 낮아지면서 입시 전문가들은 국어와 수학 고득점 여부가 이번 정시 당락을 가를 핵심 변수가 될 것으로 내다봤습니다."
+          }
+        ],
+        "watermark_required": false
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "국내 주요 통신사와 종합 일간지가 동시에 보도한 공식 채점 결과 기반 기사입니다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "clean",
+          "finding": "복수의 언론사에서 영어 1등급 비율과 만점자 수, 부정행위자 규모가 동일하게 보도됐습니다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "clean",
+          "finding": "수능 채점 발표 시점과 세부 통계 수치가 공식 집계 기록과 일치합니다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "통계 발표와 입시 전망을 정리한 일반적인 스트레이트 기사 문체입니다."
+        }
+      },
+      "pinpoint": null,
+      "diff_spans": [],
+      "fact_brief": {
+        "headline": "2027 수능 영어 1등급 9.76% '불영어' 피했다…정시 변수는 수학 (뉴스1)",
+        "summary_bullets": [
+          "2027학년도 수능에서 영어 1등급 비율이 9.76%를 기록해 변별력이 낮아졌다.",
+          "올해 수능 만점자는 재학생 2명, 졸업생 2명 등 총 4명이며 부정행위 475명은 채점에서 제외됐다.",
+          "영어 변별력이 약화됨에 따라 국어와 수학 성적이 정시 지원의 핵심 변수로 떠올랐다."
+        ],
+        "source_name": "뉴스1",
+        "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBLZ0tlZW9FQzBhdTFjX3dSMUFxQTBVR1ljMU1Pc0U2TUdnaVRRcHA3R1Awa1Z4bE1SU2VPeVRZbm4yTHAwMURkdWJ0ZERJQXpXUE41ekNkYno0Zw?oc=5",
+        "published_date": "2026-12-10",
+        "literacy_tip": "국가 시험 통계처럼 공식 발표가 있는 사안은 여러 언론사의 동일 수치를 교차 확인하면 빠르게 진위를 가릴 수 있습니다.",
+        "bias_feedback_on_wrong": "'불영어'나 '부정행위' 같은 자극적 키워드 때문에 기사 전체가 과장됐다고 오해하는 가용성 편향이 작용했을 수 있습니다."
+      }
+    },
+    {
+      "round_number": 4,
+      "round_id": "2026-12-10-R4",
+      "category_tag": "테크/보안",
+      "difficulty": 3,
+      "classroom_safe": true,
+      "verdict": "FAKE",
+      "manipulation_code": "M4",
+      "article_card": {
+        "display_date": "2026-12-10",
+        "headline": "Backblaze, 사용자 파일 이름 LinkedIn 전송 추적 도구 발견",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "Backblaze B2의 파일 탐색 화면에서 파일 이름과 경로, 업로드 시점 관련 메타데이터를 LinkedIn으로 보내는 추적 도구가 발견됐습니다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "보안 연구자의 분석에 따르면 파일 이름을 클릭할 때 데이터가 전송됐으며, Base64 디코딩과 gzip 압축 해제를 거치면 파일 정보가 담긴 JSON을 확인할 수 있었습니다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "Backblaze는 로그인 후 이용하는 웹사이트 영역에서 해당 도구를 제거했으며, 이는 외부 해커의 조직적 침투로 인한 정보 유출이었다고 밝혔습니다."
+          }
+        ],
+        "watermark_required": true
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "보안 연구자의 발견과 Backblaze의 후속 조치를 다룬 IT 보안 소식이 원천입니다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "caution",
+          "finding": "추적 도구 제거 사실은 확인되지만, 사건의 원인에 대한 회사 측 해명 방향이 원문과 다릅니다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "clean",
+          "finding": "데이터 전송 방식과 디코딩 절차 등 기술적 세부 사항은 원문 기록과 일치합니다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "alert",
+          "finding": "마지막 문장에서 사건의 성격을 단정적으로 극대화하는 인과 비약 표현이 감지됩니다."
+        }
+      },
+      "pinpoint": {
+        "target_segment_id": "seg_3",
+        "expected_code": "M4"
+      },
+      "diff_spans": [
+        {
+          "segment_id": "seg_3",
+          "fake_text": "외부 해커의 조직적 침투로 인한 정보 유출이었다고 밝혔습니다",
+          "real_text": "의도적인 행위나 해킹은 아니었음",
+          "reason": "비의도적 추적 도구 문제를 외부 해커의 조직적 침투로 인과관계를 비약해 왜곡함"
+        }
+      ],
+      "fact_brief": {
+        "headline": "Backblaze 고객, 사용자 파일 이름을 LinkedIn으로 전송하는 추적 픽셀 발견 (GeekNews)",
+        "summary_bullets": [
+          "Backblaze B2 파일 탐색 화면에서 파일 이름·경로·업로드 시점 메타데이터를 LinkedIn으로 전송하는 추적 도구가 발견됐다.",
+          "파일 이름 클릭 시 데이터가 전송됐으며 Base64 디코딩과 gzip 압축 해제를 통해 파일 정보 JSON을 확인할 수 있었다.",
+          "Backblaze는 로그인 후 이용 영역에서 해당 도구를 제거했고, 의도적인 행위나 해킹은 아니었다고 설명했다."
+        ],
+        "source_name": "GeekNews",
+        "source_url": "https://news.hada.io/topic?id=38713&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+        "published_date": "2026-12-10",
+        "literacy_tip": "보안 사고 기사에서는 기술적 현상과 별개로 기업이 밝힌 원인 규명 문구가 과장되지 않았는지 확인해야 합니다.",
+        "bias_feedback_on_wrong": "데이터 유출이라는 민감한 주제를 접하면 자동으로 악의적 해킹일 것이라 연결 짓는 확증 편향이 작동할 수 있습니다."
+      }
+    },
+    {
+      "round_number": 5,
+      "round_id": "2026-12-10-R5",
+      "category_tag": "과학/우주",
+      "difficulty": 2,
+      "classroom_safe": true,
+      "verdict": "REAL",
+      "manipulation_code": "R0",
+      "article_card": {
+        "display_date": "2026-12-10",
+        "headline": "로먼 우주망원경, 허블보다 100배 넓은 첫 관측 이미지 공개",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "미국 항공우주국(NASA)의 차세대 로먼 우주망원경이 7500광년 너머의 별들을 포착한 첫 관측 이미지를 공개했습니다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "로먼 망원경은 기존 허블 우주망원경보다 시야각이 100배 넓어 별의 탄생과 소멸이 어우러진 파노라마를 한 화면에 담아냈습니다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "이번 첫 공개 사진에는 수억 개에 달하는 별의 모습이 담겨 향후 우주 관측 연구에 큰 진전을 가져올 것으로 기대됩니다."
+          }
+        ],
+        "watermark_required": false
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "NASA의 신형 우주망원경 첫 관측 공개를 다룬 국내외 과학 매체 보도가 원천입니다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "clean",
+          "finding": "다수의 과학 전문 매체에서 허블 대비 100배 시야각과 첫 관측 이미지 공개 사실이 일치합니다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "clean",
+          "finding": "망원경 명칭, 관측 거리, 시야각 배율 등 핵심 수치가 원문 보도와 부합합니다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "우주 관측 성과를 소개하는 일반적인 과학 뉴스 문체입니다."
+        }
+      },
+      "pinpoint": null,
+      "diff_spans": [],
+      "fact_brief": {
+        "headline": "[우주의 속삭임(214)] 로먼 망원경, 7500광년 너머 별 200만개 포착⋯탄생과 소멸의 파노라마 (포커스온경제)",
+        "summary_bullets": [
+          "NASA의 차세대 로먼 우주망원경이 7500광년 너머의 별들을 포착한 첫 관측 이미지를 공개했다.",
+          "로먼 망원경은 허블 우주망원경보다 100배 넓은 시야각을 갖추고 있다.",
+          "한 장의 관측 사진에 수많은 별이 담기며 향후 우주 연구의 새로운 지평을 열 것으로 기대된다."
+        ],
+        "source_name": "포커스온경제",
+        "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5naUxNNTliSkVhNmZrRTVSOG1ta1RkTUpiaGc2eGxjanotak9MMHBER0g4WHVBQnUxMmhZcHJEVC1YLXM0a1BlU3ZpUU9KQkNzajMzalltdlFaQ1ZzWno0?oc=5",
+        "published_date": "2026-12-10",
+        "literacy_tip": "과학 성과 기사에서 '100배' 같은 큰 배수가 나올 때는 비교 기준(허블 시야각)이 명확히 제시됐는지 확인하세요.",
+        "bias_feedback_on_wrong": "비현실적으로 느껴지는 우주적 규모 때문에 실제 과학 성과까지 과장된 허위 정보로 오인하는 경향이 나타날 수 있습니다."
+      }
+    }
+  ],
+  "source_dataset": "data/2026-12-10-raw-issues.json",
+  "generated_at": "2026-12-10T17:53:19+09:00"
+}
