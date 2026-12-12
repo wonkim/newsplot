@@ -1,0 +1,376 @@
+{
+  "edition_id": "2026-12-12",
+  "title": "NewsPlot 데일리 에디션 #2026-12-12",
+  "real_count": 3,
+  "fake_count": 2,
+  "clue_budget_per_round": 2,
+  "rounds": [
+    {
+      "round_number": 1,
+      "round_id": "2026-12-12-R1",
+      "category_tag": "테크/AI",
+      "difficulty": 2,
+      "classroom_safe": true,
+      "verdict": "FAKE",
+      "manipulation_code": "M1",
+      "article_card": {
+        "display_date": "2026-12-12",
+        "headline": "GPT-6.3 Astra, AA 평가 2위…비용은 경쟁 모델의 2배",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "GPT-6.3 Astra가 최대 추론 노력 설정에서 Artificial Analysis Intelligence Index 64점으로 2위를 기록했다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "점수는 Claude Fable 5.2보다 1점 낮았으며, 최대 추론 설정 기준 과제당 비용은 61.3달러로 Fable 5.2의 두 배를 넘었다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "한편 Astra의 출력 토큰 사용량은 Fable 5.2의 약 6분의 1 수준으로 집계됐다."
+          }
+        ],
+        "watermark_required": true
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "원문은 인공지능 벤치마크 기관의 최신 평가 결과를 인용한 기술 커뮤니티 요약본이다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "caution",
+          "finding": "다른 기술 매체들은 Astra의 강점으로 비용 효율성과 적은 토큰 사용량을 꼽고 있다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "alert",
+          "finding": "토큰 사용량이 6분의 1 수준인데 과제당 비용이 두 배를 넘는다는 서술은 단가 구조와 모순된다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "벤치마크 수치를 나열하는 전형적인 테크 리포트 문체다."
+        }
+      },
+      "pinpoint": {
+        "target_segment_id": "seg_2",
+        "expected_code": "M1"
+      },
+      "diff_spans": [
+        {
+          "segment_id": "seg_2",
+          "fake_text": "과제당 비용은 61.3달러로 Fable 5.2의 두 배를 넘었다",
+          "real_text": "과제당 비용은 Astra 6.13달러, Fable 5.2 26.54달러였으며",
+          "reason": "소수점 위치를 옮겨 실제 비용의 10배로 부풀리고 비용 우위 맥락을 정반대로 왜곡했다."
+        }
+      ],
+      "fact_brief": {
+        "headline": "GPT-6.3 Astra, AA 평가에서 Claude Fable 5.2보다 1점 낮고 과제당 비용은 약 4분의 1 (GeekNews)",
+        "summary_bullets": [
+          "GPT-6.3 Astra는 AA Intelligence Index 최대 추론 설정에서 64점으로 2위를 기록했다.",
+          "Claude Fable 5.2보다 1점 낮고 GPT-6.2 Astra보다는 2점 높은 점수다.",
+          "과제당 비용은 Astra 6.13달러, Fable 5.2 26.54달러로 Astra가 약 4분의 1 수준이다."
+        ],
+        "source_name": "GeekNews",
+        "source_url": "https://news.hada.io/topic?id=38840&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+        "published_date": "2026-12-12",
+        "literacy_tip": "수치 기사를 볼 때는 앞뒤 문장의 지표(토큰 사용량 등)와 비용 수치가 논리적으로 맞물리는지 확인하세요.",
+        "bias_feedback_on_wrong": "소수점 하나만 바뀌어도 정반대의 결론이 도출되므로, 익숙한 벤치마크 이름에 안심해 수치 검산을 건너뛰는 경향을 주의해야 합니다."
+      }
+    },
+    {
+      "round_number": 2,
+      "round_id": "2026-12-12-R2",
+      "category_tag": "과학/데이터",
+      "difficulty": 2,
+      "classroom_safe": true,
+      "verdict": "REAL",
+      "manipulation_code": "R0",
+      "article_card": {
+        "display_date": "2026-12-12",
+        "headline": "과학 논문 속 '가짜 실측값' 난수 생성 탐지 프로젝트",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "과학 논문의 표와 보충 데이터, PDF 벡터 그래픽을 난수 생성기(RNG) 출력과 대조해 조작 의심 데이터를 찾는 대규모 검사가 진행됐다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "Blacklight는 의심 논문 500편을 우선 공개했고, 별도로 Metascience Observatory 측은 Europe PMC 논문 약 800만 편을 검사해 419편을 선별했다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "탐지는 여러 생성기와 시드로 만든 수열을 논문 데이터와 비교하는 방식으로 이뤄졌다."
+          }
+        ],
+        "watermark_required": false
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "과학계 데이터 무결성 검증 프로젝트를 다룬 기술 커뮤니티 원문과 일치한다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "clean",
+          "finding": "Blacklight와 Metascience Observatory의 대규모 논문 스크리닝 결과가 복수 채널에서 확인된다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "clean",
+          "finding": "800만 편 검사 및 419편 선별 등 제시된 규모와 수치가 원문 기록과 부합한다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "탐지 방법론과 기관별 수치를 객관적으로 전달하는 건조한 요약문이다."
+        }
+      },
+      "pinpoint": null,
+      "diff_spans": [],
+      "fact_brief": {
+        "headline": "과학 논문에서 보고되지 않은 난수 생성 탐지하기 (GeekNews)",
+        "summary_bullets": [
+          "논문의 표와 보충 데이터 등을 난수 생성기 출력과 대조해 실측값처럼 위장한 데이터를 찾는 검사가 진행됐다.",
+          "Blacklight는 의심 논문 500편을 공개했고, Metascience Observatory는 약 800만 편 중 419편을 선별했다.",
+          "여러 난수 생성기와 시드로 만든 수열을 실제 논문 데이터와 비교하는 방식이 사용됐다."
+        ],
+        "source_name": "GeekNews",
+        "source_url": "https://news.hada.io/topic?id=38843&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+        "published_date": "2026-12-12",
+        "literacy_tip": "대규모 데이터를 다룬 연구라도 원천 데이터의 생성 방식과 검증 절차가 공개되어 있는지 살피는 습관이 중요합니다.",
+        "bias_feedback_on_wrong": "'수백만 편 중 수백 편을 적발했다'는 극적인 대비 때문에 과장된 가짜 뉴스로 오인하기 쉽습니다."
+      }
+    },
+    {
+      "round_number": 3,
+      "round_id": "2026-12-12-R3",
+      "category_tag": "국제/정치",
+      "difficulty": 3,
+      "classroom_safe": true,
+      "verdict": "FAKE",
+      "manipulation_code": "M2",
+      "article_card": {
+        "display_date": "2026-12-12",
+        "headline": "일본, 올해부터 1년간 방위비 66.3조엔 투입 확정",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "일본 정부가 올해부터 당장 1년간 방위비로 66.3조 엔을 투입하기로 확정했다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "이는 역대 최대 규모로, 부족한 재원을 충당하기 위해 법인세 증세 방안도 함께 검토하고 있다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "일본의 급격한 방위비 증액 움직임에 따라 주변국과의 국방비 격차도 한층 커질 전망이다."
+          }
+        ],
+        "watermark_required": true
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "일본 방위비 증액과 법인세 증세 검토를 다룬 주요 통신사 보도를 기반으로 작성됐다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "alert",
+          "finding": "타 언론사들은 해당 금액을 단년도가 아닌 중장기 다년간의 총합 예산으로 보도하고 있다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "alert",
+          "finding": "시행 시점과 예산 집행 기간이 실제 정부 계획보다 훨씬 짧고 임박한 것으로 축소돼 있다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "caution",
+          "finding": "'당장', '확정' 등 긴박감을 조성하는 단정적 표현이 원문과 달리 삽입됐다."
+        }
+      },
+      "pinpoint": {
+        "target_segment_id": "seg_1",
+        "expected_code": "M2"
+      },
+      "diff_spans": [
+        {
+          "segment_id": "seg_1",
+          "fake_text": "올해부터 당장 1년간 방위비로 66.3조 엔을 투입하기로 확정했다",
+          "real_text": "2027년부터 5년간 방위비 66.3조엔…법인세 증세 검토",
+          "reason": "2027년부터 5년간의 중기 계획을 '올해부터 1년간'으로 시공간 맥락을 절단·왜곡했다."
+        }
+      ],
+      "fact_brief": {
+        "headline": "日, 2027년부터 5년간 방위비 66.3조엔…법인세 증세 검토(종합) (연합뉴스)",
+        "summary_bullets": [
+          "일본 정부가 2027년부터 5년간 방위비로 66.3조 엔을 투입하는 방안을 추진한다.",
+          "재원 마련을 위해 법인세 증세 등 세제 개편 방안이 함께 검토되고 있다.",
+          "2031년도까지 안보 관련 예산을 GDP 대비 3% 수준으로 끌어올리는 목표가 포함됐다."
+        ],
+        "source_name": "연합뉴스",
+        "source_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5Ec2VrRGJoRUxzcFVHdUl5QklDeGFxdkFSbm1XZHY2ZXg2RFU5YVNfWEJodDZPQ0I3MGx3M1EwV0VSOE9OLW1CUDF6a2g1dU9CZ1kyYWZQdV9oeWs?oc=5",
+        "published_date": "2026-12-12",
+        "literacy_tip": "대규모 국가 예산 보도에서는 '총액'뿐 아니라 '집행 기간(단년도 vs 다년간)'과 '시행 시점'을 반드시 함께 확인하세요.",
+        "bias_feedback_on_wrong": "안보 관련 거대 숫자에 압도되어 예산이 몇 년에 걸쳐 집행되는지 따져보지 않는 경향이 있습니다."
+      }
+    },
+    {
+      "round_number": 4,
+      "round_id": "2026-12-12-R4",
+      "category_tag": "테크/인터넷",
+      "difficulty": 1,
+      "classroom_safe": true,
+      "verdict": "REAL",
+      "manipulation_code": "R0",
+      "article_card": {
+        "display_date": "2026-12-12",
+        "headline": "연간 약 1달러에 쓰는 숫자 전용 '.xyz' 도메인",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "1.111B Class는 숫자로만 구성된 6~9자리 .xyz 도메인으로, 등록과 갱신 비용이 저렴한 선택지다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "대상 범위는 000000.xyz부터 999999999.xyz까지이며 6자리부터 9자리 숫자 도메인을 모두 포함한다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "레지스트리는 갱신을 포함해 연간 약 1달러의 가격을 유지하기로 했으나, 이 약속이 계속 지켜질지는 불확실하다."
+          }
+        ],
+        "watermark_required": false
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "홈랩 및 도메인 관리 팁을 공유하는 기술 커뮤니티의 실제 소개글이다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "clean",
+          "finding": ".xyz 레지스트리의 1.111B Class 정책은 실제로 운영 중인 도메인 등급이다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "clean",
+          "finding": "6~9자리 숫자 범위와 연간 약 1달러라는 가격 조건이 원문과 정확히 일치한다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "가격 유지의 불확실성까지 함께 짚어주는 균형 잡힌 정보성 문체다."
+        }
+      },
+      "pinpoint": null,
+      "diff_spans": [],
+      "fact_brief": {
+        "headline": "1.111B Class .xyz 도메인, 연간 약 1달러의 숫자 전용 도메인 (GeekNews)",
+        "summary_bullets": [
+          "1.111B Class는 000000.xyz부터 999999999.xyz까지 6~9자리 숫자로만 구성된 도메인이다.",
+          "등록과 갱신 비용이 연간 약 1달러 수준으로 저렴해 홈랩 서비스용 등으로 활용된다.",
+          "다만 레지스트리의 저렴한 가격 유지 약속이 향후 계속 지켜질지는 불확실하다."
+        ],
+        "source_name": "GeekNews",
+        "source_url": "https://news.hada.io/topic?id=38836&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+        "published_date": "2026-12-12",
+        "literacy_tip": "파격적인 가격 정책을 다룬 기사라도 '향후 변동 가능성' 같은 단서 조항이 함께 서술돼 있다면 사실일 가능성이 높습니다.",
+        "bias_feedback_on_wrong": "연간 1달러라는 지나치게 저렴한 가격 때문에 스팸성 허위 정보로 단정 짓기 쉽습니다."
+      }
+    },
+    {
+      "round_number": 5,
+      "round_id": "2026-12-12-R5",
+      "category_tag": "국제/경제",
+      "difficulty": 1,
+      "classroom_safe": true,
+      "verdict": "REAL",
+      "manipulation_code": "R0",
+      "article_card": {
+        "display_date": "2026-12-12",
+        "headline": "중국, 미중 정상회담 앞두고 미국산 수수 구매 재개",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "중국이 미중 정상회담을 앞두고 미국산 수수 구매를 재개했다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "중국은 미국산 수수 35만 톤을 사들였으며, 이는 11개월 만에 최대 규모로 파악됐다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "시장은 이번 구매 재개를 G20 미중 정상회담을 앞둔 중국 측의 유화 제스처로 해석하고 있다."
+          }
+        ],
+        "watermark_required": false
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "국내 주요 방송사 및 경제지가 일제히 보도한 외교·통상 뉴스다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "clean",
+          "finding": "연합뉴스TV, 머니투데이, 매일경제 등이 동일한 구매 물량과 배경을 보도했다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "clean",
+          "finding": "35만 톤 구매 및 11개월 만의 최대 규모라는 수치가 복수 기사와 일치한다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "사실관계와 시장의 해석을 구분해 전달하는 전형적인 스트레이트 기사 문체다."
+        }
+      },
+      "pinpoint": null,
+      "diff_spans": [],
+      "fact_brief": {
+        "headline": "中, 미중 정상회담 앞두고 미국산 수수 구매 재개 (연합뉴스TV)",
+        "summary_bullets": [
+          "중국이 미중 정상회담을 앞두고 미국산 수수 35만 톤을 사들이며 구매를 재개했다.",
+          "이번 구매 물량은 11개월 만에 최대 규모로 기록됐다.",
+          "G20 미중 정상회담을 앞둔 유화 제스처로 해석되는 가운데 무역휴전 연장 여부도 주목받고 있다."
+        ],
+        "source_name": "연합뉴스TV",
+        "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9LSjI1XzhNcFBBWWN1cGYyU3dzUy1GOEtvYlkzUEhmMzh4NENZUDZRS0Mzb1Z6VWx6S2xfWG92c0ZrNmtMZTRkTGw0WnN2OFJDcVY0cXgyblRjVElUUmhLNTluODMwU1U?oc=5",
+        "published_date": "2026-12-12",
+        "literacy_tip": "외교·통상 이슈는 단일 품목의 거래 사실과 그에 대한 정치적 해석을 분리해서 읽는 것이 좋습니다.",
+        "bias_feedback_on_wrong": "미중 갈등이 첨예하다는 선입견 때문에 유화적 거래 소식을 의심하기 쉽습니다."
+      }
+    }
+  ],
+  "source_dataset": "data/2026-12-12-raw-issues.json",
+  "generated_at": "2026-12-12T19:34:47+09:00"
+}
