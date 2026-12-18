@@ -1,0 +1,376 @@
+{
+  "edition_id": "2026-12-19",
+  "title": "NewsPlot 데일리 에디션 #2026-12-19",
+  "real_count": 3,
+  "fake_count": 2,
+  "clue_budget_per_round": 2,
+  "rounds": [
+    {
+      "round_number": 1,
+      "round_id": "2026-12-19-R1",
+      "category_tag": "테크/AI",
+      "difficulty": 2,
+      "classroom_safe": true,
+      "verdict": "FAKE",
+      "manipulation_code": "M1",
+      "article_card": {
+        "display_date": "2026-12-19",
+        "headline": "수학 난제 100개 중 90개, AI가 이미 해결했다",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "2026년 1월 기준 가장 많이 연구된 수학 난제 100개의 해결 현황과 AI 기여도를 추적하는 서비스가 공개됐다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "집계 결과 난제 100개 중 90개에 AI가 직접 관여해 증명이 완료됐으며, 리만 가설과 나비에-스토크스 방정식 등도 해결 목록에 올랐다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "순위는 zbMATH 데이터베이스에서 1996~2025년 논문의 제목이나 초록에 각 문제가 등장한 횟수를 집계해 산출했다."
+          }
+        ],
+        "watermark_required": true
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "zbMATH 데이터베이스 기반의 수학 난제 추적 프로젝트 소개 글에서 유래한 정보다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "caution",
+          "finding": "AI가 수학 난제 연구에 기여한 사례는 다수 보고됐으나, 전체 난제의 대부분이 해결됐다는 학계 합의는 없다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "alert",
+          "finding": "증명 공개일이 기록된 난제 수와 AI 관여 건수가 원문 통계보다 두 배 이상 과장되어 있다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "caution",
+          "finding": "단정적인 수치 표현을 사용해 AI의 성과를 실제보다 극적으로 부각하는 경향이 보인다."
+        }
+      },
+      "pinpoint": {
+        "target_segment_id": "seg_2",
+        "expected_code": "M1"
+      },
+      "diff_spans": [
+        {
+          "segment_id": "seg_2",
+          "fake_text": "100개 중 90개에 AI가 직접 관여해 증명이 완료됐으며",
+          "real_text": "100개 중 41개에 증명 공개일이 기록됐으며, 이 중 40개에 AI가 관여함",
+          "reason": "증명 공개일이 기록된 41개 중 40개라는 수치를 100개 중 90개로 과장해 AI 기여도를 왜곡함"
+        }
+      ],
+      "fact_brief": {
+        "headline": "Mathocalypse Tracker - 수학 난제 100개의 해결 현황과 AI 기여도를 추적하는 서비스 (GeekNews)",
+        "summary_bullets": [
+          "2026년 1월 기준 가장 많이 연구된 수학 난제 100개 중 41개에 증명 공개일이 기록됐고, 이 중 40개에 AI가 관여했다.",
+          "리만 가설, 지수 시간 가설, abc 추측, 나비에-스토크스 방정식의 정칙성 등이 목록에 올랐으나 P 대 NP 문제는 미해결 상태다.",
+          "순위는 zbMATH 데이터베이스에서 1996~2025년 논문 제목과 초록의 등장 횟수에 최근 논문 가중치를 더해 집계했다."
+        ],
+        "source_name": "GeekNews",
+        "source_url": "https://news.hada.io/topic?id=39261&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+        "published_date": "2026-12-18",
+        "literacy_tip": "통계 수치가 인용될 때는 전체 모수와 부분 집합의 비율이 정확히 연결되는지 원문 수치를 확인하세요.",
+        "bias_feedback_on_wrong": "AI의 급격한 발전에 대한 기대감 때문에 비현실적으로 높은 해결 비율을 의심 없이 받아들였을 수 있습니다."
+      }
+    },
+    {
+      "round_number": 2,
+      "round_id": "2026-12-19-R2",
+      "category_tag": "테크/보안",
+      "difficulty": 2,
+      "classroom_safe": true,
+      "verdict": "REAL",
+      "manipulation_code": "R0",
+      "article_card": {
+        "display_date": "2026-12-19",
+        "headline": "딥마인드, 시그널 보안 기계어 수준 정형 검증",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "구글 딥마인드의 알파프루프 코드가 시그널 프로토콜 참조 구현체인 libsignal의 기계어 보안성을 증명했다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "검증 범위에는 순방향 비밀성과 침해 후 보안, 메시지의 기밀성과 진위성이 포함되며 미래 양자 공격자 보호도 입증됐다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "사람이 명세를 검토하고 승인한 뒤 자율 AI 에이전트들이 작성한 약 400만 줄의 코드로 검증이 이뤄졌다."
+          }
+        ],
+        "watermark_required": false
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "보안 및 AI 기술 커뮤니티에서 공유된 공식 기술 발표 요약과 계보가 일치한다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "clean",
+          "finding": "구글 딥마인드의 정형 검증 도구와 시그널 프로토콜의 보안 속성(순방향 비밀성 등)이 정확히 부합한다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "clean",
+          "finding": "자율 AI 에이전트가 작성한 코드 규모와 검증 범위 등 핵심 수치가 원문 기록과 어긋나지 않는다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "기술적 사실관계를 건조하게 전달하는 요약문 형태로 과장된 수사가 발견되지 않는다."
+        }
+      },
+      "pinpoint": null,
+      "diff_spans": [],
+      "fact_brief": {
+        "headline": "Signal의 보안을 기계어 수준에서 정형 검증하기 (GeekNews)",
+        "summary_bullets": [
+          "구글 딥마인드의 AlphaProof Code가 수정 없이 컴파일한 libsignal 기계어의 주요 정확성과 보안 요구사항을 증명했다.",
+          "순방향 비밀성, 침해 후 보안, 메시지 기밀성과 진위성뿐 아니라 미래 양자 공격자로부터의 대화 보호도 검증됐다.",
+          "사람이 명세를 검토·승인한 뒤 자율 AI 에이전트들이 약 400만 줄의 검증 코드를 작성했다."
+        ],
+        "source_name": "GeekNews",
+        "source_url": "https://news.hada.io/topic?id=39262&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+        "published_date": "2026-12-18",
+        "literacy_tip": "400만 줄 같은 대규모 수치라도 기술적 맥락(AI 에이전트 활용)과 함께 제시되면 실제 사실일 수 있으므로 출처를 확인하세요.",
+        "bias_feedback_on_wrong": "생소한 전문 용어와 큰 숫자가 결합되면 사실이라도 과장된 가짜 뉴스로 오인하기 쉽습니다."
+      }
+    },
+    {
+      "round_number": 3,
+      "round_id": "2026-12-19-R3",
+      "category_tag": "테크/오픈소스",
+      "difficulty": 1,
+      "classroom_safe": true,
+      "verdict": "REAL",
+      "manipulation_code": "R0",
+      "article_card": {
+        "display_date": "2026-12-19",
+        "headline": "AI 버그 보고 폭증에 libjpeg-turbo 개발 동결",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "AI로 버그 보고가 최소 10배 늘어나면서 유지보수 비용을 감당하기 어려워진 libjpeg-turbo가 신규 기능 개발을 동결했다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "최소 2028년까지 개발이 멈추며, 버그 검증 인력 부족으로 유지보수 담당자가 최근 6개월간 300시간의 무급 노동을 부담했다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "기업들이 업스트림 개발 의뢰 대신 자체 AI 생성 포크를 유지하는 쪽으로 돌아서면서 유료 개발 수입도 위협받고 있다."
+          }
+        ],
+        "watermark_required": false
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "오픈소스 유지보수 현장의 공식 입장문에서 비롯된 소식으로 출처가 명확하다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "clean",
+          "finding": "AI 자동화 도구로 인한 오픈소스 버그 리포트 폭증 현상은 업계 전반에서 공통적으로 보고되고 있다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "clean",
+          "finding": "동결 기한(2028년)과 무급 노동 시간(6개월간 300시간) 등 구체적 수치가 원문과 일치한다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "원인(버그 보고 증가)과 결과(기능 동결)가 논리적으로 연결된 사실 전달형 문체다."
+        }
+      },
+      "pinpoint": null,
+      "diff_spans": [],
+      "fact_brief": {
+        "headline": "JPEG 라이브러리 libjpeg-turbo의 미래 (GeekNews)",
+        "summary_bullets": [
+          "AI로 버그 보고가 최소 10배 늘어나 유지보수 비용을 감당할 수 없게 된 libjpeg-turbo가 최소 2028년까지 신규 기능 개발을 동결했다.",
+          "버그 발견과 보고는 빨라졌으나 검증 인력이 부족해 유지보수 담당자가 최근 6개월간 300시간의 무급 노동을 부담했다.",
+          "기업들이 자체 용도의 AI 생성 포크를 유지하면서 업스트림 유료 개발 수입도 위협받고 있다."
+        ],
+        "source_name": "GeekNews",
+        "source_url": "https://news.hada.io/topic?id=39259&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+        "published_date": "2026-12-18",
+        "literacy_tip": "극단적으로 보이는 결정(장기 개발 동결)도 구체적인 노동 시간과 산업 구조 변화가 뒷받침된다면 실제 사건일 가능성이 높습니다.",
+        "bias_feedback_on_wrong": "AI가 항상 개발 생산성을 높여줄 것이라는 고정관념 때문에 유지보수 부담 증가라는 역설적 사실을 의심했을 수 있습니다."
+      }
+    },
+    {
+      "round_number": 4,
+      "round_id": "2026-12-19-R4",
+      "category_tag": "해외/보안",
+      "difficulty": 3,
+      "classroom_safe": true,
+      "verdict": "FAKE",
+      "manipulation_code": "M2",
+      "article_card": {
+        "display_date": "2026-12-19",
+        "headline": "캐나다 C-22 법안, 초안 단계서 이미 감시 시행",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "캐나다의 C-22 법안은 정부가 서비스 제공업체에 수백만 명의 메타데이터를 최대 6개월간 보관하도록 명령할 수 있게 한다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "아직 의회 통과 전인 초안 상태임에도 이미 시행에 들어가 휴대전화와 기지국 간 신호 정보까지 수집 대상으로 삼고 있다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "캐나다 사이버보안센터는 솔트 타이푼 해킹 사례를 통해 외국 정부 지원 해커들이 통신사 고객 데이터를 노린다고 경고했다."
+          }
+        ],
+        "watermark_required": true
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "캐나다 사이버보안센터의 위협 평가와 C-22 법안 관련 보도에서 유래한 기사다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "caution",
+          "finding": "C-22 법안의 메타데이터 보관 조항과 해킹 위험 경고는 사실이나, 입법 절차 진행 상태에 대한 서술이 다르다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "alert",
+          "finding": "해당 법안은 국왕 재가를 받은 상태이며, 초안 단계에서 불법 시행 중이라는 시점 맥락이 원문과 충돌한다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "caution",
+          "finding": "절차적 정당성이 결여된 것처럼 보이게 만드는 자극적 맥락 전환이 감지된다."
+        }
+      },
+      "pinpoint": {
+        "target_segment_id": "seg_2",
+        "expected_code": "M2"
+      },
+      "diff_spans": [
+        {
+          "segment_id": "seg_2",
+          "fake_text": "아직 의회 통과 전인 초안 상태임에도 이미 시행에 들어가",
+          "real_text": "캐나다에서 국왕 재가를 받은 C-22 법안은",
+          "reason": "국왕 재가를 받아 통과된 법안의 입법 시점을 초안 상태의 무단 시행으로 맥락을 절단·왜곡함"
+        }
+      ],
+      "fact_brief": {
+        "headline": "캐나다 C-22 법안으로 축적될 데이터, 정부가 자체 위협 평가에서 경고한 바로 그 공격 표적 (GeekNews)",
+        "summary_bullets": [
+          "캐나다에서 국왕 재가를 받은 C-22 법안은 정부가 서비스 제공업체에 수백만 명의 메타데이터를 최대 6개월간 보관하도록 명령할 수 있게 한다.",
+          "보관 대상에는 휴대전화와 기지국 간 신호 정보도 포함될 수 있어 과거 행적을 추적하는 감시 도구가 될 수 있다는 우려가 나온다.",
+          "캐나다 사이버보안센터는 솔트 타이푼 해킹 사례를 통해 외국 정부 지원 해커들이 통신사 고객 데이터를 노린다고 경고했다."
+        ],
+        "source_name": "GeekNews",
+        "source_url": "https://news.hada.io/topic?id=39260&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+        "published_date": "2026-12-18",
+        "literacy_tip": "법안이나 정책 기사에서는 '초안', '통과', '시행' 등 입법 단계와 시점 표현이 실제와 맞는지 반드시 확인하세요.",
+        "bias_feedback_on_wrong": "정부의 감시 법안에 대한 경계심이 크다 보니 절차적 위법성을 강조한 왜곡된 맥락을 쉽게 사실로 받아들였을 수 있습니다."
+      }
+    },
+    {
+      "round_number": 5,
+      "round_id": "2026-12-19-R5",
+      "category_tag": "경제/산업",
+      "difficulty": 1,
+      "classroom_safe": true,
+      "verdict": "REAL",
+      "manipulation_code": "R0",
+      "article_card": {
+        "display_date": "2026-12-19",
+        "headline": "'농기계 1위' 대동, 서울회생법원에 회생 신청",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "국내 농기계 1위 기업 대동이 서울회생법원에 기업회생절차 개시를 신청했다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "1년 안에 갚아야 할 돈만 8500억 원에 달하는 가운데, 환율 하락과 차입금 상환 부담이 겹치며 유동성 위기를 맞았다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "이번 회생절차 개시 신청으로 계열사인 대동기어에서도 사채 기한이익 상실이 발생했다."
+          }
+        ],
+        "watermark_required": false
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "한국경제, 연합뉴스 등 주요 국내 경제지와 통신사가 동시에 보도한 공시 기반 기사다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "clean",
+          "finding": "대동의 회생신청과 대동기어의 사채 기한이익 상실 발생이 복수 언론에서 동일하게 확인된다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "clean",
+          "finding": "단기 상환 부담 규모(8500억 원)와 신청 법원(서울회생법원) 정보가 원문과 정확히 일치한다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "기업 공시와 재무 상황을 객관적으로 전달하는 전형적인 경제 기사 문체다."
+        }
+      },
+      "pinpoint": null,
+      "diff_spans": [],
+      "fact_brief": {
+        "headline": "'농기계 1위' 대동 \"서울회생법원에 회생절차 개시 신청\" (한국경제)",
+        "summary_bullets": [
+          "국내 농기계 1위 기업 대동이 서울회생법원에 기업회생절차 개시를 신청했다.",
+          "1년 내 상환해야 할 채무가 8500억 원에 달하며 환율 하락과 차입금 상환 부담이 위기의 원인으로 꼽혔다.",
+          "대동의 회생절차 개시 신청에 따라 대동기어에서도 사채 기한이익 상실이 발생했다."
+        ],
+        "source_name": "한국경제",
+        "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1NMHU0aFo1T3Y3WVliZ2tabjVmaXdEN3RJTnhBaXk2LS1WeWpCSUF6d3BpdlAwOHh4SEExODRoeW1pTzB6Nk1lRE11RHRjZjF5Q1J6SjV6VWcwZw?oc=5",
+        "published_date": "2026-12-18",
+        "literacy_tip": "업계 1위 기업의 위기처럼 충격적인 소식일수록 복수 언론사의 교차 보도와 공시 여부를 확인하면 진위를 빠르게 가릴 수 있습니다.",
+        "bias_feedback_on_wrong": "대기업이나 업계 1위 기업은 쉽게 무너지지 않을 것이라는 정상성 편향 때문에 실제 위기 보도를 의심했을 수 있습니다."
+      }
+    }
+  ],
+  "source_dataset": "data/2026-12-19-raw-issues.json",
+  "generated_at": "2026-12-19T08:44:38+09:00"
+}
