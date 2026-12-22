@@ -1,0 +1,386 @@
+{
+  "edition_id": "2026-12-22",
+  "title": "NewsPlot 데일리 에디션 #2026-12-22",
+  "real_count": 2,
+  "fake_count": 3,
+  "clue_budget_per_round": 2,
+  "rounds": [
+    {
+      "round_number": 1,
+      "round_id": "2026-12-22-R1",
+      "category_tag": "우주/테크",
+      "difficulty": 2,
+      "classroom_safe": true,
+      "verdict": "FAKE",
+      "manipulation_code": "M1",
+      "article_card": {
+        "display_date": "2026-12-22",
+        "headline": "스페이스X 스타십 16차 비행, 22분 만에 상단 완전 회수 도전",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "스페이스X가 스타십 16차 비행에서 슈퍼 헤비 부스터와 상단 우주선을 모두 발사탑에서 붙잡는 완전 회수에 도전합니다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "비행 계획에 따르면 부스터는 이륙 6분 29초 후, 상단 우주선은 22분 32초 만에 발사장으로 복귀할 예정입니다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "앞서 15차 비행에서 연료 부족으로 부스터 복귀를 중단했던 만큼, 이번에는 예비 추진제량을 늘려 착륙을 시도합니다."
+          }
+        ],
+        "watermark_required": true
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "긱뉴스(GeekNews)를 통해 공유된 실제 스페이스X 비행 계획 관련 소식입니다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "caution",
+          "finding": "부스터 회수 시점과 달리 상단 우주선의 궤도 비행 후 귀환 소요 시간은 보도와 큰 차이를 보입니다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "alert",
+          "finding": "궤도 발사체 상단 우주선의 복귀 시간 단위가 '시간'에서 '분'으로 축소 왜곡된 정황이 포착되었습니다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "전반적인 문체는 기술 뉴스 요약 스타일을 유지하고 있어 수치 검증이 핵심입니다."
+        }
+      },
+      "pinpoint": {
+        "target_segment_id": "seg_2",
+        "expected_code": "M1"
+      },
+      "diff_spans": [
+        {
+          "segment_id": "seg_2",
+          "fake_text": "22분 32초 만에",
+          "real_text": "22시간 32분 9초 후에",
+          "reason": "상단 우주선의 실제 궤도 비행 후 귀환 시간 단위(시간)를 분 단위로 축소 왜곡함"
+        }
+      ],
+      "fact_brief": {
+        "headline": "Starship 16차 비행, 부스터와 상단 우주선 모두 발사탑에서 회수 시도 (GeekNews)",
+        "summary_bullets": [
+          "스페이스X가 스타십 16차 비행에서 부스터와 상단 우주선을 모두 발사탑에서 회수하는 궤도 발사체 최초 완전 회수에 도전한다.",
+          "비행 계획상 부스터는 이륙 6분 29초 후, 상단 우주선은 22시간 32분 9초 후에 발사장으로 돌아올 예정이다.",
+          "15차 비행 당시 연료 부족으로 부스터 복귀를 중단했던 점을 보완해 이번에는 예비 추진제량을 늘렸다."
+        ],
+        "source_name": "GeekNews",
+        "source_url": "https://news.hada.io/topic?id=39469&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+        "published_date": "2026-12-22",
+        "literacy_tip": "우주·과학 기사에서는 '시간'과 '분' 같은 시간 단위 하나만 바뀌어도 물리적으로 불가능한 수치가 되므로 단위를 꼼꼼히 확인하세요.",
+        "bias_feedback_on_wrong": "숫자가 구체적으로 적혀 있으면 정확한 사실일 것이라 믿기 쉬운 '정밀성 편향'에 주의해야 합니다."
+      }
+    },
+    {
+      "round_number": 2,
+      "round_id": "2026-12-22-R2",
+      "category_tag": "국제/정치",
+      "difficulty": 1,
+      "classroom_safe": true,
+      "verdict": "REAL",
+      "manipulation_code": "R0",
+      "article_card": {
+        "display_date": "2026-12-22",
+        "headline": "유엔 사무총장 선출 불발…65년 만에 임시 수장 체제",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "차기 유엔 사무총장 선출이 불발되면서 유엔이 65년 만에 임시 수장 체제로 전환됩니다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "유엔 안전보장이사회는 지난 21일 캐서린 폴라드를 유엔 사무총장 대행으로 공식 추천했습니다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "이에 따라 유엔은 차기 사무총장을 확정할 때까지 폴라드 대행 체제로 운영될 예정입니다."
+          }
+        ],
+        "watermark_required": false
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "MBC 뉴스, 연합뉴스, 뉴시스 등 다수의 국내 주요 언론사가 동일하게 보도한 사안입니다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "clean",
+          "finding": "유엔 안보리의 공식 추천 사실과 65년 만의 대행 체제 전환 내용이 타 매체와 일치합니다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "clean",
+          "finding": "21일 공식 추천 시점과 65년 만의 임시 수장 체제라는 기록이 원문과 부합합니다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "과장이나 비약 없이 스트레이트 보도 형식을 충실히 따르고 있습니다."
+        }
+      },
+      "pinpoint": null,
+      "diff_spans": [],
+      "fact_brief": {
+        "headline": "유엔 사무총장 선출 불발‥65년 만에 임시 수장 체제 (MBC 뉴스)",
+        "summary_bullets": [
+          "차기 유엔 사무총장 선출이 불발되면서 유엔이 65년 만에 임시 수장 체제로 전환된다.",
+          "유엔 안보리는 지난 21일 캐서린 폴라드를 유엔 사무총장 대행으로 공식 추천했다.",
+          "유엔은 새로운 사무총장이 선출될 때까지 대행 체제로 운영된다."
+        ],
+        "source_name": "MBC 뉴스",
+        "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9XeFhCckhVZTFydUpLYkFoak9BakxyMkJDS3V1dWlpZ2V0Q0hqZzRxbTA2Mm9iVWxmal9QZ0dMUEc4dHBkVHF0WmhlQzRCOTNsaGxjSDFsZEw2SGJRV1pCV09nbUxPN2xFdjNETkQ0TUx0OXh2Z3fSAXZBVV95cUxNX0Z4TE9adU5GUnRFbzd1RmxYd3M5U1BhcHRZbWl5Ti04VXE2OUh2NTRsNExmRmU0aEtIQ2d1Sk9BQ0RSWXA5SnhsbkQ4VTZLZjVEQ3hENWgzMDFDMjNqRklZYnRUbVd4NzNGQm5JYk0yOHJTRFBR?oc=5",
+        "published_date": "2026-12-22",
+        "literacy_tip": "이례적인 국제 뉴스일수록 복수의 공신력 있는 언론사가 동시에 보도하는지 교차 확인하면 진위를 빠르게 가릴 수 있습니다.",
+        "bias_feedback_on_wrong": "흔치 않은 역사적 사건을 접했을 때 무조건 가짜일 것이라 의심하는 '과잉 회의주의'가 작용했을 수 있습니다."
+      }
+    },
+    {
+      "round_number": 3,
+      "round_id": "2026-12-22-R3",
+      "category_tag": "AI/테크",
+      "difficulty": 2,
+      "classroom_safe": true,
+      "verdict": "FAKE",
+      "manipulation_code": "M4",
+      "article_card": {
+        "display_date": "2026-12-22",
+        "headline": "앤트로픽, 클로드 5.6 출시하며 유료 플랜 전면 무료화",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "앤트로픽이 코딩과 분석, 시각 및 공간 인식 성능을 개선한 클로드 오퍼스 5.6과 소넷 5.6을 공식 출시했습니다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "벤치마크 점수가 큰 폭으로 상승함에 따라 앤트로픽은 기존 유료 플랜을 전면 폐지하고 모든 모델을 무료화했습니다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "오퍼스는 화면을 보고 복잡한 작업을 수행하는 능력이, 소넷은 대량 문서의 오류를 찾는 능력이 강화되었습니다."
+          }
+        ],
+        "watermark_required": true
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "앤트로픽의 클로드 5.6 출시 소식 자체는 긱뉴스에 올라온 실제 발표 내용입니다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "alert",
+          "finding": "무료 플랜의 기본 모델이 변경된 것은 사실이나, 유료 플랜 폐지나 전면 무료화 발표는 확인되지 않습니다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "caution",
+          "finding": "원문은 전작과 동일한 토큰 단가 유지 및 무료 플랜 기본 모델 변경만을 언급하고 있습니다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "caution",
+          "finding": "성능 개선과 요금 정책 사이에 무리한 인과관계를 부여한 서술이 보입니다."
+        }
+      },
+      "pinpoint": {
+        "target_segment_id": "seg_2",
+        "expected_code": "M4"
+      },
+      "diff_spans": [
+        {
+          "segment_id": "seg_2",
+          "fake_text": "벤치마크 점수가 큰 폭으로 상승함에 따라 앤트로픽은 기존 유료 플랜을 전면 폐지하고 모든 모델을 무료화했습니다.",
+          "real_text": "전작과 같은 토큰 단가로 출시하고, 무료 플랜의 기본 모델을 Sonnet 5.6으로 변경했습니다.",
+          "reason": "성능 향상이라는 사실을 근거로 유료 플랜 전면 폐지 및 무료화라는 존재하지 않는 결과로 인과관계를 비약함"
+        }
+      ],
+      "fact_brief": {
+        "headline": "Anthropic, Claude Opus/Sonnet 5.6 출시 - 코딩, 분석, 시각 및 공간 인식 성능 개선 (GeekNews)",
+        "summary_bullets": [
+          "앤트로픽이 클로드 오퍼스 5.6과 소넷 5.6을 전작과 같은 토큰 단가로 출시하고 무료 플랜 기본 모델을 소넷 5.6으로 변경했다.",
+          "프론티어코드 2.0 메인 벤치마크에서 오퍼스는 47.3%에서 57.6%로, 소넷은 42.2%에서 52.1%로 점수가 상승했다.",
+          "오퍼스는 화면 기반 복잡 작업 수행 능력이, 소넷은 대량 문서의 오류 탐지 능력이 개선되었다."
+        ],
+        "source_name": "GeekNews",
+        "source_url": "https://news.hada.io/topic?id=39453&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+        "published_date": "2026-12-21",
+        "literacy_tip": "기술 기업의 모델 출시 기사에서 '전면 무료화'나 '기존 서비스 폐지' 같은 파격적인 조건이 붙었다면 원문 공지를 반드시 확인하세요.",
+        "bias_feedback_on_wrong": "소비자에게 유리해 보이는 파격적인 혜택 소식일수록 사실 여부를 검증하지 않고 믿고 싶어지는 '희망 편향'이 작동할 수 있습니다."
+      }
+    },
+    {
+      "round_number": 4,
+      "round_id": "2026-12-22-R4",
+      "category_tag": "IT/가전",
+      "difficulty": 1,
+      "classroom_safe": true,
+      "verdict": "REAL",
+      "manipulation_code": "R0",
+      "article_card": {
+        "display_date": "2026-12-22",
+        "headline": "한 번 충전으로 25시간…삼성 ‘New 갤럭시 북6’ 출시",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "삼성전자가 한 번 충전으로 동영상을 최대 25시간까지 재생할 수 있는 ‘New 갤럭시 북6’를 선보입니다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "이번 신제품은 119만 원부터 시작하는 가격대로 출시되어 소비자들의 선택 폭을 넓혔습니다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "긴 배터리 사용 시간과 합리적인 시작 가격을 앞세워 노트북 시장 공략에 나설 전망입니다."
+          }
+        ],
+        "watermark_required": false
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "이데일리가 지난 20일 보도한 삼성전자 신제품 출시 기사입니다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "clean",
+          "finding": "제품명과 주요 사양, 시작 가격이 원문 보도 내용과 일치합니다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "clean",
+          "finding": "동영상 재생 25시간 및 시작 가격 119만 원 수치가 원문과 동일합니다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "일반적인 IT 신제품 소개 기사의 톤앤매너를 유지하고 있습니다."
+        }
+      },
+      "pinpoint": null,
+      "diff_spans": [],
+      "fact_brief": {
+        "headline": "한 번 충전으로 동영상 25시간…119만원부터 시작하는 삼성 ‘New 갤럭시 북6’ (이데일리)",
+        "summary_bullets": [
+          "삼성전자가 한 번 충전으로 동영상 25시간 재생이 가능한 'New 갤럭시 북6'를 출시한다.",
+          "신제품의 시작 가격은 119만 원으로 책정되었다.",
+          "배터리 효율과 가격 경쟁력을 강조한 라인업이다."
+        ],
+        "source_name": "이데일리",
+        "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxON3hmMVo5UEc3UDIzZS1hU05NbG8xZ3hVNF9DdlY3MGc5UWQtTk51WFBkZXpMTlh0eWVGaE9URFlpanlXT3UwclE2dmVYbzlnUUhEQ0lITTF1bjJfbktmOEJCWmNUWjB5dEVfMV80MEdHdG42dzZqR1A2YWpQeU91cA?oc=5",
+        "published_date": "2026-12-20",
+        "literacy_tip": "전자제품의 배터리 사용 시간이나 시작 가격은 공식 보도자료와 언론사 제목에 명시된 핵심 수치와 대조해 보면 쉽게 확인할 수 있습니다.",
+        "bias_feedback_on_wrong": "최근 가짜 뉴스가 많다는 경계심 때문에 평범한 신제품 보도까지 과도하게 의심하는 오류를 범했을 수 있습니다."
+      }
+    },
+    {
+      "round_number": 5,
+      "round_id": "2026-12-22-R5",
+      "category_tag": "경제/정책",
+      "difficulty": 3,
+      "classroom_safe": true,
+      "verdict": "FAKE",
+      "manipulation_code": "M2",
+      "article_card": {
+        "display_date": "2026-12-22",
+        "headline": "정부, 올해 상반기부터 20조 국부펀드 투자 이미 완료",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "정부가 서비스산업 육성을 위해 20조 원 이상 규모의 국부펀드 조성과 투자에 나섭니다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "이번 계획에 따라 올해 상반기부터 이미 20조 원 규모의 국부펀드 투자가 전액 집행 완료되었습니다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "아울러 투자형 R&D 본격화와 반도체·AI 분야 보증 등 다각적인 경제정책 방향도 함께 제시되었습니다."
+          }
+        ],
+        "watermark_required": true
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "연합인포맥스 등 주요 경제지가 다룬 '2027 경제정책방향' 관련 보도에서 출발했습니다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "alert",
+          "finding": "해당 정책은 향후 추진 계획이며, 이미 집행이 완료되었다는 내용은 다른 보도와 배치됩니다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "alert",
+          "finding": "내년(2027년) 하반기 착수 예정인 사안의 시점을 '올해 상반기 완료'로 왜곡했습니다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "caution",
+          "finding": "미래 계획 시제가 과거 완료 시제로 교묘하게 바뀌어 있어 시점 확인이 필요합니다."
+        }
+      },
+      "pinpoint": {
+        "target_segment_id": "seg_2",
+        "expected_code": "M2"
+      },
+      "diff_spans": [
+        {
+          "segment_id": "seg_2",
+          "fake_text": "올해 상반기부터 이미 20조 원 규모의 국부펀드 투자가 전액 집행 완료되었습니다.",
+          "real_text": "2027년 경제정책방향에 따라 20조+α 국부펀드 하반기 투자에 착수할 예정입니다.",
+          "reason": "2027년 하반기 착수 예정인 정책의 시공간·맥락을 절단해 올해 상반기 집행 완료로 왜곡함"
+        }
+      ],
+      "fact_brief": {
+        "headline": "[2027 경제] 20조+α 국부펀드 하반기 투자 착수…서비스산업 육성 (연합인포맥스)",
+        "summary_bullets": [
+          "정부가 2027년 경제정책방향에서 서비스산업 육성을 위해 20조+α 규모의 국부펀드 하반기 투자 착수를 발표했다.",
+          "내년 '7대 시드'에 4조 원을 투입해 투자형 R&D를 본격화하고 반도체·AI 분야에 2.5조 원을 보증한다.",
+          "K양극화 극복을 위한 대규모 재정 투입과 일자리·훈련 기회 제공 계획도 포함되었다."
+        ],
+        "source_name": "연합인포맥스",
+        "source_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFB6SkhSWGplRHZta05aWEEtSXk5NUk2bUdqRGp3bEhDRzdzWFkzaXRMeXh4eF90bG16dUREdDExZDBYbW9KY095ODFEVUVKaUZNUVhENV9aSF9UMHhOMXB1S0pGUXNxUGhNWkZIbTNoZlA?oc=5",
+        "published_date": "2026-12-22",
+        "literacy_tip": "정부 예산이나 정책 기사에서는 '착수 예정'인지 '집행 완료'인지 시제와 기준 연도를 반드시 구분해 읽어야 합니다.",
+        "bias_feedback_on_wrong": "친숙한 정책 키워드가 나열되어 있을 때 시점의 미묘한 변화를 놓치기 쉬운 '맥락 간과 편향'이 나타났습니다."
+      }
+    }
+  ],
+  "source_dataset": "data/2026-12-22-raw-issues.json",
+  "generated_at": "2026-12-22T11:11:23+09:00"
+}
