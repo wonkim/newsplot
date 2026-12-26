@@ -1,0 +1,376 @@
+{
+  "edition_id": "2026-12-26",
+  "title": "NewsPlot 데일리 에디션 #2026-12-26",
+  "real_count": 3,
+  "fake_count": 2,
+  "clue_budget_per_round": 2,
+  "rounds": [
+    {
+      "round_number": 1,
+      "round_id": "2026-12-26-R1",
+      "category_tag": "테크/보안",
+      "difficulty": 2,
+      "classroom_safe": true,
+      "verdict": "FAKE",
+      "manipulation_code": "M1",
+      "article_card": {
+        "display_date": "2026-12-26",
+        "headline": "프랑스, 결제 시스템 침해로 범칙금 온라인 납부 중단",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "프랑스 국가사이버보안청이 범칙금 결제 시스템 침해를 확인하자 프랑스 정부가 온라인 납부를 중단했습니다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "유출 자료를 분석한 결과 최근 3년간 쌓인 범칙금 약 27만 건이 확인되었으며 실제 피해자 수는 파악되지 않았습니다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "프랑스 내무부는 유출 데이터가 교통법규 위반 처리 기관 자체 시스템이 아닌 외부 결제 대행사에 있었다고 밝혔습니다."
+          }
+        ],
+        "watermark_required": true
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "프랑스 국가사이버보안청과 내무부 발표를 인용한 보안 전문 매체 기반 소식입니다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "caution",
+          "finding": "온라인 납부 중단 사실은 일치하나, 유출 규모와 누적 기간에 대한 보도 수치가 상이합니다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "alert",
+          "finding": "원본 분석 데이터는 수십 년 치 누적 기록과 백만 단위의 훨씬 큰 규모를 지목하고 있습니다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "전형적인 보안 사고 요약문 형태이며 인위적인 감정 과장은 발견되지 않았습니다."
+        }
+      },
+      "pinpoint": {
+        "target_segment_id": "seg_2",
+        "expected_code": "M1"
+      },
+      "diff_spans": [
+        {
+          "segment_id": "seg_2",
+          "fake_text": "최근 3년간 쌓인 범칙금 약 27만 건",
+          "real_text": "21년 넘게 쌓인 범칙금 약 273만 건",
+          "reason": "유출된 데이터의 누적 기간(21년→3년)과 건수(273만 건→27만 건)를 축소 왜곡함"
+        }
+      ],
+      "fact_brief": {
+        "headline": "프랑스가 결제 시스템 침해로 범칙금 온라인 납부를 중단함 (GeekNews)",
+        "summary_bullets": [
+          "프랑스 국가사이버보안청(ANSSI)이 범칙금 결제 시스템 침해를 확인해 정부가 12월 24일 온라인 납부를 중단했다.",
+          "프랑스 내무부는 유출 데이터가 교통법규 위반 처리 기관(ANTAI)이 아닌 외부 결제 대행사 시스템에 있었다고 밝혔다.",
+          "유출 자료 분석 결과 21년 넘게 쌓인 범칙금 약 273만 건이 확인되었으며 실제 피해자 수는 아직 알 수 없다."
+        ],
+        "source_name": "GeekNews",
+        "source_url": "https://news.hada.io/topic?id=39704&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+        "published_date": "2026-12-25",
+        "literacy_tip": "보안 사고 기사에서 피해 기간과 유출 건수는 자릿수 하나만 바뀌어도 심각도가 완전히 달라지므로 원문 수치를 확인하세요.",
+        "bias_feedback_on_wrong": "공식 기관명과 구체적 정황이 맞으면 세부 통계 수치도 당연히 정확할 것이라 넘겨짚는 경향이 있습니다."
+      }
+    },
+    {
+      "round_number": 2,
+      "round_id": "2026-12-26-R2",
+      "category_tag": "테크/AI",
+      "difficulty": 1,
+      "classroom_safe": true,
+      "verdict": "REAL",
+      "manipulation_code": "R0",
+      "article_card": {
+        "display_date": "2026-12-26",
+        "headline": "Jev 1.16, 최소 24개월 장기 지원 모델 출시",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "TypeSafe AI가 소프트웨어의 의사결정을 맡는 Jev 1.16을 첫 장기 지원 모델로 출시했습니다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "회사는 최소 24개월간 같은 버전을 제공하기로 보장하며 지원 종료 최소 12개월 전에 공지할 계획입니다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "기존 모델에 맞춰 판단 임계값을 정밀하게 조정한 경우를 제외하면 거의 모든 용도에서 성능이 개선될 것으로 기대됩니다."
+          }
+        ],
+        "watermark_required": false
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "개발사 공식 발표를 다룬 기술 커뮤니티 원문과 출처 계보가 일치합니다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "clean",
+          "finding": "장기 지원 버전(LTSafe) 정책과 지원 기간에 대한 기술 문서 내용이 동일합니다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "clean",
+          "finding": "제시된 24개월 지원 보장과 12개월 전 사전 공지 수치가 원장과 부합합니다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "제품 출시 안내문의 중립적이고 건조한 문체를 유지하고 있습니다."
+        }
+      },
+      "pinpoint": null,
+      "diff_spans": [],
+      "fact_brief": {
+        "headline": "Jev 1.16 - 최소 24개월간 쓸 수 있는 첫 장기 지원 모델 (GeekNews)",
+        "summary_bullets": [
+          "TypeSafe AI가 소프트웨어 의사결정용 모델 Jev 1.16을 첫 장기 지원(LTSafe) 모델로 출시했다.",
+          "최소 24개월간 동일 버전을 제공하며 지원 종료 최소 12개월 전에 공지하기로 보장했다.",
+          "기존 모델에 판단 임계값을 정밀하게 맞춘 경우를 제외하면 거의 모든 용도에서 성능 개선이 기대된다."
+        ],
+        "source_name": "GeekNews",
+        "source_url": "https://news.hada.io/topic?id=39711&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+        "published_date": "2026-12-26",
+        "literacy_tip": "기업의 기술 지원 정책은 예외 조항까지 함께 명시되어 있는지 살펴보면 과장 여부를 쉽게 가릴 수 있습니다.",
+        "bias_feedback_on_wrong": "생소한 신기술 모델명과 장기 지원이라는 표현을 보고 과장 광고나 가짜 뉴스로 의심하는 과잉 경계가 작동했습니다."
+      }
+    },
+    {
+      "round_number": 3,
+      "round_id": "2026-12-26-R3",
+      "category_tag": "경제/국제",
+      "difficulty": 2,
+      "classroom_safe": true,
+      "verdict": "REAL",
+      "manipulation_code": "R0",
+      "article_card": {
+        "display_date": "2026-12-26",
+        "headline": "물가 높이는 반도체, 전 세계 금리 변수로 부상",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "반도체 가격 상승 등이 물가를 자극하면서 전 세계 금리 정책의 주요 변수로 떠오르고 있습니다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "일본의 12월 근원 도쿄 소비자물가지수는 전년 대비 3.1% 상승해 시장 예상치인 3.2%를 소폭 하회했습니다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "일본은행 총재는 금리 인상 시기와 속도를 결정할 때 인공지능 동향이 중요한 변수라고 언급했습니다."
+          }
+        ],
+        "watermark_required": false
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "국내외 주요 경제 매체와 통신사 보도를 종합한 실제 기사 흐름과 일치합니다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "clean",
+          "finding": "도쿄 소비자물가 상승률과 일본은행 총재 발언이 복수 언론에 동일하게 보도되었습니다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "clean",
+          "finding": "12월 근원 CPI 수치와 예상치 비교 데이터가 공식 발표와 일치합니다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "거시경제 브리핑의 표준적인 서술 방식을 따르고 있습니다."
+        }
+      },
+      "pinpoint": null,
+      "diff_spans": [],
+      "fact_brief": {
+        "headline": "[경제 포커스] 물가 높이는 반도체, 전 세계 금리 변수로 부상 (Chosunbiz)",
+        "summary_bullets": [
+          "반도체가 물가를 끌어올리면서 전 세계 중앙은행의 금리 결정에 새로운 변수로 부상했다.",
+          "일본 12월 근원 도쿄 CPI는 전년 대비 3.1% 올라 예상치 3.2%를 하회했으나 18개월 만에 최고 수준을 기록했다.",
+          "일본은행 총재는 금리 인상 시기와 속도를 정할 때 AI 동향이 중요한 변수라고 밝혔다."
+        ],
+        "source_name": "Chosunbiz",
+        "source_url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNQzZEZTl4TXM0ZU0ydl8xSU1pWWMyTEdKSGwzSWxHbC00b1BreFFPdlhoUkN5N3I0bVJJblRjQkdFSmJzS2hqTnowVkZtZFBfMWtjejZrYXQyWEhENmpyOFJNcTdDaWwzdVBwR1g3aWJCODgtOWItOEVoWDk0ellQcnIwc2NWUdIBmgFBVV95cUxPNVBZZHp1dmVRVjJKMVRhUVR4N3RiMm5LTFM0cWU1VDNLVnA3UDZLbWJxanZoaVVmdWRoY19DbjE2cWMyZUpHUTVUSk9wZjl4UFlndkVGaVZ0RFc2UWhoLWdwdTZUSVh5QWdQZVFkamJBUEFSUkZWSGpGMVFkRUV0bEMyNkxZRjNvZVBwSzVwaHRNZm5HalBXZl9n?oc=5",
+        "published_date": "2026-12-25",
+        "literacy_tip": "경제 지표 기사에서는 실제 발표 수치와 시장 예상치의 차이를 구분해 읽어야 맥락을 정확히 파악할 수 있습니다.",
+        "bias_feedback_on_wrong": "반도체와 금리, AI가 한꺼번에 엮인 제목을 보고 무리한 인과 비약으로 오해했을 가능성이 큽니다."
+      }
+    },
+    {
+      "round_number": 4,
+      "round_id": "2026-12-26-R4",
+      "category_tag": "국제/안보",
+      "difficulty": 3,
+      "classroom_safe": true,
+      "verdict": "FAKE",
+      "manipulation_code": "M4",
+      "article_card": {
+        "display_date": "2026-12-26",
+        "headline": "유엔, 올해 신규 대북 인도지원 제재 면제 10건 승인",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "유엔이 올해 신규 대북 인도지원 제재 면제 10건을 승인하며 작년보다 10배 늘어난 수치를 기록했습니다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "미국 재무부의 올해 독자 대북제재 대상 역시 19건으로 지난해의 절반 수준으로 줄어들었습니다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "이는 미국 정부가 대북 인도적 지원 확대를 위해 독자 제재를 전면 완화하기로 공식 합의한 데 따른 결과입니다."
+          }
+        ],
+        "watermark_required": true
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "caution",
+          "finding": "유엔 면제 건수와 미 재무부 제재 건수는 각각 보도되었으나, 두 기관의 합의 문건은 출처에서 확인되지 않습니다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "alert",
+          "finding": "복수 매체는 미 재무부 제재 건수가 줄어든 대신 기관에서 IT 노동자와 가상자산 지갑으로 표적이 이동했다고 전합니다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "clean",
+          "finding": "유엔 제재 면제 10건과 미 재무부 독자 제재 19건이라는 수치 자체는 원장과 일치합니다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "caution",
+          "finding": "독립된 두 통계를 단정적인 인과관계로 묶는 결론부 문장이 인위적으로 삽입된 흔적이 있습니다."
+        }
+      },
+      "pinpoint": {
+        "target_segment_id": "seg_3",
+        "expected_code": "M4"
+      },
+      "diff_spans": [
+        {
+          "segment_id": "seg_3",
+          "fake_text": "이는 미국 정부가 대북 인도적 지원 확대를 위해 독자 제재를 전면 완화하기로 공식 합의한 데 따른 결과입니다.",
+          "real_text": "미국 재무부의 올해 독자 대북제재는 지난해의 절반 수준이지만, 기관 대신 IT 노동자와 가상자산 지갑 등으로 표적이 달라졌다.",
+          "reason": "제재 건수 감소를 제재 전면 완화 합의라는 존재하지 않는 원인으로 비약시킴"
+        }
+      ],
+      "fact_brief": {
+        "headline": "유엔, 올해 신규 대북 인도지원 제재 면제 10건 승인…작년의 '10배' (VOA 한국어 홈페이지)",
+        "summary_bullets": [
+          "유엔이 올해 승인한 신규 대북 인도지원 제재 면제는 10건으로 작년의 10배에 달했다.",
+          "미국 재무부의 올해 독자 대북제재 대상은 19건으로 지난해의 절반 수준이며 기관 지정은 10년 새 최저다.",
+          "제재 건수는 줄었으나 기관이나 선박 대신 IT 노동자와 가상자산 지갑으로 제재 표적이 변화했다."
+        ],
+        "source_name": "VOA 한국어 홈페이지",
+        "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPTVpKcTRWRGoxd2cyb19VeHpYSHhVdXVTQ3dCYWlpaEo2dGpTREJQUjlCbklZWkZfZDl5b3Z2eW5pN0txdElKRng2MDdPV21GckI5eDJieFFEUFhhV0w1cDdpTmhLWUN2Z2N2Rm1XSzd2MVA4T3VaWnBBNEZadEhBQtIBgwFBVV95cUxQeW5LeV9YSWotV0szT3pTSlkzR0NWVS1xSUdKOTlreWQ3LXJ3bTV1cUxtMklFbEF2ZkRJdlJnTTVSb0g2cEpYUFlvcTFHYzZiMlJ6ZFJQeEhCRWtpT1pXaHRTd0o1ZzZnNHIydU51RGJfTFBWUlVHbnpfczJJNEJqcnB3RQ?oc=5",
+        "published_date": "2026-12-25",
+        "literacy_tip": "두 통계가 같은 시기에 발표되었더라도 한쪽이 다른 한쪽의 원인이라는 공식 근거가 있는지 반드시 따져봐야 합니다.",
+        "bias_feedback_on_wrong": "앞선 두 문장의 정확한 숫자에 신뢰를 느낀 나머지, 마지막 문장의 그럴듯한 인과 해석까지 무비판적으로 수용했습니다."
+      }
+    },
+    {
+      "round_number": 5,
+      "round_id": "2026-12-26-R5",
+      "category_tag": "국제/경제",
+      "difficulty": 2,
+      "classroom_safe": true,
+      "verdict": "REAL",
+      "manipulation_code": "R0",
+      "article_card": {
+        "display_date": "2026-12-26",
+        "headline": "트럼프 '대중 반도체 수출통제법' 서명 예고…중 반발",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "도널드 트럼프 미국 대통령이 대중 반도체 수출통제법 서명을 예고하자 중국이 반드시 반격하겠다고 다짐했습니다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "당초 거부권 행사 가능성이 거론되던 상황에서 서명 쪽으로 입장이 돌아서며 세부 사항은 대통령에게 맡겨졌습니다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "미국의 반도체 통제 강화와 중국의 희토류 카드가 맞물리며 미중 무역 휴전 기류에 긴장감이 높아지고 있습니다."
+          }
+        ],
+        "watermark_required": false
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "국내 주요 일간지와 방송사들이 일제히 보도한 국제 통상 뉴스와 일치합니다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "clean",
+          "finding": "법안 서명 예고, 중국의 반격 언급, 희토류 갈등 우려가 여러 언론에서 공통으로 확인됩니다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "clean",
+          "finding": "보도 시점과 법안 처리 경과가 실제 타임라인과 정확히 부합합니다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "복수 언론의 헤드라인과 핵심 쟁점을 요약한 자연스러운 기사체입니다."
+        }
+      },
+      "pinpoint": null,
+      "diff_spans": [],
+      "fact_brief": {
+        "headline": "트럼프 ‘대중 반도체 수출통제법’ 서명 예고…중국 “반드시 반격” 다짐 (한겨레)",
+        "summary_bullets": [
+          "트럼프 대통령이 대중 반도체 수출통제법 서명을 예고하면서 중국이 반드시 반격하겠다고 경고했다.",
+          "거부권에서 서명으로 입장이 선회했으며 세부 사항은 대통령 재량에 맡겨졌다.",
+          "미국의 반도체 통제와 중국의 희토류 대응이 맞물리며 미중 무역 휴전이 살얼음판을 걷고 있다."
+        ],
+        "source_name": "한겨레",
+        "source_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5Udkk4elF0V0RUUG1UT1FkNzRYa3Q2S3BGcE4xTWt1VmZvLVZCOWlqS2VCQ0pVWDJiQ2cySlZud2ZNYjJwUERmcldHY2ZBQTllNG1CNml4LW11aVBNZ2QyaldhSUdfbGFxYnZqRjBVOA?oc=5",
+        "published_date": "2026-12-25",
+        "literacy_tip": "외교·통상 갈등 기사는 양국의 공식 발언과 실제 법안 처리 단계를 함께 확인하면 과장 여부를 가릴 수 있습니다.",
+        "bias_feedback_on_wrong": "'반드시 반격', '살얼음' 같은 강한 갈등 표현을 보고 자극적으로 꾸며낸 가짜 기사로 오판했습니다."
+      }
+    }
+  ],
+  "source_dataset": "data/2026-12-26-raw-issues.json",
+  "generated_at": "2026-12-26T10:43:53+09:00"
+}
