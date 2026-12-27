@@ -1,0 +1,386 @@
+{
+  "edition_id": "2026-12-28",
+  "title": "NewsPlot 데일리 에디션 #2026-12-28",
+  "real_count": 2,
+  "fake_count": 3,
+  "clue_budget_per_round": 2,
+  "rounds": [
+    {
+      "round_number": 1,
+      "round_id": "2026-12-28-R1",
+      "category_tag": "테크/모빌리티",
+      "difficulty": 2,
+      "classroom_safe": true,
+      "verdict": "FAKE",
+      "manipulation_code": "M1",
+      "article_card": {
+        "display_date": "2026-12-28",
+        "headline": "토요타, 전고체 배터리 내년 본격 양산 돌입",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "토요타가 전기차용 전고체 배터리 개발 단계를 넘어 생산 라인 준비에 착수했다고 밝혔다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "초기 생산량부터 대규모로 공급해 2027년 곧바로 본격적인 양산에 돌입한다는 계획이다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "자체 개발한 소재와 설계로 충·방전 시 내부에 생기는 균열을 줄이는 방법을 찾았다고 전했다."
+          }
+        ],
+        "watermark_required": true
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "토요타의 전고체 배터리 생산 라인 준비 발표 자체는 복수의 IT 매체에서 확인된다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "caution",
+          "finding": "타 매체 보도에서는 초기 생산 규모와 본격 양산 시점을 훨씬 보수적으로 기술하고 있다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "alert",
+          "finding": "출시 목표 시점과 본격적인 대규모 양산 시점이 기사 내에서 하나로 앞당겨져 서술되었다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "전형적인 산업 보도문 형태를 띠고 있어 문체만으로는 이상 징후가 두드러지지 않는다."
+        }
+      },
+      "pinpoint": {
+        "target_segment_id": "seg_2",
+        "expected_code": "M1"
+      },
+      "diff_spans": [
+        {
+          "segment_id": "seg_2",
+          "fake_text": "초기 생산량부터 대규모로 공급해 2027년 곧바로 본격적인 양산에 돌입한다는 계획이다.",
+          "real_text": "초기 생산량은 제한적이며 본격적인 양산은 2030년 무렵으로 예상함",
+          "reason": "제한적인 초기 생산량과 2030년경으로 예상된 본격 양산 시점을 2027년 대규모 양산으로 왜곡함"
+        }
+      ],
+      "fact_brief": {
+        "headline": "토요타, 전기차용 전고체 배터리 2027~2028년 출시 계획 재확인 (GeekNews)",
+        "summary_bullets": [
+          "토요타가 전고체 배터리 생산 라인 준비에 착수하며 2027~2028년 출시 목표를 재확인했다.",
+          "초기 생산량은 제한적이며 본격적인 양산 시점은 2030년 무렵으로 예상된다.",
+          "자체 소재와 설계를 통해 충·방전 반복 시 발생하는 내부 균열을 줄이는 기술을 확보했다."
+        ],
+        "source_name": "GeekNews",
+        "source_url": "https://news.hada.io/topic?id=39818&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+        "published_date": "2026-12-27",
+        "literacy_tip": "신기술 상용화 기사에서는 '초기 출시'와 '본격 양산' 시점이 서로 다른 경우가 많으므로 구분해 읽어야 한다.",
+        "bias_feedback_on_wrong": "혁신 기술에 대한 기대감 때문에 '곧바로 대규모 양산'이라는 과장된 시점 표현을 무비판적으로 수용하기 쉽다."
+      }
+    },
+    {
+      "round_number": 2,
+      "round_id": "2026-12-28-R2",
+      "category_tag": "경제/테크",
+      "difficulty": 2,
+      "classroom_safe": true,
+      "verdict": "REAL",
+      "manipulation_code": "R0",
+      "article_card": {
+        "display_date": "2026-12-28",
+        "headline": "AI 기업 채무불이행 대비 비용 사상 최고치",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "주요 AI 기업의 채무불이행에 대비하는 신용부도스와프(CDS) 프리미엄이 사상 최고치를 기록했다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "5년물 CDS 기준으로 채권 1,000만 달러당 보장 비용이 오라클은 연 42만 달러, 코어위브는 연 140만 달러를 넘어섰다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "빚을 내 사들인 설비 가치는 떨어지는데 AI로 투자비를 회수할 만큼 수익을 낼 수 있을지는 불확실하다는 분석이다."
+          }
+        ],
+        "watermark_required": false
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "금융 시장의 파생상품 지표와 기술 산업 분석을 다룬 원문 기사의 맥락과 일치한다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "clean",
+          "finding": "주요 AI 인프라 기업들의 부채 부담과 수익성 우려는 최근 금융권에서 공통적으로 제기되는 이슈다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "clean",
+          "finding": "제시된 5년물 CDS 기준 금액과 기업별 보장 비용 수치가 원문 데이터와 부합한다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "객관적인 금융 지표와 시장의 우려를 균형 있게 전달하는 전형적인 경제 기사 문체다."
+        }
+      },
+      "pinpoint": null,
+      "diff_spans": [],
+      "fact_brief": {
+        "headline": "AI 기업의 채무불이행에 대비하는 비용이 사상 최고치로 급등 (GeekNews)",
+        "summary_bullets": [
+          "오라클, 아마존, 엔비디아 등 주요 AI 기업의 채무불이행 대비 CDS 프리미엄이 사상 최고치를 기록했다.",
+          "5년물 CDS 기준 채권 1,000만 달러당 보장 비용은 오라클 연 42만 달러, 코어위브 연 140만 달러를 넘었다.",
+          "설비 가치 하락 속에서 AI 투자를 회수할 만한 수익 창출 여부가 불확실하다는 우려가 반영됐다."
+        ],
+        "source_name": "GeekNews",
+        "source_url": "https://news.hada.io/topic?id=39822&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+        "published_date": "2026-12-27",
+        "literacy_tip": "금융 지표를 다룬 기사에서는 기준 만기와 단위(예: 5년물, 1,000만 달러당 비용)가 명확히 제시되었는지 확인하자.",
+        "bias_feedback_on_wrong": "AI 산업의 호황 이미지에 갇혀 기업들의 재무적 위험 신호를 다룬 사실 보도를 과장이나 가짜로 오인할 수 있다."
+      }
+    },
+    {
+      "round_number": 3,
+      "round_id": "2026-12-28-R3",
+      "category_tag": "과학/의료",
+      "difficulty": 3,
+      "classroom_safe": true,
+      "verdict": "FAKE",
+      "manipulation_code": "M4",
+      "article_card": {
+        "display_date": "2026-12-28",
+        "headline": "대변 속 세균 분석 AI, 대장내시경 완전 대체",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "제네바대 연구팀이 대변 속 세균 정보만으로 대장암 환자의 90%를 식별하는 머신러닝 모델을 개발했다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "연구팀은 종과 균주의 중간 단계인 아종 단위로 세균을 정밀 분석해 검출 정확도를 높였다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "이로써 번거로운 대장내시경 검사를 완전히 대체할 수 있어 앞으로 내시경 진단은 불필요해질 전망이다."
+          }
+        ],
+        "watermark_required": true
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "제네바대 연구팀의 머신러닝 모델 개발 소식 자체는 실제 학술 발표에 기반한다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "caution",
+          "finding": "원래 연구 발표에서는 해당 기술의 임상적 역할을 보조적 수단으로 한정해 설명하고 있다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "alert",
+          "finding": "보도자료에 위양성률이 공개되지 않았음에도 기존 표준 검사법을 완전히 대체한다는 비약적 결론을 내렸다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "caution",
+          "finding": "마지막 문장에서 단정적이고 과장된 전망을 덧붙여 독자의 기대감을 자극하는 경향이 보인다."
+        }
+      },
+      "pinpoint": {
+        "target_segment_id": "seg_3",
+        "expected_code": "M4"
+      },
+      "diff_spans": [
+        {
+          "segment_id": "seg_3",
+          "fake_text": "번거로운 대장내시경 검사를 완전히 대체할 수 있어 앞으로 내시경 진단은 불필요해질 전망이다.",
+          "real_text": "연구팀은 대변 검사를 1차 선별에 쓰고 양성이 나오면 대장내시경으로 암 여부를 확인하는 방식을 제안함",
+          "reason": "1차 선별 검사 용도라는 연구팀의 제안을 기존 내시경 검사의 완전한 대체 및 불필요화로 인과관계를 비약함"
+        }
+      ],
+      "fact_brief": {
+        "headline": "대변 속 세균을 분석해 대장암 환자의 90%를 찾아낸 머신러닝 모델 (GeekNews)",
+        "summary_bullets": [
+          "제네바대 연구팀이 대변 속 세균을 아종 단위로 분석해 대장암 환자의 90%를 식별하는 모델을 개발했다.",
+          "비교 기준인 대장내시경의 암 검출률은 94%이며, 암이 없는 사람의 위양성률은 보도자료에 제시되지 않았다.",
+          "연구팀은 대변 검사를 1차 선별에 활용하고 양성 시 대장내시경으로 확진하는 방안을 제시했다."
+        ],
+        "source_name": "GeekNews",
+        "source_url": "https://news.hada.io/topic?id=39817&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+        "published_date": "2026-12-27",
+        "literacy_tip": "의료·과학 기사에서 새로운 기술이 기존 표준 검사법을 '완전히 대체한다'고 단정할 때는 실제 임상 적용 범위를 꼭 확인하자.",
+        "bias_feedback_on_wrong": "불편한 검사를 피하고 싶은 심리 때문에 '완전 대체'라는 자극적인 결론을 사실로 받아들이기 쉽다."
+      }
+    },
+    {
+      "round_number": 4,
+      "round_id": "2026-12-28-R4",
+      "category_tag": "글로벌/반도체",
+      "difficulty": 1,
+      "classroom_safe": true,
+      "verdict": "REAL",
+      "manipulation_code": "R0",
+      "article_card": {
+        "display_date": "2026-12-28",
+        "headline": "엔비디아 AI 칩, 전 세계 EUV 생산능력 6~9% 사용",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "엔비디아의 AI 칩이 전 세계 극자외선(EUV) 노광장비 생산능력의 6~9%를 차지하는 것으로 나타났다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "이는 지난 2023년 기록했던 1% 수준에서 크게 늘어난 수치다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "AI 칩 수요 급증에 따라 첨단 반도체 제조 공정에서 엔비디아가 차지하는 비중이 빠르게 확대되고 있음을 보여준다."
+          }
+        ],
+        "watermark_required": false
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "AI 연구 데이터 분석 기관(Epoch AI)의 인사이트 리포트에 근거한 수치다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "clean",
+          "finding": "글로벌 테크 커뮤니티와 반도체 업계에서 인용된 수치와 정확히 일치한다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "clean",
+          "finding": "2023년 대비 현재 점유율 변화 폭이 원문 리포트의 데이터와 동일하다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "데이터 수치를 담백하게 전달하는 단신 형태의 기사 문체다."
+        }
+      },
+      "pinpoint": null,
+      "diff_spans": [],
+      "fact_brief": {
+        "headline": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023 (Epoch AI)",
+        "summary_bullets": [
+          "엔비디아의 AI 칩이 전 세계 EUV(극자외선) 생산능력의 6~9%를 사용하고 있다.",
+          "이는 2023년 당시 1% 수준이었던 점유율에서 크게 상승한 수치다.",
+          "AI 연산 수요 확대가 첨단 반도체 공정 자원 배분에 미치는 영향을 단적으로 보여준다."
+        ],
+        "source_name": "Epoch AI",
+        "source_url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+        "published_date": "2026-12-27",
+        "literacy_tip": "단일 기업의 기술 점유율 수치를 볼 때는 과거 시점과의 비교 기준이 함께 제시되었는지 확인하면 맥락을 파악하기 좋다.",
+        "bias_feedback_on_wrong": "특정 기업의 비중이 급증했다는 수치가 비현실적으로 느껴져 실제 데이터 기반 기사를 의심했을 수 있다."
+      }
+    },
+    {
+      "round_number": 5,
+      "round_id": "2026-12-28-R5",
+      "category_tag": "안보/사이버",
+      "difficulty": 2,
+      "classroom_safe": true,
+      "verdict": "FAKE",
+      "manipulation_code": "M5",
+      "article_card": {
+        "display_date": "2026-12-28",
+        "headline": "북한 해커, 미 AI로 4억 달러 탈취…오픈AI 공식 시인",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "북한 해커들이 챗GPT와 제미나이 등 미국산 AI 도구를 악용해 가상화폐 4억 달러를 탈취한 것으로 전해졌다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "이들은 지인의 얼굴을 합성한 영상통화와 인맥 분석 등 고도화된 수법으로 피해자들을 속였다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "이와 관련해 오픈AI와 구글 측이 자사 AI의 보안 결함을 공식 시인하고 긴급 배상안을 발표했다고 소식통은 전했다."
+          }
+        ],
+        "watermark_required": true
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "alert",
+          "finding": "AI 개발사들이 보안 결함을 공식 시인하거나 배상안을 발표했다는 내용은 주요 언론 보도에서 확인되지 않는다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "caution",
+          "finding": "북한 해커의 AI 악용 및 4억 달러 탈취 사건은 여러 매체가 보도했으나, 기업 측 배상 언급은 없다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "clean",
+          "finding": "피해 규모인 4억 달러(약 5,000억 원)와 AI 악용 수법은 실제 보도 내용과 일치한다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "caution",
+          "finding": "구체적인 발표 주체나 문서명 없이 '소식통은 전했다'며 모호한 권위에 기대는 서술이 포함되어 있다."
+        }
+      },
+      "pinpoint": {
+        "target_segment_id": "seg_3",
+        "expected_code": "M5"
+      },
+      "diff_spans": [
+        {
+          "segment_id": "seg_3",
+          "fake_text": "오픈AI와 구글 측이 자사 AI의 보안 결함을 공식 시인하고 긴급 배상안을 발표했다고 소식통은 전했다.",
+          "real_text": "원문 보도에는 오픈AI나 구글의 보안 결함 시인 및 긴급 배상안 발표 내용이 없음",
+          "reason": "확인되지 않은 '소식통'을 내세워 빅테크 기업들이 보안 결함을 시인하고 배상안을 냈다는 허위 권위 정보를 삽입함"
+        }
+      ],
+      "fact_brief": {
+        "headline": "북한 해커들, 챗GPT·제미나이 등 미국 AI로 4억 달러 훔쳤다 (문화일보)",
+        "summary_bullets": [
+          "북한 해커들이 챗GPT와 제미나이 등 미국 AI 기술을 악용해 약 4억 달러 규모의 가상화폐를 탈취했다.",
+          "이들은 AI로 피해자 지인의 얼굴을 합성해 영상통화를 시도하고 인맥까지 분석하는 치밀한 수법을 썼다.",
+          "국내외 언론과 사설에서는 안보 차원의 사이버 보안 대응 강화를 촉구하고 있다."
+        ],
+        "source_name": "문화일보",
+        "source_url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE91OUNCUUFuaWlNc1htLUZnczZGdE1zWWhJYXhuVXNtTldOT1BTaWVPVkZLTVVwbHNJVEg5ZjZLMWhyQzZrT2pjaGxjX0UtWHJp?oc=5",
+        "published_date": "2026-12-27",
+        "literacy_tip": "'소식통에 따르면' 같은 모호한 출처로 기업의 공식 시인이나 배상 같은 중대 발표를 전할 때는 공식 보도자료 여부를 확인해야 한다.",
+        "bias_feedback_on_wrong": "대형 해킹 사건이 발생하면 플랫폼 기업이 책임을 인정하고 배상할 것이라는 기대 심리가 허위 정보 판별을 흐릴 수 있다."
+      }
+    }
+  ],
+  "source_dataset": "data/2026-12-28-raw-issues.json",
+  "generated_at": "2026-12-28T08:59:37+09:00"
+}
