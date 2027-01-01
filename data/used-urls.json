@@ -1,19 +1,22 @@
 {
-  "updated_at": "2026-12-28T08:59:37+09:00",
+  "updated_at": "2027-01-01T11:08:14+09:00",
   "urls": [
     "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
     "https://news.google.com/rss/articles/CBMiUEFVX3lxTE91OUNCUUFuaWlNc1htLUZnczZGdE1zWWhJYXhuVXNtTldOT1BTaWVPVkZLTVVwbHNJVEg5ZjZLMWhyQzZrT2pjaGxjX0UtWHJp?oc=5",
     "https://news.google.com/rss/articles/CBMiVEFVX3lxTE8yOTB5ZllZb0htaWlSUHh0Mk9SM2tBRjFwWHR0SUNRRUFsZGNzT2w0RXY2ZHZ6UDRLRHpfd1pKUnlsVGJOVmhiRG5SN0xhTWNIc3JGbg?oc=5",
+    "https://news.google.com/rss/articles/CBMiVkFVX3lxTE0wMDE2QkI4ME9YTjNTWXRlbm03WU5lR0xON0RLNkVqX29sR3U3OXRiSG5KWmZkMi1fWnFNTVdodzZjaF82NVR0TW9UWFFUVHZGY1Y0eGlB?oc=5",
     "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1Mem45OW93dnFubnV2YjVFNzNGN1QyT0NrdTB3MDBZblVvZUVBWk5pLWJoSG5DOURSQ29obnRaRk5zQnduOWJreUdqcUVJeDJYU3ZTSmVtcFFqWDjSAWBBVV95cUxPS1FlTWtzTml1SDV2TV9MOVFrc1JVM2tyS2o0ejQxNVJVbVJIXzZtRXRkSGctcXl4ZUkxRGdYLVBOTGNjWDdxZDZPTW0yV1BSYzdMWGJ3NXAwVFZNNWY3ODc?oc=5",
     "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1oT0F2MGRQQ1JrR1lZd3ZUVllBZmRqQ0JJenUwZzcwVW5FOUxPTGY5ZnFWRmpwTE1faG96OFdYUnFyRG94RU5WNFZneGNJYzZZYTFTLWM0TFdCZUk?oc=5",
     "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5Ec2VrRGJoRUxzcFVHdUl5QklDeGFxdkFSbm1XZHY2ZXg2RFU5YVNfWEJodDZPQ0I3MGx3M1EwV0VSOE9OLW1CUDF6a2g1dU9CZ1kyYWZQdV9oeWs?oc=5",
     "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1NMHU0aFo1T3Y3WVliZ2tabjVmaXdEN3RJTnhBaXk2LS1WeWpCSUF6d3BpdlAwOHh4SEExODRoeW1pTzB6Nk1lRE11RHRjZjF5Q1J6SjV6VWcwZw?oc=5",
+    "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1nWm93eEtwcWxDa0VlalpOSVMtY2E3SFM4cEtpR0tSQU1BaE9meUdmR1lxWFp1Q0Z6OU80bmg1ekowWHNIbDlFMUZhUkZyQzBUUkxFMHg5RUZvQdIBX0FVX3lxTE9ETm5pVk1QTER3STJNOE1fV1FIdE4xSzZJWm5HUHd6emNxcFpHeUNsR1UxRTZZeDVrbTVWTmdOSDY4TmNVa0sxS18zVTZnN09NZ2ZpVjZaQmRzR0NoRVN3?oc=5",
     "https://news.google.com/rss/articles/CBMiWkFVX3lxTE8zUjdKS3Jab013NkhJeElzVDVTS0R6VldtWTlMeGFUODdzUVFiaXNJcnkzZGJxQ0dZeXRETkdsNlpldFZ0LVBUY1JHdnhnc2lfRWhXM29MN0g1QQ?oc=5",
     "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBLZ0tlZW9FQzBhdTFjX3dSMUFxQTBVR1ljMU1Pc0U2TUdnaVRRcHA3R1Awa1Z4bE1SU2VPeVRZbm4yTHAwMURkdWJ0ZERJQXpXUE41ekNkYno0Zw?oc=5",
     "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5naUxNNTliSkVhNmZrRTVSOG1ta1RkTUpiaGc2eGxjanotak9MMHBER0g4WHVBQnUxMmhZcHJEVC1YLXM0a1BlU3ZpUU9KQkNzajMzalltdlFaQ1ZzWno0?oc=5",
     "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1NbUhYWWVQWDkyUEpGZEprOE1ETTBLbUdtb2VvRU1ldk9BVlB6b2pPUTN1RERaS3lBcXl4eFRBcmV6NWpKcW1EMW0xYXoybVNkT2Q5eGRRclA1UVM1WFE?oc=5",
     "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBoaEhzb18yblVXVFZXX2thOWFteW1CNW90NEVUTFVXeXRwRE9TYXl0Sl9Fc2ZwWl9WeU9SM2xWbmVEVzVjQnB3NWN5c1dHSFprbF9uNmFpT3J5eHpkeUE?oc=5",
     "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9LSjI1XzhNcFBBWWN1cGYyU3dzUy1GOEtvYlkzUEhmMzh4NENZUDZRS0Mzb1Z6VWx6S2xfWG92c0ZrNmtMZTRkTGw0WnN2OFJDcVY0cXgyblRjVElUUmhLNTluODMwU1U?oc=5",
+    "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1ManAzT1hWaDBDWGlOSXhFSW1yMklNS0FGUkJRMUQ2Vm5KNTBlV3hab0dtTXFna1RyNHpHU0VZbXVDNU5yckNXdTJkX2FPOUxMNXlNVUI2YzljMWFUVlhkaGd5R1k?oc=5",
     "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1Qd3lRZ0dwMGVGd0NMNWVmakNUTjE4Unh1WC00M3ZvQ0VKaUVOcHp5Rlp6MVdCeVhXTlV5MWV3QWtsOVBZbUpHRXBBSGdqaF9DOG5mQThGXy0yMXFxQXI3SkFOWVhzdw?oc=5",
     "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1hNmJoWXBWMHhYRHVrVHJhaW16Z192OVJCUnlUcVRKN1hrQUFGU2xuRmZJUUJVSDN6MzhSQUFSdUJRTXd2cFBvT2pFcmowMzFjRERQUmVPNW02R1RzbmJoUVoyTmpaUQ?oc=5",
     "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBlUTVQRGI4RmRhcldONlpiZ21rRUtEX3gxNDFJUkt1ZmMybmltWHBtU2ttWnFUd0ZrSF84QVE1bmlUVUxLOGRZYVcxVnZVeXk3SmI4cjNMbTdXd0JtelhtV2FHbFRXZw?oc=5",
@@ -65,6 +68,8 @@
     "https://news.hada.io/topic?id=39711&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
     "https://news.hada.io/topic?id=39817&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
     "https://news.hada.io/topic?id=39818&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-    "https://news.hada.io/topic?id=39822&utm_source=geeknews&utm_medium=rss&utm_campaign=news"
+    "https://news.hada.io/topic?id=39822&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "https://news.hada.io/topic?id=40109&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "https://news.hada.io/topic?id=40111&utm_source=geeknews&utm_medium=rss&utm_campaign=news"
   ]
 }

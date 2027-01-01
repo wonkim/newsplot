@@ -1,0 +1,376 @@
+{
+  "edition_id": "2027-01-01",
+  "title": "NewsPlot 데일리 에디션 #2027-01-01",
+  "real_count": 3,
+  "fake_count": 2,
+  "clue_budget_per_round": 2,
+  "rounds": [
+    {
+      "round_number": 1,
+      "round_id": "2027-01-01-R1",
+      "category_tag": "테크/정책",
+      "difficulty": 2,
+      "classroom_safe": true,
+      "verdict": "FAKE",
+      "manipulation_code": "M1",
+      "article_card": {
+        "display_date": "2027-01-01",
+        "headline": "정부, 프론티어 AI 육성에 46조원 투입…'제2의 포스코' 노린다",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "정부가 인공지능 시대의 핵심 경쟁력을 확보하기 위해 국가 주도의 대규모 프론티어 AI 육성 전략을 본격화하고 있다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "관련 부처는 차세대 AI 모델과 인프라 구축을 위해 총 46조원 규모의 예산을 투입해 '제2의 포스코'를 키우겠다는 구상을 밝혔다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "업계에서는 이번 대규모 투자가 국내 AI 생태계의 자생력을 높이는 전환점이 될지 주목하고 있다."
+          }
+        ],
+        "watermark_required": true
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "국내 주요 IT 전문 매체의 연말 기획 보도에서 다룬 정부 AI 투자 정책 기사입니다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "caution",
+          "finding": "타 경제지 보도에서도 '제2의 포스코' 비유는 확인되나, 언급된 재정 투입 규모가 본문과 크게 다릅니다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "alert",
+          "finding": "정부 단일 AI 프로젝트 예산으로는 자릿수가 과도하게 부풀려진 정황이 포착되었습니다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "전형적인 정책 해설 기사 문체를 따르고 있어 문체만으로는 이상 징후가 뚜렷하지 않습니다."
+        }
+      },
+      "pinpoint": {
+        "target_segment_id": "seg_2",
+        "expected_code": "M1"
+      },
+      "diff_spans": [
+        {
+          "segment_id": "seg_2",
+          "fake_text": "46조원 규모",
+          "real_text": "4.6조원 규모",
+          "reason": "실제 원문의 '4.6조'에서 소수점을 누락해 예산 규모를 10배로 부풀린 수치 왜곡입니다."
+        }
+      ],
+      "fact_brief": {
+        "headline": "AI 시대 '제2의 포스코' 키운다…정부가 프론티어 AI에 4.6조 건 이유 (지디넷코리아)",
+        "summary_bullets": [
+          "정부가 AI 시대 국가 경쟁력 확보를 위해 프론티어 AI 분야 육성에 나섰다.",
+          "과거 포스코 사례처럼 국가 주도의 집중 투자를 통해 핵심 산업을 키우겠다는 전략이다.",
+          "이를 위해 정부가 책정한 프론티어 AI 관련 투자 규모는 4.6조원 수준이다."
+        ],
+        "source_name": "지디넷코리아",
+        "source_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE0wMDE2QkI4ME9YTjNTWXRlbm03WU5lR0xON0RLNkVqX29sR3U3OXRiSG5KWmZkMi1fWnFNTVdodzZjaF82NVR0TW9UWFFUVHZGY1Y0eGlB?oc=5",
+        "published_date": "2026-12-30",
+        "literacy_tip": "정부 예산이나 투자액 기사에서는 '조' 단위 앞의 소수점 누락 여부를 반드시 원문과 대조해 보세요.",
+        "bias_feedback_on_wrong": "거대한 숫자에 압도되어 정책의 현실성이나 자릿수 오류를 의심하지 않는 '규모 착시'에 빠지기 쉽습니다."
+      }
+    },
+    {
+      "round_number": 2,
+      "round_id": "2027-01-01-R2",
+      "category_tag": "테크/AI",
+      "difficulty": 2,
+      "classroom_safe": true,
+      "verdict": "REAL",
+      "manipulation_code": "R0",
+      "article_card": {
+        "display_date": "2027-01-01",
+        "headline": "아모데이 \"우리가 이해 못 하는 AI가 다음 AI를 만든다\"",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "앤트로픽 CEO 다리오 아모데이는 CBS '60분' 인터뷰에서 우리가 다 이해하지 못한 AI가 다음 AI를 설계하는 시대가 오고 있다고 밝혔다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "그는 AI를 만드는 일이 다리를 설계하기보다는 식물을 키우는 일에 가깝다며, 직접 만든 모델 내부도 전부 알지는 못한다고 설명했다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "또한 AI가 다음 모델 개발 속도를 높이는 비중이 2년 전 약 5%에서 1년 전 10%로 점차 커지고 있다고 덧붙였다."
+          }
+        ],
+        "watermark_required": false
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "미국 공영방송 인터뷰 내용을 국내 개발자 커뮤니티 뉴스 매체가 요약해 전달한 기사입니다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "clean",
+          "finding": "다리오 아모데이의 '식물 키우기' 비유와 AI 내부 불투명성 발언은 원문 인터뷰와 일치합니다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "clean",
+          "finding": "AI의 차세대 모델 개발 기여도 변화 추이(5%→10%)가 원문 설명과 어긋나지 않습니다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "인터뷰 핵심 발언을 차분하게 정리한 요약문으로 인위적인 과장 표현이 없습니다."
+        }
+      },
+      "pinpoint": null,
+      "diff_spans": [],
+      "fact_brief": {
+        "headline": "다리오 아모데이 - 우리가 이해하지 못하는 AI가 다음 AI를 만들고 있다 (GeekNews)",
+        "summary_bullets": [
+          "앤트로픽 CEO 다리오 아모데이는 우리가 완전히 이해하지 못한 AI가 다음 AI를 설계하는 과정이 이어질 수 있다고 언급했다.",
+          "그는 AI 개발을 다리 설계가 아닌 '식물을 키우는 일'에 비유하며 모델 내부 작동의 불투명성을 인정했다.",
+          "AI가 다음 모델 개발 속도를 가속화하는 비중은 2년 전 약 5%에서 1년 전 10% 수준으로 증가했다."
+        ],
+        "source_name": "GeekNews",
+        "source_url": "https://news.hada.io/topic?id=40111&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+        "published_date": "2027-01-01",
+        "literacy_tip": "비유적인 표현이 포함된 인터뷰 기사는 원문 매체와 발언자의 직책을 함께 확인하면 신뢰도를 가늠할 수 있습니다.",
+        "bias_feedback_on_wrong": "'AI가 AI를 만든다'는 SF적 문구에 놀라 실제 기술 전문가의 신중한 경고까지 가짜로 오인할 수 있습니다."
+      }
+    },
+    {
+      "round_number": 3,
+      "round_id": "2027-01-01-R3",
+      "category_tag": "테크/사회",
+      "difficulty": 1,
+      "classroom_safe": true,
+      "verdict": "REAL",
+      "manipulation_code": "R0",
+      "article_card": {
+        "display_date": "2027-01-01",
+        "headline": "AI 석학 스튜어트 러셀 \"LLM 개발 경쟁은 10조 달러짜리 실수\"",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "세계적인 인공지능 석학 스튜어트 러셀 교수가 신년 인터뷰를 통해 현재의 대형언어모델(LLM) 개발 경쟁에 강한 비판을 제기했다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "러셀 교수는 거대 자본이 쏠리는 지금의 대형언어모델 개발 경쟁을 두고 '10조 달러짜리 실수'라고 평가했다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "국내 주요 일간지와의 신년 인터뷰에서 나온 이 발언은 새해 AI 산업의 방향성을 둘러싼 논쟁에 불을 지피고 있다."
+          }
+        ],
+        "watermark_required": false
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "국내 주요 종합일간지의 신년 기획 인터뷰에서 공식 보도된 내용입니다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "clean",
+          "finding": "스튜어트 러셀 교수의 평소 AI 안전성 및 LLM 한계 지적 기조와 맥락이 일치합니다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "clean",
+          "finding": "인터뷰 공개 시점(연말연시 신년 기획)과 인용구 수치가 원문과 동일합니다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "직접 인용구를 중심으로 구성된 전형적인 인터뷰 요약 기사입니다."
+        }
+      },
+      "pinpoint": null,
+      "diff_spans": [],
+      "fact_brief": {
+        "headline": "[신년 인터뷰] ‘AI 석학’ 스튜어트 러셀 교수, 대형언어모델 개발 경쟁은 “10조 달러짜리 실수” (경향신문)",
+        "summary_bullets": [
+          "AI 석학 스튜어트 러셀 교수가 경향신문과의 신년 인터뷰에 참여했다.",
+          "러셀 교수는 현재 진행 중인 대형언어모델(LLM) 개발 경쟁을 비판적으로 바라봤다.",
+          "그는 이 같은 개발 경쟁을 '10조 달러짜리 실수'라고 직설적으로 표현했다."
+        ],
+        "source_name": "경향신문",
+        "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1nWm93eEtwcWxDa0VlalpOSVMtY2E3SFM4cEtpR0tSQU1BaE9meUdmR1lxWFp1Q0Z6OU80bmg1ekowWHNIbDlFMUZhUkZyQzBUUkxFMHg5RUZvQdIBX0FVX3lxTE9ETm5pVk1QTER3STJNOE1fV1FIdE4xSzZJWm5HUHd6emNxcFpHeUNsR1UxRTZZeDVrbTVWTmdOSDY4TmNVa0sxS18zVTZnN09NZ2ZpVjZaQmRzR0NoRVN3?oc=5",
+        "published_date": "2026-12-31",
+        "literacy_tip": "자극적인 따옴표 인용구라도 실제 석학의 신년 인터뷰 등 공신력 있는 매체의 출처가 명확하다면 사실일 가능성이 높습니다.",
+        "bias_feedback_on_wrong": "AI 붐에 대한 긍정적 기대감이 강할수록, 유명 학자의 비판적 발언을 과장된 가짜뉴스로 치부하는 확증 편향이 작동할 수 있습니다."
+      }
+    },
+    {
+      "round_number": 4,
+      "round_id": "2027-01-01-R4",
+      "category_tag": "테크/전망",
+      "difficulty": 3,
+      "classroom_safe": true,
+      "verdict": "FAKE",
+      "manipulation_code": "M2",
+      "article_card": {
+        "display_date": "2027-01-01",
+        "headline": "케이시 뉴턴 \"이미 2025년 말부터 AI가 연구 절반 이상 주도\"",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "기술 뉴스레터 플랫폼어 창립자 케이시 뉴턴이 AI 연구의 주도권 변화와 향후 기술 지형에 대한 전망을 내놓았다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "그는 이미 지난 2025년 말부터 적어도 한 곳의 선두 AI 연구소에서 AI가 연구의 절반 이상을 이끌고 있다고 진단했다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "또한 여러 벤치마크를 종합한 에포크(Epoch) AI 지수의 최고 점수가 현재 약 173점에서 200점을 넘어설 것이라고 내다봤다."
+          }
+        ],
+        "watermark_required": true
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "실리콘밸리 주요 기술 뉴스레터 창립자의 새해 전망 칼럼을 번역·요약한 기사입니다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "caution",
+          "finding": "에포크 AI 지수 상승 예측은 원문과 같으나, AI 연구 주도권 변화 시점에 대한 서술이 다릅니다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "alert",
+          "finding": "미래 시점의 예측을 이미 과거에 일어난 기정사실인 것처럼 시제를 앞당겨 왜곡했습니다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "caution",
+          "finding": "전망 기사임에도 특정 문장에서 과거 완료형 시제가 어색하게 섞여 있습니다."
+        }
+      },
+      "pinpoint": {
+        "target_segment_id": "seg_2",
+        "expected_code": "M2"
+      },
+      "diff_spans": [
+        {
+          "segment_id": "seg_2",
+          "fake_text": "이미 지난 2025년 말부터",
+          "real_text": "2027년 말이면",
+          "reason": "원문의 미래 전망 시점(2027년 말)을 과거 시점(2025년 말)으로 바꾸어 이미 일어난 사실처럼 시공간 맥락을 왜곡했습니다."
+        }
+      ],
+      "fact_brief": {
+        "headline": "케이시 뉴턴의 2027년 전망 - 스스로를 개발하는 AI와 엔비디아의 CEO 교체 (GeekNews)",
+        "summary_bullets": [
+          "케이시 뉴턴은 2027년 말이면 선두 AI 연구소 중 최소 한 곳에서 AI가 연구의 절반 이상을 이끌고 사람이 감독할 것으로 전망했다.",
+          "에포크(Epoch) AI 지수의 최고 점수는 현재 약 173점에서 200점을 넘어설 것으로 예측됐다.",
+          "또한 미국 의회의 AI 규제 법안 통과 시 트럼프 대통령의 거부권 행사 가능성 등도 함께 거론됐다."
+        ],
+        "source_name": "GeekNews",
+        "source_url": "https://news.hada.io/topic?id=40109&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+        "published_date": "2027-01-01",
+        "literacy_tip": "기술 전망 기사에서는 '~할 것이다'라는 미래 예측이 '~했다'라는 과거 사실로 둔갑하지 않았는지 시제를 꼭 확인하세요.",
+        "bias_feedback_on_wrong": "AI 발전 속도가 빠르다는 평소 인식 때문에, 미래 예측을 이미 지난 과거의 사실로 바꿔치기해도 자연스럽게 받아들이기 쉽습니다."
+      }
+    },
+    {
+      "round_number": 5,
+      "round_id": "2027-01-01-R5",
+      "category_tag": "과학/우주",
+      "difficulty": 1,
+      "classroom_safe": true,
+      "verdict": "REAL",
+      "manipulation_code": "R0",
+      "article_card": {
+        "display_date": "2027-01-01",
+        "headline": "2027년 밤하늘 우주쇼 풍성…슈퍼문·유성우·일식 잇따라",
+        "segments": [
+          {
+            "segment_id": "seg_1",
+            "text": "새해인 2027년 밤하늘에는 다채로운 천문 현상이 연중 이어지며 천문학 애호가들의 기대를 모으고 있다."
+          },
+          {
+            "segment_id": "seg_2",
+            "text": "보도에 따르면 올해는 크고 밝은 보름달을 볼 수 있는 슈퍼문을 비롯해 주요 유성우가 잇따라 밤하늘을 수놓을 예정이다."
+          },
+          {
+            "segment_id": "seg_3",
+            "text": "또한 달이 태양을 가리는 일식 현상도 예정되어 있어 2027년 한 해 동안 풍성한 우주쇼가 펼쳐질 전망이다."
+          }
+        ],
+        "watermark_required": false
+      },
+      "clues": {
+        "source_trace": {
+          "tool": "source_trace",
+          "label": "출처 계보",
+          "signal": "clean",
+          "finding": "연말을 맞아 새해 천문 일정을 소개한 일반 언론사의 생활·과학 단신 보도입니다."
+        },
+        "cross_check": {
+          "tool": "cross_check",
+          "label": "교차 보도",
+          "signal": "clean",
+          "finding": "2027년에 슈퍼문, 유성우, 일식 등 주요 천문 현상이 예정되어 있다는 사실은 천문력과 일치합니다."
+        },
+        "fact_ledger": {
+          "tool": "fact_ledger",
+          "label": "시점·수치 원장",
+          "signal": "clean",
+          "finding": "기사 내 연도 표기(2027년)와 천문 현상 나열에 모순이 없습니다."
+        },
+        "ai_tone_scan": {
+          "tool": "ai_tone_scan",
+          "label": "문체 지문",
+          "signal": "clean",
+          "finding": "새해 주요 일정을 안내하는 평이한 기사 문체로 특이점이 없습니다."
+        }
+      },
+      "pinpoint": null,
+      "diff_spans": [],
+      "fact_brief": {
+        "headline": "2027년 밤하늘 우주쇼 풍성… 슈퍼문·유성우·일식 잇따라 (라디오코리아)",
+        "summary_bullets": [
+          "2027년 한 해 동안 밤하늘에서 다양한 천문 현상을 관측할 수 있을 전망이다.",
+          "슈퍼문과 유성우 등 대중적으로 인기가 높은 우주쇼가 연중 이어진다.",
+          "일식 현상 역시 2027년 주요 천문 이벤트 중 하나로 포함되었다."
+        ],
+        "source_name": "라디오코리아",
+        "source_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1ManAzT1hWaDBDWGlOSXhFSW1yMklNS0FGUkJRMUQ2Vm5KNTBlV3hab0dtTXFna1RyNHpHU0VZbXVDNU5yckNXdTJkX2FPOUxMNXlNVUI2YzljMWFUVlhkaGd5R1k?oc=5",
+        "published_date": "2026-12-31",
+        "literacy_tip": "일식이나 유성우 같은 천문 현상은 정확한 계산에 기반하므로, 연도와 현상 명칭이 일치하는지 확인하면 쉽게 검증할 수 있습니다.",
+        "bias_feedback_on_wrong": "'우주쇼' 같은 흥미 위주의 제목만 보고 근거 없는 낚시성 기사라고 성급히 판단했을 수 있습니다."
+      }
+    }
+  ],
+  "source_dataset": "data/2027-01-01-raw-issues.json",
+  "generated_at": "2027-01-01T11:08:14+09:00"
+}

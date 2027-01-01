@@ -1,7 +1,16 @@
 {
-  "updated_at": "2026-12-28T08:59:37+09:00",
-  "latest": "2026-12-28",
+  "updated_at": "2027-01-01T11:08:14+09:00",
+  "latest": "2027-01-01",
   "editions": [
+    {
+      "edition_id": "2027-01-01",
+      "title": "NewsPlot 데일리 에디션 #2027-01-01",
+      "file": "./data/editions/2027-01-01.json",
+      "generated_at": "2027-01-01T11:08:14+09:00",
+      "real_count": 3,
+      "fake_count": 2,
+      "classroom_safe_count": 5
+    },
     {
       "edition_id": "2026-12-28",
       "title": "NewsPlot 데일리 에디션 #2026-12-28",
